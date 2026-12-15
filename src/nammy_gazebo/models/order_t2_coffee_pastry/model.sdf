@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version="1.8">
+  <model name="order_t2_coffee_pastry">
+    <static>true</static>
+    <link name="dish_link">
+      <!-- Oval Slate/Oak Serving Board (0.21 x 0.18 x 0.01) -->
+      <visual name="oak_board">
+        <pose>0 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.195 0.175 0.010</size></box></geometry>
+        <material><ambient>0.40 0.25 0.14 1</ambient><diffuse>0.54 0.35 0.19 1</diffuse><pbr><metal><roughness>0.42</roughness></metal></pbr></material>
+      </visual>
+      <!-- Two Porcelain Saucers & Cappuccino Cups -->
+      <visual name="saucer_1"><pose>-0.042 0.042 0.012 0 0 0</pose><geometry><cylinder><radius>0.044</radius><length>0.005</length></cylinder></geometry><material><ambient>0.95 0.95 0.96 1</ambient><diffuse>0.99 0.99 1.0 1</diffuse></material></visual>
+      <visual name="cup_1"><pose>-0.042 0.042 0.014 0 0 0</pose><geometry><mesh><uri>model://order_t2_coffee_pastry/meshes/cup.obj</uri></mesh></geometry><material><ambient>0.96 0.96 0.97 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+      <visual name="coffee_1"><pose>-0.042 0.042 0.068 0 0 0</pose><geometry><cylinder><radius>0.030</radius><length>0.006</length></cylinder></geometry><material><ambient>0.38 0.22 0.12 1</ambient><diffuse>0.48 0.28 0.15 1</diffuse></material></visual>
+      <visual name="foam_1"><pose>-0.042 0.042 0.072 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.003</length></cylinder></geometry><material><ambient>0.95 0.91 0.85 1</ambient><diffuse>0.98 0.95 0.90 1</diffuse></material></visual>
+
+      <visual name="saucer_2"><pose>-0.042 -0.045 0.012 0 0 0</pose><geometry><cylinder><radius>0.044</radius><length>0.005</length></cylinder></geometry><material><ambient>0.95 0.95 0.96 1</ambient><diffuse>0.99 0.99 1.0 1</diffuse></material></visual>
+      <visual name="cup_2"><pose>-0.042 -0.045 0.014 0 0 0</pose><geometry><mesh><uri>model://order_t2_coffee_pastry/meshes/cup.obj</uri></mesh></geometry><material><ambient>0.96 0.96 0.97 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+      <visual name="coffee_2"><pose>-0.042 -0.045 0.068 0 0 0</pose><geometry><cylinder><radius>0.030</radius><length>0.006</length></cylinder></geometry><material><ambient>0.38 0.22 0.12 1</ambient><diffuse>0.48 0.28 0.15 1</diffuse></material></visual>
+      <visual name="foam_2"><pose>-0.042 -0.045 0.072 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.003</length></cylinder></geometry><material><ambient>0.95 0.91 0.85 1</ambient><diffuse>0.98 0.95 0.90 1</diffuse></material></visual>
+
+      <!-- Chrome Milk/Thermal Carafe -->
+      <visual name="carafe">
+        <pose>0.046 0.040 0.010 0 0 0</pose>
+        <geometry><mesh><uri>model://order_t2_coffee_pastry/meshes/carafe.obj</uri></mesh></geometry>
+        <material><ambient>0.80 0.82 0.85 1</ambient><diffuse>0.88 0.90 0.92 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.14</roughness></metal></pbr></material>
+      </visual>
+      <!-- Croissant Pastry Dish -->
+      <visual name="pastry_plate"><pose>0.044 -0.044 0.012 0 0 0</pose><geometry><cylinder><radius>0.042</radius><length>0.005</length></cylinder></geometry><material><ambient>0.96 0.94 0.90 1</ambient><diffuse>0.99 0.98 0.95 1</diffuse></material></visual>
+      <visual name="croissant_body"><pose>0.044 -0.044 0.025 0 1.57 0.6</pose><geometry><cylinder><radius>0.016</radius><length>0.056</length></cylinder></geometry><material><ambient>0.72 0.45 0.16 1</ambient><diffuse>0.85 0.56 0.20 1</diffuse></material></visual>
+      <visual name="t2_stand">
+        <pose>0.0780 0.0000 0.0120 0 0 0.0000</pose>
+        <geometry><box><size>0.036 0.056 0.004</size></box></geometry>
+        <material><ambient>0.12 0.14 0.18 1</ambient><diffuse>0.16 0.18 0.24 1</diffuse><pbr><metal><metalness>0.7</metalness><roughness>0.3</roughness></metal></pbr></material>
+      </visual>
+      <visual name="t2_card">
+        <pose>0.0780 0.0000 0.0360 0 0 0.0000</pose>
+        <geometry><box><size>0.006 0.054 0.044</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://order_t2_coffee_pastry/materials/textures/t2.png</albedo_map><roughness>0.35</roughness></metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,19 @@
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<library path="nammy_navigation_rviz_plugins">
+  <class name="nammy_navigation/Docking station"
+         type="nammy_navigation::DockingStationPanel"
+         base_class_type="rviz_common::Panel">
+    <description>Nammy Hotel Autonomous Docking &amp; Service Station Control Panel</description>
+  </class>
+  <class name="nammy_navigation/Camera"
+         type="nammy_navigation::CameraPanel"
+         base_class_type="rviz_common::Panel">
+    <description>Nammy Hotel Live Vision &amp; AI Segmentation Camera Monitor</description>
+  </class>
+</library>

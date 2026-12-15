@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version="1.8">
+  <model name="kitchen_prep_counter">
+    <static>true</static>
+    <link name="counter_link">
+      <collision name="cabinet_col">
+        <pose>0 0 0.425 0 0 0</pose>
+        <geometry><box><size>0.58 1.48 0.85</size></box></geometry>
+      </collision>
+      <!-- Walnut cabinet body -->
+      <visual name="cabinet_body">
+        <pose>0 0 0.415 0 0 0</pose>
+        <geometry><box><size>0.54 1.44 0.83</size></box></geometry>
+        <material><ambient>0.22 0.14 0.09 1</ambient><diffuse>0.34 0.21 0.13 1</diffuse><pbr><metal><roughness>0.48</roughness></metal></pbr></material>
+      </visual>
+      <!-- Brushed Stainless Steel Worktop (top surface z = 0.865) -->
+      <visual name="stainless_top">
+        <pose>0 0 0.848 0 0 0</pose>
+        <geometry><box><size>0.60 1.52 0.034</size></box></geometry>
+        <material><ambient>0.72 0.75 0.78 1</ambient><diffuse>0.82 0.85 0.88 1</diffuse><pbr><metal><metalness>0.85</metalness><roughness>0.22</roughness></metal></pbr></material>
+      </visual>
+      <!-- Illuminated cyan service strip under lip -->
+      <visual name="cyan_accent_strip">
+        <pose>0.285 0 0.822 0 0 0</pose>
+        <geometry><box><size>0.015 1.44 0.018</size></box></geometry>
+        <material><ambient>0 0.85 1 1</ambient><diffuse>0 0.9 1 1</diffuse><emissive>0 0.75 0.95 1</emissive></material>
+      </visual>
+      <!-- Chef Pass Overhead Gantry / Menu Signboard -->
+      <visual name="gantry_post_n">
+        <pose>-0.22 0.66 1.12 0 0 0</pose>
+        <geometry><cylinder><radius>0.018</radius><length>0.52</length></cylinder></geometry>
+        <material><ambient>0.7 0.74 0.78 1</ambient><diffuse>0.82 0.84 0.88 1</diffuse><pbr><metal><metalness>0.9</metalness><roughness>0.2</roughness></metal></pbr></material>
+      </visual>
+      <visual name="gantry_post_s">
+        <pose>-0.22 -0.66 1.12 0 0 0</pose>
+        <geometry><cylinder><radius>0.018</radius><length>0.52</length></cylinder></geometry>
+        <material><ambient>0.7 0.74 0.78 1</ambient><diffuse>0.82 0.84 0.88 1</diffuse><pbr><metal><metalness>0.9</metalness><roughness>0.2</roughness></metal></pbr></material>
+      </visual>
+      <visual name="gantry_beam">
+        <pose>-0.22 0 1.38 0 0 0</pose>
+        <geometry><box><size>0.05 1.36 0.05</size></box></geometry>
+        <material><ambient>0.12 0.14 0.18 1</ambient><diffuse>0.16 0.18 0.24 1</diffuse></material>
+      </visual>
+      <visual name="pass_signboard">
+        <pose>-0.18 0 1.38 0 0 0</pose>
+        <geometry><box><size>0.02 0.96 0.28</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://kitchen_prep_counter/materials/textures/kitchen_pass.png</albedo_map><roughness>0.35</roughness></metal></pbr>
+        </material>
+      </visual>
+      <!-- Permanent Dish Return Sanitizing Mat (South end y=-0.52, top=0.870) -->
+      <visual name="dish_return_mat">
+        <pose>0.02 -0.48 0.868 0 0 0</pose>
+        <geometry><box><size>0.40 0.42 0.006</size></box></geometry>
+        <material><ambient>0.08 0.28 0.34 1</ambient><diffuse>0.10 0.38 0.46 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

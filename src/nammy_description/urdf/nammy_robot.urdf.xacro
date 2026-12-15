@@ -1,0 +1,1087 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<!--
+  =============================================================================
+  Roboroid - Nammy Production Humanoid Serving Robot (1:1 Real Dimensions)
+  Source: serving_robot_description.urdf (SolidWorks 2024 CAD Export)
+  Coordinate Standard: ROS REP-103 (+X forward, +Y left, +Z up)
+  Real Dimensions:
+    - Overall Bounding Box : ~0.806 m (L, incl. trays) x 0.581 m (W) x 1.626 m (H)
+    - Drive Wheel Track    : 0.380 m (left y=+0.190 m, right y=-0.190 m)
+    - Drive Wheel Diameter : 0.100 m (radius 0.050 m, contact at z=0.0 base_footprint)
+    - Trays                : Lower z=0.775 m, Upper z=1.056 m (width 0.521 m)
+    - Simulated 360-Deg 2D LiDAR           : (0.215, 0.0, 0.168) m from floor (lidar_link / laser_frame)
+    - Chest Camera         : (0.082, 0.0, 1.312) m from floor (camera_link)
+  =============================================================================
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nammy_robot">
+
+  <!-- ========================================================================= -->
+  <!-- MATERIALS (Exact Production CAD Palette)                                  -->
+  <!-- ========================================================================= -->
+  <material name="chassis_pearl_white">
+    <color rgba="0.93 0.94 0.96 1.0"/>
+  </material>
+  <material name="apron_crimson_red">
+    <color rgba="0.78 0.04 0.05 1.0"/>
+  </material>
+  <material name="underglow_neon_cyan">
+    <color rgba="0.02 0.80 1.00 1.0"/>
+  </material>
+  <material name="chassis_dark_slate">
+    <color rgba="0.18 0.19 0.21 1.0"/>
+  </material>
+  <material name="bracket_gunmetal_grey">
+    <color rgba="0.36 0.38 0.42 1.0"/>
+  </material>
+  <material name="hardware_brushed_aluminum">
+    <color rgba="0.72 0.74 0.78 1.0"/>
+  </material>
+  <material name="mounts_anodized_black">
+    <color rgba="0.09 0.10 0.11 1.0"/>
+  </material>
+  <material name="fasteners_chrome_steel">
+    <color rgba="0.84 0.86 0.89 1.0"/>
+  </material>
+  <material name="wheel_dark_rubber">
+    <color rgba="0.14 0.14 0.16 1.0"/>
+  </material>
+  <material name="caster_steel_grey">
+    <color rgba="0.42 0.44 0.48 1.0"/>
+  </material>
+  <material name="lidar_anodized_black">
+    <color rgba="0.10 0.11 0.13 1.0"/>
+  </material>
+  <material name="camera_aluminum">
+    <color rgba="0.76 0.79 0.83 1.0"/>
+  </material>
+  <material name="ultrasonic_titanium">
+    <color rgba="0.62 0.65 0.69 1.0"/>
+  </material>
+  <material name="tray_matte_charcoal">
+    <color rgba="0.15 0.15 0.17 1.0"/>
+  </material>
+  <material name="display_glass_slate">
+    <color rgba="0.12 0.14 0.18 1.0"/>
+  </material>
+  <material name="head_pearl_white">
+    <color rgba="0.93 0.94 0.96 1.0"/>
+  </material>
+  <material name="head_visor_black">
+    <color rgba="0.04 0.04 0.05 1.0"/>
+  </material>
+
+  <!-- ========================================================================= -->
+  <!-- ROOT FOOTPRINT (Ground Contact z = 0.0 m)                                 -->
+  <!-- ========================================================================= -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <origin xyz="0 0 0.0500" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN BODY & SHELL LINKS                                                   -->
+  <!-- ========================================================================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0282671618627036 2.14097093699612E-06 0.449363711104731" rpy="0 0 0"/>
+      <mass value="15.4812157533495"/>
+      <inertia ixx="0.766376819222404" ixy="5.83654341946554E-05" ixz="0.152516550237372"
+               iyy="0.739152207108385" iyz="-1.64091165559536E-05" izz="0.917698982856571"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/base_link.STL"/>
+      </geometry>
+      <material name="chassis_pearl_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0034 0 0.145" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.600 0.578 0.300"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="red_torso_link">
+    <inertial>
+      <origin xyz="-0.0309978232971865 -9.67025025382659E-05 0.741352615938541" rpy="0 0 0"/>
+      <mass value="7.84922595372849"/>
+      <inertia ixx="0.464704812952056" ixy="-1.4481514211715E-05" ixz="0.0946035953811089"
+               iyy="0.45237937984322" iyz="-7.67431696122307E-05" izz="0.233452092827957"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/red_torso_link.STL"/>
+      </geometry>
+      <material name="apron_crimson_red"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 0 0.798" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.455 0.465 0.946"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="red_torso_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="red_torso_link"/>
+  </joint>
+
+  <link name="led_underglow_link">
+    <inertial>
+      <origin xyz="-0.00427209804790218 -2.76105402164596E-05 -0.0205166302746383" rpy="0 0 0"/>
+      <mass value="0.249401799578927"/>
+      <inertia ixx="0.0105340825199581" ixy="-4.91281308773878E-08" ixz="2.12601191827173E-07"
+               iyy="0.0106791544937995" iyz="-5.06647721630801E-10" izz="0.0212105751304645"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/led_underglow_link.STL"/>
+      </geometry>
+      <material name="underglow_neon_cyan"/>
+    </visual>
+  </link>
+
+  <joint name="led_underglow_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="led_underglow_link"/>
+  </joint>
+
+  <link name="chassis_belly_link">
+    <inertial>
+      <origin xyz="-0.0490518799176728 1.10999888845488E-06 0.448283126801501" rpy="0 0 0"/>
+      <mass value="16.7967400320669"/>
+      <inertia ixx="2.40945525982195" ixy="6.25113537297683E-06" ixz="0.00330625919969782"
+               iyy="2.45074579292857" iyz="-9.04841622896465E-09" izz="0.219067004055321"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/chassis_belly_link.STL"/>
+      </geometry>
+      <material name="chassis_dark_slate"/>
+    </visual>
+  </link>
+
+  <joint name="chassis_belly_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="chassis_belly_link"/>
+  </joint>
+
+  <link name="tray_brackets_link">
+    <inertial>
+      <origin xyz="0.315283825947239 -9.20772090501557E-17 0.862225803055973" rpy="0 0 0"/>
+      <mass value="1.14421942160338"/>
+      <inertia ixx="0.0170133081941508" ixy="-6.87976134056419E-19" ixz="5.80685820743304E-05"
+               iyy="0.0227648493800187" iyz="-2.19059474496902E-18" izz="0.00744758027864128"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/tray_brackets_link.STL"/>
+      </geometry>
+      <material name="bracket_gunmetal_grey"/>
+    </visual>
+  </link>
+
+  <joint name="tray_brackets_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="tray_brackets_link"/>
+  </joint>
+
+  <link name="metal_hardware_link">
+    <inertial>
+      <origin xyz="0.00407660639358463 4.86729453793036E-11 0.0954639761638907" rpy="0 0 0"/>
+      <mass value="0.64796408442713"/>
+      <inertia ixx="0.000921250113239032" ixy="-4.98697040356575E-13" ixz="-1.84909248238605E-14"
+               iyy="0.0010539509861291" iyz="1.25742326273314E-12" izz="0.00136158046378403"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/metal_hardware_link.STL"/>
+      </geometry>
+      <material name="hardware_brushed_aluminum"/>
+    </visual>
+  </link>
+
+  <joint name="metal_hardware_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="metal_hardware_link"/>
+  </joint>
+
+  <link name="mounts_black_link">
+    <inertial>
+      <origin xyz="0.0911374060921755 3.28933811761992E-18 0.784472829490875" rpy="0 0 0"/>
+      <mass value="0.042781878596426"/>
+      <inertia ixx="3.58335592347413E-05" ixy="-1.21796758803879E-21" ixz="5.77802164315969E-07"
+               iyy="4.13273472546423E-06" iyz="1.15199551886614E-21" izz="3.73057637100524E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/mounts_black_link.STL"/>
+      </geometry>
+      <material name="mounts_anodized_black"/>
+    </visual>
+  </link>
+
+  <joint name="mounts_black_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="mounts_black_link"/>
+  </joint>
+
+  <link name="fasteners_chrome_link">
+    <inertial>
+      <origin xyz="0.0242720957516912 5.73362636104303E-18 0.218060391194151" rpy="0 0 0"/>
+      <mass value="0.0206482847041906"/>
+      <inertia ixx="5.50345627449406E-07" ixy="4.27475052357802E-24" ixz="2.95987487884369E-23"
+               iyy="5.52251320696775E-07" iyz="-6.81741079685855E-24" izz="1.23880846721799E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/fasteners_chrome_link.STL"/>
+      </geometry>
+      <material name="fasteners_chrome_steel"/>
+    </visual>
+  </link>
+
+  <joint name="fasteners_chrome_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="fasteners_chrome_link"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- DIFFERENTIAL DRIVE WHEELS (Diameter 100mm, Track 380mm)                   -->
+  <!-- ========================================================================= -->
+  <link name="left_wheel_link">
+    <inertial>
+      <origin xyz="-1.24856797825319E-18 -7.55380990688503E-05 1.38777878078145E-17" rpy="0 0 0"/>
+      <mass value="0.261347936876938"/>
+      <inertia ixx="0.000194577388479522" ixy="-6.96042079012303E-21" ixz="9.80859741290546E-21"
+               iyy="0.000332592333091025" iyz="-2.67203481673353E-21" izz="0.000194577388479522"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/left_wheel_link.STL"/>
+      </geometry>
+      <material name="wheel_dark_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.050" length="0.036"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="0 0.19 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="25.0" velocity="20.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <inertial>
+      <origin xyz="1.24856797825319E-18 7.55380990688226E-05 6.93889390390723E-18" rpy="0 0 0"/>
+      <mass value="0.261347936876938"/>
+      <inertia ixx="0.000194577388479522" ixy="-6.96042079012303E-21" ixz="-9.80859741290546E-21"
+               iyy="0.000332592333091025" iyz="2.67203481673353E-21" izz="0.000194577388479522"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/right_wheel_link.STL"/>
+      </geometry>
+      <material name="wheel_dark_rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder radius="0.050" length="0.036"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.19 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="25.0" velocity="20.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- 4x SUPPORT CASTERS (Ground Contact at z=0.0 base_footprint)               -->
+  <!-- ========================================================================= -->
+  <link name="caster_fl_link">
+    <inertial>
+      <origin xyz="5.24993529331941E-05 3.96852424245364E-05 -0.0143777665930952" rpy="0 0 0"/>
+      <mass value="0.0504728210036527"/>
+      <inertia ixx="2.22400701013638E-05" ixy="-9.1321933138407E-07" ixz="-1.79733529836779E-09"
+               iyy="1.2163697814445E-05" iyz="-5.36010785686941E-09" izz="2.58244758397892E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/caster_fl_link.STL"/>
+      </geometry>
+      <material name="caster_steel_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0240" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0137"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_fl_joint" type="fixed">
+    <origin xyz="0.175 0.165 -0.0123" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="caster_fl_link"/>
+  </joint>
+
+  <link name="caster_fr_link">
+    <inertial>
+      <origin xyz="5.24993529332218E-05 3.96852424244809E-05 -0.0143777665930952" rpy="0 0 0"/>
+      <mass value="0.0504728210036527"/>
+      <inertia ixx="2.22400701013639E-05" ixy="-9.13219331384079E-07" ixz="-1.79733529836678E-09"
+               iyy="1.2163697814445E-05" iyz="-5.360107856876E-09" izz="2.58244758397893E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/caster_fr_link.STL"/>
+      </geometry>
+      <material name="caster_steel_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0240" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0137"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_fr_joint" type="fixed">
+    <origin xyz="0.175 -0.165 -0.0123" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="caster_fr_link"/>
+  </joint>
+
+  <link name="caster_rl_link">
+    <inertial>
+      <origin xyz="5.24993529331941E-05 3.96852424245364E-05 -0.0143777665930952" rpy="0 0 0"/>
+      <mass value="0.0504728210036527"/>
+      <inertia ixx="2.22400701013638E-05" ixy="-9.13219331384063E-07" ixz="-1.79733529835989E-09"
+               iyy="1.2163697814445E-05" iyz="-5.36010785685074E-09" izz="2.58244758397892E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/caster_rl_link.STL"/>
+      </geometry>
+      <material name="caster_steel_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0240" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0137"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_rl_joint" type="fixed">
+    <origin xyz="-0.175 0.165 -0.0123" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="caster_rl_link"/>
+  </joint>
+
+  <link name="caster_rr_link">
+    <inertial>
+      <origin xyz="5.24993529331386E-05 3.96852424245364E-05 -0.0143777665930952" rpy="0 0 0"/>
+      <mass value="0.0504728210036527"/>
+      <inertia ixx="2.22400701013638E-05" ixy="-9.13219331384071E-07" ixz="-1.79733529835886E-09"
+               iyy="1.2163697814445E-05" iyz="-5.36010785685791E-09" izz="2.58244758397893E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/caster_rr_link.STL"/>
+      </geometry>
+      <material name="caster_steel_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0240" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0137"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_rr_joint" type="fixed">
+    <origin xyz="-0.175 -0.165 -0.0123" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="caster_rr_link"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- Simulated 360-Deg 2D LiDAR + ROS2 laser_frame ALIAS                                       -->
+  <!-- ========================================================================= -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="-0.000572419796302653 -0.000163286495848909 -0.00771323062142434" rpy="0 0 0"/>
+      <mass value="0.183681355711299"/>
+      <inertia ixx="6.73195103943055E-05" ixy="3.56054972755621E-07" ixz="1.67828996014649E-08"
+               iyy="6.77454972628587E-05" iyz="2.97432674427278E-08" izz="0.000121995515007253"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/lidar_link.STL"/>
+      </geometry>
+      <material name="lidar_anodized_black"/>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.215 0 0.118" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+
+  <link name="laser_frame"/>
+
+  <joint name="laser_frame_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="lidar_link"/>
+    <child link="laser_frame"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- CHEST CAMERA + OPTICAL FRAMES                                             -->
+  <!-- ========================================================================= -->
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="-0.0124440209181951 1.12654225790753E-05 -0.000136108251320266" rpy="0 0 0"/>
+      <mass value="0.107910426267565"/>
+      <inertia ixx="7.12550254887468E-05" ixy="-1.78469974817998E-08" ixz="4.92978324167316E-08"
+               iyy="7.7100212391826E-06" iyz="2.48298505802146E-10" izz="7.02567361018242E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/camera_link.STL"/>
+      </geometry>
+      <material name="camera_aluminum"/>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.0819999999999999 0 1.262" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+  </joint>
+
+  <link name="camera_depth_optical_frame"/>
+
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+    <parent link="camera_link"/>
+    <child link="camera_depth_optical_frame"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- ULTRASONIC SENSORS + HARDWARE BRIDGE / SONAR COMPATIBILITY FRAMES         -->
+  <!-- ========================================================================= -->
+  <link name="ultrasonic_link">
+    <inertial>
+      <origin xyz="-0.0043421177805298 8.79204172066623E-20 0" rpy="0 0 0"/>
+      <mass value="0.00312358295010431"/>
+      <inertia ixx="1.10399038532248E-07" ixy="3.50089916701907E-24" ixz="-7.74449172647922E-24"
+               iyy="1.07847754298537E-07" iyz="7.21301494146241E-24" izz="1.07847754298537E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/ultrasonic_link.STL"/>
+      </geometry>
+      <material name="ultrasonic_titanium"/>
+    </visual>
+  </link>
+
+  <joint name="ultrasonic_joint" type="fixed">
+    <origin xyz="0.1169 0 0.712" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="ultrasonic_link"/>
+  </joint>
+
+  <link name="ultrasonic_rear_left_link">
+    <inertial>
+      <origin xyz="0.0043421177805299 0 -2.77555756156289E-17" rpy="0 0 0"/>
+      <mass value="0.00312358295010432"/>
+      <inertia ixx="1.10399038532249E-07" ixy="4.41938159483093E-24" ixz="-4.85958705364582E-25"
+               iyy="1.07847754298537E-07" iyz="-6.61744490042475E-26" izz="1.07847754298537E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/ultrasonic_rear_left_link.STL"/>
+      </geometry>
+      <material name="ultrasonic_titanium"/>
+    </visual>
+  </link>
+
+  <joint name="ultrasonic_rear_left_joint" type="fixed">
+    <origin xyz="-0.2839 0.152 0.10367" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="ultrasonic_rear_left_link"/>
+  </joint>
+
+  <link name="ultrasonic_rear_right_link">
+    <inertial>
+      <origin xyz="0.0043421177805299 -2.77555756156289E-17 -2.77555756156289E-17" rpy="0 0 0"/>
+      <mass value="0.00312358295010432"/>
+      <inertia ixx="1.10399038532249E-07" ixy="4.41938159483093E-24" ixz="-4.85958705364583E-25"
+               iyy="1.07847754298537E-07" iyz="-6.61744490042475E-26" izz="1.07847754298537E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/ultrasonic_rear_right_link.STL"/>
+      </geometry>
+      <material name="ultrasonic_titanium"/>
+    </visual>
+  </link>
+
+  <joint name="ultrasonic_rear_right_joint" type="fixed">
+    <origin xyz="-0.2839 -0.152 0.10367" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="ultrasonic_rear_right_link"/>
+  </joint>
+
+  <link name="ultrasonic_beam_link"/>
+  <joint name="ultrasonic_beam_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="ultrasonic_link"/>
+    <child link="ultrasonic_beam_link"/>
+  </joint>
+
+  <link name="ultrasonic_rear_left_beam_link"/>
+  <joint name="ultrasonic_rear_left_beam_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 3.141592653589793"/>
+    <parent link="ultrasonic_rear_left_link"/>
+    <child link="ultrasonic_rear_left_beam_link"/>
+  </joint>
+
+  <link name="ultrasonic_rear_right_beam_link"/>
+  <joint name="ultrasonic_rear_right_beam_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 3.141592653589793"/>
+    <parent link="ultrasonic_rear_right_link"/>
+    <child link="ultrasonic_rear_right_beam_link"/>
+  </joint>
+
+  <!-- Compatibility frames for nammy_imu / nammy_sonar / simulated_diff_drive_controller -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0.0 0.0 0.06" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+
+  <link name="front_sonar_link"/>
+  <joint name="front_sonar_joint" type="fixed">
+    <origin xyz="0.250 0.0 0.035" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_sonar_link"/>
+  </joint>
+
+  <link name="left_sonar_link"/>
+  <joint name="left_sonar_joint" type="fixed">
+    <origin xyz="0.225 0.125 0.035" rpy="0 0 0.5235987755982988"/>
+    <parent link="base_link"/>
+    <child link="left_sonar_link"/>
+  </joint>
+
+  <link name="right_sonar_link"/>
+  <joint name="right_sonar_joint" type="fixed">
+    <origin xyz="0.225 -0.125 0.035" rpy="0 0 -0.5235987755982988"/>
+    <parent link="base_link"/>
+    <child link="right_sonar_link"/>
+  </joint>
+
+  <link name="rear_sonar_link"/>
+  <joint name="rear_sonar_joint" type="fixed">
+    <origin xyz="-0.250 0.0 0.035" rpy="0 0 3.141592653589793"/>
+    <parent link="base_link"/>
+    <child link="rear_sonar_link"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- SERVING TRAYS, CHEST DISPLAY & HEAD ASSEMBLY                              -->
+  <!-- ========================================================================= -->
+  <link name="lower_tray_link">
+    <inertial>
+      <origin xyz="2.22044604925031E-16 -9.14740817800205E-17 0.00723043793006861" rpy="0 0 0"/>
+      <mass value="1.53712905894317"/>
+      <inertia ixx="0.0379329498750731" ixy="5.0344422367316E-08" ixz="-2.29401596037526E-18"
+               iyy="0.0201088681739589" iyz="-3.04324046971477E-18" izz="0.0578989063473352"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/lower_tray_link.STL"/>
+      </geometry>
+      <material name="tray_matte_charcoal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.373 0.5206 0.024"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lower_tray_joint" type="fixed">
+    <origin xyz="0.3215 0 0.7247" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lower_tray_link"/>
+  </joint>
+
+  <link name="upper_tray_link">
+    <inertial>
+      <origin xyz="1.11022302462516E-16 1.19577564736533E-16 0.00723043793006872" rpy="0 0 0"/>
+      <mass value="1.53712905894317"/>
+      <inertia ixx="0.0379329498750731" ixy="5.03444223866919E-08" ixz="-4.95677284778552E-18"
+               iyy="0.0201088681739588" iyz="-4.52236019872096E-18" izz="0.0578989063473352"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/upper_tray_link.STL"/>
+      </geometry>
+      <material name="tray_matte_charcoal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.373 0.5206 0.024"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="upper_tray_joint" type="fixed">
+    <origin xyz="0.3215 0 1.0055" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="upper_tray_link"/>
+  </joint>
+
+  <link name="chest_display_link">
+    <inertial>
+      <origin xyz="-0.0157298321487096 6.22169710125236E-10 -0.0035429619965377" rpy="0 0 0"/>
+      <mass value="1.29602866119844"/>
+      <inertia ixx="0.00852260707746045" ixy="1.15583149886342E-11" ixz="0.000487894550527122"
+               iyy="0.00226512984082237" iyz="1.65980530849713E-11" izz="0.00705888525646676"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/chest_display_link.STL"/>
+      </geometry>
+      <material name="display_glass_slate"/>
+    </visual>
+  </link>
+
+  <joint name="chest_display_joint" type="fixed">
+    <origin xyz="0.0964999999999999 0 1.165" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="chest_display_link"/>
+  </joint>
+
+  <link name="head_link">
+    <inertial>
+      <origin xyz="-0.00287645301680151 -6.21035053079355E-08 0.111310358080044" rpy="0 0 0"/>
+      <mass value="9.5936863914357"/>
+      <inertia ixx="0.0751336046969256" ixy="-2.38122735514965E-07" ixz="-0.000166140547037159"
+               iyy="0.0627360316625142" iyz="-6.48233340724613E-08" izz="0.0753434122222834"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/head_link.STL"/>
+      </geometry>
+      <material name="head_pearl_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.006 0 0.114" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.142" length="0.228"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="head_joint" type="fixed">
+    <origin xyz="-0.0620000000000002 0 1.347" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="head_link"/>
+  </joint>
+
+  <link name="head_visor_link">
+    <inertial>
+      <origin xyz="0.110254118688414 -7.27971197901399E-07 0.108029583983551" rpy="0 0 0"/>
+      <mass value="1.22788018208149"/>
+      <inertia ixx="0.00439082170161657" ixy="-1.73415106917836E-08" ixz="9.81805951395765E-06"
+               iyy="0.0016649943722352" iyz="4.45919723285424E-08" izz="0.00345843903015274"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://nammy_description/meshes/head_visor_link.STL"/>
+      </geometry>
+      <material name="head_visor_black"/>
+    </visual>
+  </link>
+
+  <joint name="head_visor_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="head_link"/>
+    <child link="head_visor_link"/>
+  </joint>
+
+  <!-- ========================================================================= -->
+  <!-- GAZEBO HARMONIC (GZ SIM) MATERIALS, FRICTION & CONTACT PROPERTIES         -->
+  <!-- ========================================================================= -->
+  <gazebo reference="base_link">
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.93 0.94 0.96 1.0</ambient>
+        <diffuse>0.93 0.94 0.96 1.0</diffuse>
+        <specular>0.6 0.6 0.65 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="red_torso_link">
+    <visual>
+      <material>
+        <ambient>0.78 0.04 0.05 1.0</ambient>
+        <diffuse>0.78 0.04 0.05 1.0</diffuse>
+        <specular>0.4 0.2 0.2 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="led_underglow_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.02 0.80 1.00 1.0</ambient>
+        <diffuse>0.02 0.80 1.00 1.0</diffuse>
+        <emissive>0.02 0.70 0.95 1.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="chassis_belly_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.18 0.19 0.21 1.0</ambient>
+        <diffuse>0.18 0.19 0.21 1.0</diffuse>
+        <specular>0.25 0.25 0.28 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="tray_brackets_link">
+    <visual>
+      <material>
+        <ambient>0.36 0.38 0.42 1.0</ambient>
+        <diffuse>0.36 0.38 0.42 1.0</diffuse>
+        <specular>0.5 0.5 0.55 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="metal_hardware_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.72 0.74 0.78 1.0</ambient>
+        <diffuse>0.72 0.74 0.78 1.0</diffuse>
+        <specular>0.7 0.7 0.75 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="mounts_black_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.09 0.10 0.11 1.0</ambient>
+        <diffuse>0.09 0.10 0.11 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="fasteners_chrome_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.84 0.86 0.89 1.0</ambient>
+        <diffuse>0.84 0.86 0.89 1.0</diffuse>
+        <specular>0.85 0.85 0.90 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="left_wheel_link">
+    <mu1>1.2</mu1>
+    <mu2>1.0</mu2>
+    <kp>500000.0</kp>
+    <kd>50.0</kd>
+    <minDepth>0.0005</minDepth>
+    <visual>
+      <material>
+        <ambient>0.14 0.14 0.16 1.0</ambient>
+        <diffuse>0.14 0.14 0.16 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="right_wheel_link">
+    <mu1>1.2</mu1>
+    <mu2>1.0</mu2>
+    <kp>500000.0</kp>
+    <kd>50.0</kd>
+    <minDepth>0.0005</minDepth>
+    <visual>
+      <material>
+        <ambient>0.14 0.14 0.16 1.0</ambient>
+        <diffuse>0.14 0.14 0.16 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="caster_fl_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <visual>
+      <material>
+        <ambient>0.42 0.44 0.48 1.0</ambient>
+        <diffuse>0.42 0.44 0.48 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="caster_fr_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <visual>
+      <material>
+        <ambient>0.42 0.44 0.48 1.0</ambient>
+        <diffuse>0.42 0.44 0.48 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="caster_rl_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <visual>
+      <material>
+        <ambient>0.42 0.44 0.48 1.0</ambient>
+        <diffuse>0.42 0.44 0.48 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="caster_rr_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <visual>
+      <material>
+        <ambient>0.42 0.44 0.48 1.0</ambient>
+        <diffuse>0.42 0.44 0.48 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="lidar_link">
+    <visual>
+      <visibility_flags>1</visibility_flags>
+      <material>
+        <ambient>0.10 0.11 0.13 1.0</ambient>
+        <diffuse>0.10 0.11 0.13 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="camera_link">
+    <visual>
+      <material>
+        <ambient>0.76 0.79 0.83 1.0</ambient>
+        <diffuse>0.76 0.79 0.83 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="lower_tray_link">
+    <visual>
+      <material>
+        <ambient>0.15 0.15 0.17 1.0</ambient>
+        <diffuse>0.15 0.15 0.17 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="upper_tray_link">
+    <visual>
+      <material>
+        <ambient>0.15 0.15 0.17 1.0</ambient>
+        <diffuse>0.15 0.15 0.17 1.0</diffuse>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="chest_display_link">
+    <visual>
+      <material>
+        <ambient>0.08 0.12 0.18 1.0</ambient>
+        <diffuse>0.10 0.16 0.24 1.0</diffuse>
+        <emissive>0.0 0.18 0.30 1.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="head_link">
+    <visual>
+      <material>
+        <ambient>0.93 0.94 0.96 1.0</ambient>
+        <diffuse>0.93 0.94 0.96 1.0</diffuse>
+        <specular>0.6 0.6 0.65 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="head_visor_link">
+    <visual>
+      <material>
+        <ambient>0.04 0.04 0.05 1.0</ambient>
+        <diffuse>0.04 0.04 0.05 1.0</diffuse>
+        <specular>0.8 0.8 0.85 1.0</specular>
+      </material>
+    </visual>
+  </gazebo>
+
+  <!-- ========================================================================= -->
+  <!-- GAZEBO HARMONIC (GZ SIM) PLUGINS & SENSORS (v1.1 1:1 CAD Parameters)      -->
+  <!-- ========================================================================= -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.380</wheel_separation>
+      <wheel_radius>0.050</wheel_radius>
+      <max_linear_acceleration>1.2</max_linear_acceleration>
+      <min_linear_acceleration>-1.2</min_linear_acceleration>
+      <max_angular_acceleration>2.5</max_angular_acceleration>
+      <min_angular_acceleration>-2.5</min_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/gz_odom_tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <!-- Simulated 360-Deg 2D LiDAR 360-deg Gazebo GPU LiDAR (uses visibility_mask=2 to ignore self chassis bay) -->
+  <gazebo reference="laser_frame">
+    <sensor name="sim_lidar_2d" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <frame_id>laser_frame</frame_id>
+      <gz_frame_id>laser_frame</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.1415927</min_angle>
+            <max_angle>3.1415927</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <visibility_mask>2</visibility_mask>
+      </lidar>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+    </sensor>
+  </gazebo>
+
+  <!-- Simulated 9-DOF IMU Sensor -->
+  <gazebo reference="imu_link">
+    <sensor name="sim_imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <topic>/imu/data</topic>
+      <frame_id>imu_link</frame_id>
+      <gz_frame_id>imu_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+  <!-- Chest Front Vision Camera (clear of camera_link front face) -->
+  <gazebo reference="camera_link">
+    <sensor name="sim_chest_camera" type="camera">
+      <pose>0.005 0 0 0 0 0</pose>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>100.0</far>
+        </clip>
+      </camera>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <topic>/camera/image_raw</topic>
+      <frame_id>camera_optical_frame</frame_id>
+      <gz_frame_id>camera_optical_frame</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+</robot>

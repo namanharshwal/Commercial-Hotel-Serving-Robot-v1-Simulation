@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version="1.8">
+  <model name="hotel_luggage_cart">
+    <static>true</static>
+    <link name="cart_link">
+      <!-- Real LiDAR/Nav2 detectable physical collision -->
+      <collision name="cart_col">
+        <pose>0 0 0.50 0 0 0</pose>
+        <geometry><box><size>0.56 0.76 0.98</size></box></geometry>
+      </collision>
+      <!-- Wheels -->
+      <visual name="w1"><pose>0.20 0.30 0.06 1.57 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual>
+      <visual name="w2"><pose>-0.20 0.30 0.06 1.57 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual>
+      <visual name="w3"><pose>0.20 -0.30 0.06 1.57 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual>
+      <visual name="w4"><pose>-0.20 -0.30 0.06 1.57 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.03</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material></visual>
+      <!-- Burgundy Carpeted Deck -->
+      <visual name="deck">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry><box><size>0.54 0.74 0.07</size></box></geometry>
+        <material><ambient>0.42 0.05 0.10 1</ambient><diffuse>0.58 0.08 0.14 1</diffuse></material>
+      </visual>
+      <!-- Brass Frame Upright Pipes & Top Arch -->
+      <visual name="p1"><pose>0.22 0.32 0.62 0 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.90</length></cylinder></geometry><material><ambient>0.82 0.64 0.16 1</ambient><diffuse>0.94 0.76 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.15</roughness></metal></pbr></material></visual>
+      <visual name="p2"><pose>-0.22 0.32 0.62 0 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.90</length></cylinder></geometry><material><ambient>0.82 0.64 0.16 1</ambient><diffuse>0.94 0.76 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.15</roughness></metal></pbr></material></visual>
+      <visual name="p3"><pose>0.22 -0.32 0.62 0 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.90</length></cylinder></geometry><material><ambient>0.82 0.64 0.16 1</ambient><diffuse>0.94 0.76 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.15</roughness></metal></pbr></material></visual>
+      <visual name="p4"><pose>-0.22 -0.32 0.62 0 0 0</pose><geometry><cylinder><radius>0.018</radius><length>0.90</length></cylinder></geometry><material><ambient>0.82 0.64 0.16 1</ambient><diffuse>0.94 0.76 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.15</roughness></metal></pbr></material></visual>
+      <visual name="top_bar"><pose>0 0 1.07 0 0 0</pose><geometry><box><size>0.46 0.68 0.036</size></box></geometry><material><ambient>0.82 0.64 0.16 1</ambient><diffuse>0.94 0.76 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.15</roughness></metal></pbr></material></visual>
+      <!-- Suitcases on Cart -->
+      <visual name="suitcase_1"><pose>0 0.10 0.36 0 0 0.12</pose><geometry><box><size>0.36 0.26 0.36</size></box></geometry><material><ambient>0.14 0.22 0.38 1</ambient><diffuse>0.18 0.28 0.48 1</diffuse><pbr><metal><roughness>0.55</roughness></metal></pbr></material></visual>
+      <visual name="suitcase_2"><pose>-0.04 -0.16 0.29 0 0 -0.15</pose><geometry><box><size>0.32 0.20 0.22</size></box></geometry><material><ambient>0.48 0.28 0.14 1</ambient><diffuse>0.62 0.38 0.18 1</diffuse><pbr><metal><roughness>0.5</roughness></metal></pbr></material></visual>
+    </link>
+  </model>
+</sdf>

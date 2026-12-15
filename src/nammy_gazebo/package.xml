@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nammy_gazebo</name>
+  <version>1.0.0</version>
+  <description>Gazebo Harmonic Simulation Package and 6-Floor Luxury Hotel World for Nammy Robot</description>
+  <maintainer email="namanharshwal@gmail.com">Naman Harshwal</maintainer>
+  <author email="namanharshwal@gmail.com">Naman Harshwal</author>
+  <license>Proprietary - All Rights Reserved</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>nammy_description</exec_depend>
+  <exec_depend>nammy_navigation</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+  <!-- Hardware & Mechanical Design Engineer / Roboroid Owner: Rajkumar Rao -->
+</package>

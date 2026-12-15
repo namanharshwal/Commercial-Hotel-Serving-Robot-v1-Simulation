@@ -1,0 +1,904 @@
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version='1.11'>
+  <model name='nammy_robot'>
+    <link name='base_footprint'>
+      <inertial>
+        <pose>-0.0097138324769098384 -1.271240837405377e-05 0.76650560790981759 0 0 0</pose>
+        <mass>57.926904375500719</mass>
+        <inertia>
+          <ixx>13.126067739540639</ixx>
+          <ixy>3.841381478603681e-05</ixy>
+          <ixz>0.1033140577591822</ixz>
+          <iyy>13.62514979931758</iyy>
+          <iyz>-7.7322516185687783e-05</iyz>
+          <izz>2.1619878866601279</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_footprint_fixed_joint_lump__base_link_collision'>
+        <pose>0.0033999999999999998 0 0.19500000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.59999999999999998 0.57799999999999996 0.29999999999999999</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0.20000000000000001</mu>
+              <mu2>0.20000000000000001</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__caster_fl_link_collision_1'>
+        <pose>0.17499999999999999 0.16500000000000001 0.0137 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0137</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__caster_fr_link_collision_2'>
+        <pose>0.17499999999999999 -0.16500000000000001 0.0137 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0137</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__caster_rl_link_collision_3'>
+        <pose>-0.17499999999999999 0.16500000000000001 0.0137 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0137</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__caster_rr_link_collision_4'>
+        <pose>-0.17499999999999999 -0.16500000000000001 0.0137 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0137</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__head_link_collision_5'>
+        <pose>-0.056000000000000202 0 1.5109999999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.22800000000000001</length>
+            <radius>0.14199999999999999</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__lower_tray_link_collision_6'>
+        <pose>0.32150000000000001 0 0.78670000000000007 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.373 0.52059999999999995 0.024</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__red_torso_link_collision_7'>
+        <pose>-0.019 0 0.84800000000000009 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.45500000000000002 0.46500000000000002 0.94599999999999995</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__upper_tray_link_collision_8'>
+        <pose>0.32150000000000001 0 1.0674999999999999 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.373 0.52059999999999995 0.024</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.930000007 0.939999998 0.959999979 1</ambient>
+          <diffuse>0.930000007 0.939999998 0.959999979 1</diffuse>
+          <specular>0.600000024 0.600000024 0.649999976 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__camera_link_visual_1'>
+        <pose>0.081999999999999906 0 1.3120000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/camera_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.75999999 0.790000021 0.829999983 1</ambient>
+          <diffuse>0.75999999 0.790000021 0.829999983 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__caster_fl_link_visual_2'>
+        <pose>0.17499999999999999 0.16500000000000001 0.037699999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/caster_fl_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.419999987 0.439999998 0.479999989 1</ambient>
+          <diffuse>0.419999987 0.439999998 0.479999989 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__caster_fr_link_visual_3'>
+        <pose>0.17499999999999999 -0.16500000000000001 0.037699999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/caster_fr_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.419999987 0.439999998 0.479999989 1</ambient>
+          <diffuse>0.419999987 0.439999998 0.479999989 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__caster_rl_link_visual_4'>
+        <pose>-0.17499999999999999 0.16500000000000001 0.037699999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/caster_rl_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.419999987 0.439999998 0.479999989 1</ambient>
+          <diffuse>0.419999987 0.439999998 0.479999989 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__caster_rr_link_visual_5'>
+        <pose>-0.17499999999999999 -0.16500000000000001 0.037699999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/caster_rr_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.419999987 0.439999998 0.479999989 1</ambient>
+          <diffuse>0.419999987 0.439999998 0.479999989 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__chassis_belly_link_visual_6'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/chassis_belly_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.180000007 0.189999998 0.209999993 1</ambient>
+          <diffuse>0.180000007 0.189999998 0.209999993 1</diffuse>
+          <specular>0.25 0.25 0.280000001 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__chest_display_link_visual_7'>
+        <pose>0.096499999999999905 0 1.2150000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/chest_display_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.0799999982 0.119999997 0.180000007 1</ambient>
+          <diffuse>0.100000001 0.159999996 0.239999995 1</diffuse>
+          <emissive>0 0.180000007 0.300000012 1</emissive>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fasteners_chrome_link_visual_8'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/fasteners_chrome_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.839999974 0.860000014 0.889999986 1</ambient>
+          <diffuse>0.839999974 0.860000014 0.889999986 1</diffuse>
+          <specular>0.850000024 0.850000024 0.899999976 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__head_link_visual_9'>
+        <pose>-0.062000000000000201 0 1.397 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/head_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.930000007 0.939999998 0.959999979 1</ambient>
+          <diffuse>0.930000007 0.939999998 0.959999979 1</diffuse>
+          <specular>0.600000024 0.600000024 0.649999976 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__head_visor_link_visual_10'>
+        <pose>-0.062000000000000201 0 1.397 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/head_visor_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.0399999991 0.0399999991 0.0500000007 1</ambient>
+          <diffuse>0.0399999991 0.0399999991 0.0500000007 1</diffuse>
+          <specular>0.800000012 0.800000012 0.850000024 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__led_underglow_link_visual_11'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/led_underglow_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.0199999996 0.800000012 1 1</ambient>
+          <diffuse>0.0199999996 0.800000012 1 1</diffuse>
+          <emissive>0.0199999996 0.699999988 0.949999988 1</emissive>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__lidar_link_visual_12'>
+        <pose>0.215 0 0.16800000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/lidar_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.100000001 0.109999999 0.129999995 1</ambient>
+          <diffuse>0.100000001 0.109999999 0.129999995 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__lower_tray_link_visual_13'>
+        <pose>0.32150000000000001 0 0.77470000000000006 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/lower_tray_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.150000006 0.150000006 0.170000002 1</ambient>
+          <diffuse>0.150000006 0.150000006 0.170000002 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__metal_hardware_link_visual_14'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/metal_hardware_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.720000029 0.74000001 0.779999971 1</ambient>
+          <diffuse>0.720000029 0.74000001 0.779999971 1</diffuse>
+          <specular>0.699999988 0.699999988 0.75 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__mounts_black_link_visual_15'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/mounts_black_link.STL</uri>
+          </mesh>
+        </geometry>
+        <visibility_flags>1</visibility_flags>
+        <material>
+          <ambient>0.0900000036 0.100000001 0.109999999 1</ambient>
+          <diffuse>0.0900000036 0.100000001 0.109999999 1</diffuse>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__red_torso_link_visual_16'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/red_torso_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.779999971 0.0399999991 0.0500000007 1</ambient>
+          <diffuse>0.779999971 0.0399999991 0.0500000007 1</diffuse>
+          <specular>0.400000006 0.200000003 0.200000003 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__tray_brackets_link_visual_17'>
+        <pose>0 0 0.050000000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/tray_brackets_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.360000014 0.379999995 0.419999987 1</ambient>
+          <diffuse>0.360000014 0.379999995 0.419999987 1</diffuse>
+          <specular>0.5 0.5 0.550000012 1</specular>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__ultrasonic_link_visual_18'>
+        <pose>0.1169 0 0.76200000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/ultrasonic_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.775000036 0.81249994 0.862500012 1</diffuse>
+          <ambient>0.775000036 0.81249994 0.862500012 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__ultrasonic_rear_left_link_visual_19'>
+        <pose>-0.28389999999999999 0.152 0.15367 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/ultrasonic_rear_left_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.775000036 0.81249994 0.862500012 1</diffuse>
+          <ambient>0.775000036 0.81249994 0.862500012 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__ultrasonic_rear_right_link_visual_20'>
+        <pose>-0.28389999999999999 -0.152 0.15367 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/ultrasonic_rear_right_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.775000036 0.81249994 0.862500012 1</diffuse>
+          <ambient>0.775000036 0.81249994 0.862500012 1</ambient>
+        </material>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__upper_tray_link_visual_21'>
+        <pose>0.32150000000000001 0 1.0555000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/upper_tray_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.150000006 0.150000006 0.170000002 1</ambient>
+          <diffuse>0.150000006 0.150000006 0.170000002 1</diffuse>
+        </material>
+      </visual>
+      <sensor name='sim_chest_camera' type='camera'>
+        <camera>
+          <horizontal_fov>1.0469999999999999</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+          </image>
+          <clip>
+            <near>0.10000000000000001</near>
+            <far>100</far>
+          </clip>
+        </camera>
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <topic>/camera/image_raw</topic>
+        <pose>0.086999999999999994 0 1.3120000000000001 0 0 0</pose>
+        <frame_id>camera_optical_frame</frame_id>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+      </sensor>
+      <sensor name='sim_imu_sensor' type='imu'>
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <topic>/imu/data</topic>
+        <pose>0 0 0.11 0 0 0</pose>
+        <frame_id>imu_link</frame_id>
+        <gz_frame_id>imu_link</gz_frame_id>
+        <imu/>
+      </sensor>
+      <sensor name='sim_lidar_2d' type='gpu_lidar'>
+        <topic>/scan</topic>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.1415926999999999</min_angle>
+              <max_angle>3.1415926999999999</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>12</max>
+            <resolution>0.01</resolution>
+          </range>
+          <visibility_mask>2</visibility_mask>
+        </lidar>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <pose>0.215 0 0.16800000000000001 0 0 0</pose>
+        <frame_id>laser_frame</frame_id>
+        <gz_frame_id>laser_frame</gz_frame_id>
+      </sensor>
+    </link>
+    <joint name='left_wheel_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0 0.19 0.050000000000000003 0 0 0</pose>
+      <parent>base_footprint</parent>
+      <child>left_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>25</effort>
+          <velocity>20</velocity>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_wheel_link'>
+      <pose relative_to='left_wheel_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-1.2485679782531899e-18 -7.5538099068850299e-05 1.38777878078145e-17 0 0 0</pose>
+        <mass>0.26134793687693803</mass>
+        <inertia>
+          <ixx>0.00019457738847952199</ixx>
+          <ixy>-6.9604207901230302e-21</ixy>
+          <ixz>9.8085974129054604e-21</ixz>
+          <iyy>0.00033259233309102502</iyy>
+          <iyz>-2.6720348167335299e-21</iyz>
+          <izz>0.00019457738847952199</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_wheel_link_collision'>
+        <pose>0 0 0 1.5707963000000003 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035999999999999997</length>
+            <radius>0.050000000000000003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>500000</kp>
+              <kd>50</kd>
+              <min_depth>0.00050000000000000001</min_depth>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>1.2</mu>
+              <mu2>1</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_wheel_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/left_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.140000001 0.140000001 0.159999996 1</ambient>
+          <diffuse>0.140000001 0.140000001 0.159999996 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wheel_joint' type='revolute'>
+      <pose relative_to='base_footprint'>0 -0.19 0.050000000000000003 0 0 0</pose>
+      <parent>base_footprint</parent>
+      <child>right_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>25</effort>
+          <velocity>20</velocity>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+        <dynamics>
+          <damping>0.10000000000000001</damping>
+          <friction>0.050000000000000003</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_wheel_link'>
+      <pose relative_to='right_wheel_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>1.2485679782531899e-18 7.5538099068822598e-05 6.9388939039072299e-18 0 0 0</pose>
+        <mass>0.26134793687693803</mass>
+        <inertia>
+          <ixx>0.00019457738847952199</ixx>
+          <ixy>-6.9604207901230302e-21</ixy>
+          <ixz>-9.8085974129054604e-21</ixz>
+          <iyy>0.00033259233309102502</iyy>
+          <iyz>2.6720348167335299e-21</iyz>
+          <izz>0.00019457738847952199</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_wheel_link_collision'>
+        <pose>0 0 0 1.5707963000000003 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035999999999999997</length>
+            <radius>0.050000000000000003</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <kp>500000</kp>
+              <kd>50</kd>
+              <min_depth>0.00050000000000000001</min_depth>
+            </ode>
+          </contact>
+          <friction>
+            <ode>
+              <mu>1.2</mu>
+              <mu2>1</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_wheel_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://nammy_description/meshes/right_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.140000001 0.140000001 0.159999996 1</ambient>
+          <diffuse>0.140000001 0.140000001 0.159999996 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <plugin name='gz::sim::systems::DiffDrive' filename='gz-sim-diff-drive-system'>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.380</wheel_separation>
+      <wheel_radius>0.050</wheel_radius>
+      <max_linear_acceleration>1.2</max_linear_acceleration>
+      <min_linear_acceleration>-1.2</min_linear_acceleration>
+      <max_angular_acceleration>2.5</max_angular_acceleration>
+      <min_angular_acceleration>-2.5</min_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/gz_odom_tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin name='gz::sim::systems::JointStatePublisher' filename='gz-sim-joint-state-publisher-system'>
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+    <frame name='camera_depth_optical_joint' attached_to='camera_link'>
+      <pose>0 0 0 -1.5707963267948959 -5.5511151231257827e-17 -1.5707963267948959</pose>
+    </frame>
+    <frame name='camera_depth_optical_frame' attached_to='camera_depth_optical_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='camera_optical_joint' attached_to='camera_link'>
+      <pose>0 0 0 -1.5707963267948959 -5.5511151231257827e-17 -1.5707963267948959</pose>
+    </frame>
+    <frame name='camera_optical_frame' attached_to='camera_optical_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='camera_joint' attached_to='base_link'>
+      <pose>0.081999999999999906 0 1.262 0 0 0</pose>
+    </frame>
+    <frame name='camera_link' attached_to='camera_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='caster_fl_joint' attached_to='base_link'>
+      <pose>0.17499999999999999 0.16500000000000001 -0.0123 0 0 0</pose>
+    </frame>
+    <frame name='caster_fl_link' attached_to='caster_fl_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='caster_fr_joint' attached_to='base_link'>
+      <pose>0.17499999999999999 -0.16500000000000001 -0.0123 0 0 0</pose>
+    </frame>
+    <frame name='caster_fr_link' attached_to='caster_fr_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='caster_rl_joint' attached_to='base_link'>
+      <pose>-0.17499999999999999 0.16500000000000001 -0.0123 0 0 0</pose>
+    </frame>
+    <frame name='caster_rl_link' attached_to='caster_rl_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='caster_rr_joint' attached_to='base_link'>
+      <pose>-0.17499999999999999 -0.16500000000000001 -0.0123 0 0 0</pose>
+    </frame>
+    <frame name='caster_rr_link' attached_to='caster_rr_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='chassis_belly_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='chassis_belly_link' attached_to='chassis_belly_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='chest_display_joint' attached_to='base_link'>
+      <pose>0.096499999999999905 0 1.165 0 0 0</pose>
+    </frame>
+    <frame name='chest_display_link' attached_to='chest_display_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fasteners_chrome_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fasteners_chrome_link' attached_to='fasteners_chrome_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='front_sonar_joint' attached_to='base_link'>
+      <pose>0.25 0 0.035000000000000003 0 0 0</pose>
+    </frame>
+    <frame name='front_sonar_link' attached_to='front_sonar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='head_visor_joint' attached_to='head_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='head_visor_link' attached_to='head_visor_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='head_joint' attached_to='base_link'>
+      <pose>-0.062000000000000201 0 1.347 0 0 0</pose>
+    </frame>
+    <frame name='head_link' attached_to='head_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='imu_joint' attached_to='base_link'>
+      <pose>0 0 0.059999999999999998 0 0 0</pose>
+    </frame>
+    <frame name='imu_link' attached_to='imu_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='led_underglow_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='led_underglow_link' attached_to='led_underglow_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='left_sonar_joint' attached_to='base_link'>
+      <pose>0.22500000000000001 0.125 0.035000000000000003 0 0 0.52359877559829882</pose>
+    </frame>
+    <frame name='left_sonar_link' attached_to='left_sonar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='laser_frame_joint' attached_to='lidar_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='laser_frame' attached_to='laser_frame_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='lidar_joint' attached_to='base_link'>
+      <pose>0.215 0 0.11799999999999999 0 0 0</pose>
+    </frame>
+    <frame name='lidar_link' attached_to='lidar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='lower_tray_joint' attached_to='base_link'>
+      <pose>0.32150000000000001 0 0.72470000000000001 0 0 0</pose>
+    </frame>
+    <frame name='lower_tray_link' attached_to='lower_tray_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='metal_hardware_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='metal_hardware_link' attached_to='metal_hardware_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='mounts_black_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='mounts_black_link' attached_to='mounts_black_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rear_sonar_joint' attached_to='base_link'>
+      <pose>-0.25 0 0.035000000000000003 0 0 3.1415926535897931</pose>
+    </frame>
+    <frame name='rear_sonar_link' attached_to='rear_sonar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='red_torso_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='red_torso_link' attached_to='red_torso_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='right_sonar_joint' attached_to='base_link'>
+      <pose>0.22500000000000001 -0.125 0.035000000000000003 0 0 -0.52359877559829882</pose>
+    </frame>
+    <frame name='right_sonar_link' attached_to='right_sonar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='tray_brackets_joint' attached_to='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='tray_brackets_link' attached_to='tray_brackets_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_beam_joint' attached_to='ultrasonic_link'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_beam_link' attached_to='ultrasonic_beam_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_joint' attached_to='base_link'>
+      <pose>0.1169 0 0.71199999999999997 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_link' attached_to='ultrasonic_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_left_beam_joint' attached_to='ultrasonic_rear_left_link'>
+      <pose>0 0 0 0 0 3.1415926535897931</pose>
+    </frame>
+    <frame name='ultrasonic_rear_left_beam_link' attached_to='ultrasonic_rear_left_beam_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_left_joint' attached_to='base_link'>
+      <pose>-0.28389999999999999 0.152 0.10367 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_left_link' attached_to='ultrasonic_rear_left_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_right_beam_joint' attached_to='ultrasonic_rear_right_link'>
+      <pose>0 0 0 0 0 3.1415926535897931</pose>
+    </frame>
+    <frame name='ultrasonic_rear_right_beam_link' attached_to='ultrasonic_rear_right_beam_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_right_joint' attached_to='base_link'>
+      <pose>-0.28389999999999999 -0.152 0.10367 0 0 0</pose>
+    </frame>
+    <frame name='ultrasonic_rear_right_link' attached_to='ultrasonic_rear_right_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='upper_tray_joint' attached_to='base_link'>
+      <pose>0.32150000000000001 0 1.0055000000000001 0 0 0</pose>
+    </frame>
+    <frame name='upper_tray_link' attached_to='upper_tray_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='base_joint' attached_to='base_footprint'>
+      <pose>0 0 0.050000000000000003 0 0 0</pose>
+    </frame>
+    <frame name='base_link' attached_to='base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+  </model>
+</sdf>

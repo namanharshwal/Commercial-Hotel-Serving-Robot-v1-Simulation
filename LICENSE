@@ -1,0 +1,69 @@
+PROPRIETARY SOFTWARE & SIMULATION LICENSE — ALL RIGHTS RESERVED
+
+Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation Platform
+Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+
+OWNERSHIP & AUTHORSHIP RECORD
+  - Lead Robotics, Software & Simulation Developer:
+      Naman Harshwal (namanharshwal@gmail.com)
+  - Hardware & Mechanical Design Engineer and Owner of Roboroid Company & Robot Platform:
+      Rajkumar Rao
+
+================================================================================
+TERMS AND CONDITIONS OF LICENSE
+================================================================================
+
+1. PROPRIETARY OWNERSHIP
+   All software source code, ROS 2 packages, simulation plugins, Gazebo world
+   definitions, 3D robot geometry descriptions (URDF/Xacro/SDF), meshes, custom
+   hospitality food models, navigation configurations, vision and ultrasonic
+   simulation nodes, RViz2 C++/Qt5 panels, documentation, media assets, and
+   automation scripts contained in this repository ("Work") are the exclusive
+   intellectual property of Naman Harshwal and Rajkumar Rao (Roboroid).
+
+   Except as expressly authorized in writing by the copyright holders, ALL
+   RIGHTS ARE RESERVED. No license, express or implied, is granted under any
+   copyright, patent, trademark, or trade secret.
+
+2. AUTHORIZED EVALUATION USE ONLY
+   Subject to strict compliance with these terms, permission is granted solely
+   to clone and execute the Work in non-commercial academic evaluation, personal
+   study, or technical portfolio review environments.
+
+3. RESTRICTIONS
+   You may NOT, without prior explicit written authorization from Naman Harshwal
+   and Rajkumar Rao (Roboroid):
+     (a) Copy, redistribute, republish, mirror, or sublicense any portion of the
+         Work in source, binary, or media form;
+     (b) Sell, rent, lease, deploy commercially, or incorporate any portion of
+         this Work into commercial hospitality products or consulting services;
+     (c) Remove, alter, obscure, or omit any copyright notices, authorship
+         headers, ownership attributions, or security policies embedded in
+         repository files;
+     (d) Use Roboroid or contributor names, marks, or simulation assets to
+         endorse unauthorized derivative products.
+
+4. SECURITY & NO HARDWARE EXPOSURE
+   This repository strictly distributes software simulation models and virtual
+   execution environments. Proprietary physical hardware schematics, embedded
+   microcontroller firmware, motor power electronics configurations, kernel
+   drivers, and production deployment credentials are expressly excluded.
+
+5. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT
+   HOLDERS OR OWNERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+   ARISING FROM OR IN CONNECTION WITH THE USE OF THE SIMULATION PLATFORM.
+
+6. THIRD-PARTY DEPENDENCIES
+   System runtime libraries (Ubuntu Linux, ROS 2 Jazzy, Gazebo Harmonic, Nav2,
+   SLAM Toolbox, Robot Localization, Qt5, OpenCV, Eigen, Fuel models) are not
+   distributed as original Work herein and remain governed by their respective
+   upstream open-source licenses when installed separately on the host system.
+
+7. LICENSING INQUIRIES
+   For commercial licensing, enterprise partnerships, or explicit written
+   permissions, contact:
+     Software & Simulation Developer : Naman Harshwal (namanharshwal@gmail.com)
+     Roboroid Owner & Design Engineer: Rajkumar Rao (Roboroid)

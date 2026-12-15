@@ -1,0 +1,13 @@
+# Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+# Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+# Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+# Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+# License: Proprietary — All Rights Reserved (see LICENSE)
+
+image: grand_celeste_hotel_f2.pgm
+mode: trinary
+resolution: 0.050
+origin: [-8.900, -9.908, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

@@ -1,0 +1,10 @@
+{
+  "dock": [0.0, 0.0, 0.0, "HOME CHARGING DOCK"],
+  "kitchen": [0.85, -1.32, -1.571, "CHEF KITCHEN PASS"],
+  "table_1": [2.8, 1.85, 1.571, "TABLE 1 (North-East Banquet)"],
+  "table_2": [1.55, -3.2, 0.0, "TABLE 2 (North-West Bistro)"],
+  "table_3": [7.0, -5.15, -1.571, "TABLE 3 (Garden Alcove)"],
+  "table_4": [4.85, 0.0, 0.0, "TABLE 4 (VIP Marble Round)"],
+  "table_5": [11.5, 1.7, 1.571, "TABLE 5 (South Banquet Salon)"],
+  "table_6": [10.25, -3.2, 0.0, "TABLE 6 (South Bistro Window)"]
+}

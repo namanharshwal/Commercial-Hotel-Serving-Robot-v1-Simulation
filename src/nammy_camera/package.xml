@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nammy_camera</name>
+  <version>1.0.0</version>
+  <description>Simulated Chest RGB Camera Driver and Vision Streamer for Nammy Hotel Serving Robot</description>
+  <maintainer email="namanharshwal@gmail.com">Naman Harshwal</maintainer>
+  <author email="namanharshwal@gmail.com">Naman Harshwal</author>
+  <license>Proprietary - All Rights Reserved</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+  <!-- Hardware & Mechanical Design Engineer / Roboroid Owner: Rajkumar Rao -->
+</package>

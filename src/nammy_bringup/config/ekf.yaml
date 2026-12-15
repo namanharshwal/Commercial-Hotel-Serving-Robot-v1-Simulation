@@ -1,0 +1,119 @@
+# Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+# Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+# Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+# Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+# License: Proprietary — All Rights Reserved (see LICENSE)
+
+# ==============================================================================
+# NAMMY ROBOT - EXTENDED KALMAN FILTER (EKF) CONFIGURATION
+# High-Reliability Sensor Fusion: Simulation Controller Wheel Odometry + Simulated 9-DOF IMU
+# Configured for Butter-Smooth Autonomous Navigation Without Skidding or Pose Jumps
+#
+# Maintainer: Naman Harshwal <namanharshwal@gmail.com>
+# Copyright (c) 2026 Naman Harshwal. All rights reserved.
+# ==============================================================================
+
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    transform_time_offset: 0.02
+    transform_timeout: 0.2
+    publish_tf: true
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Initial state covariance
+    initial_estimate_covariance: [1e-1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 1e-1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 1e-1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-2]
+
+    # Wheel Odometry from Simulation Controller Hardware Bridge
+    # Differential drive non-holonomic constraint: vx is TRUE, vy is TRUE (strictly 0.0, eliminates lateral skidding)
+    # Differential wheel yaw velocity vyaw is TRUE (stabilizes gyro and provides continuous turn reference)
+    odom0: /odom
+    odom0_config: [false, false, false, # Position X/Y/Z disabled (avoids slippage accumulation)
+                   false, false, false, # Orientation roll/pitch/yaw disabled (IMU has master orientation authority)
+                   true,  true,  false, # vx is TRUE, vy is TRUE (vy=0.0 physically prevents lateral skidding)
+                   false, false, true,  # vyaw is TRUE (differential wheel yaw velocity stabilizes gyro drift)
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+    odom0_queue_depth: 10
+    odom0_pose_rejection_threshold: 5.0
+    odom0_twist_rejection_threshold: 3.0
+
+    odom0_twist_covariance: [0.05, 0.0,   0.0, 0.0, 0.0, 0.0,
+                             0.0,  0.005, 0.0, 0.0, 0.0, 0.0,  # High confidence in vy = 0.0 constraint
+                             0.0,  0.0,   1e6, 0.0, 0.0, 0.0,
+                             0.0,  0.0,   0.0, 1e6, 0.0, 0.0,
+                             0.0,  0.0,   0.0, 0.0, 1e6, 0.0,
+                             0.0,  0.0,   0.0, 0.0, 0.0, 0.20] # Differential wheel yaw rate confidence
+
+    # Simulated 9-DOF IMU (Master Heading & Gyro Authority)
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, true,   # Absolute yaw from IMU (Master heading reference)
+                  false, false, false,
+                  false, false, true,   # Gyroscopic yaw rate from IMU (Master angular rate reference)
+                  false, false, false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_queue_depth: 10
+    imu0_pose_rejection_threshold: 5.0
+    imu0_twist_rejection_threshold: 5.0
+    imu0_linear_acceleration_rejection_threshold: 5.0
+    imu0_remove_gravitational_acceleration: true
+
+    # Covariance for IMU (High trust in IMU orientation & rate)
+    imu0_pose_covariance: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 1e6, 0.0, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 1e6, 0.0, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 1e6, 0.0,
+                           0.0, 0.0, 0.0, 0.0, 0.0, 0.01] # High trust in IMU yaw
+    
+    imu0_twist_covariance: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                            0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                            0.0, 0.0, 1e6, 0.0, 0.0, 0.0,
+                            0.0, 0.0, 0.0, 1e6, 0.0, 0.0,
+                            0.0, 0.0, 0.0, 0.0, 1e6, 0.0,
+                            0.0, 0.0, 0.0, 0.0, 0.0, 0.01] # Master gyro yaw rate authority
+
+    # Process noise covariance - tuned for smooth drift elimination
+    process_noise_covariance: [0.03, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.03, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.04, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.03, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.02, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01, 0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.005, 0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.005, 0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01]
+
+    dynamic_process_noise_covariance: true
+    smooth_lagged_data: false   # CRITICAL: false eliminates TF rewind state jumps and skidding!
+    history_length: 0.2
+    print_diagnostics: true
+    debug: false

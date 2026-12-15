@@ -1,0 +1,21 @@
+ATTRIBUTION & OWNERSHIP NOTICE
+============================
+
+Project : Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+Notice  : Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+
+1. Software, Autonomy, Navigation & Simulation Lead Developer:
+   Naman Harshwal <namanharshwal@gmail.com>
+   Sole software developer responsible for all ROS 2 packages, Gazebo simulation
+   environments, SLAM & Nav2 pipelines, mission directors, vision/ultrasonic/power
+   simulation nodes, custom RViz2 C++ plugins, URDF/SDF physics integration, and
+   setup documentation in this repository.
+
+2. Hardware & Mechanical Design Engineer and Company Owner:
+   Rajkumar Rao
+   Hardware & Mechanical Design Engineer and Founder/Owner of Roboroid Company and
+   the Hotel Serving Robot physical platform architecture represented by the
+   1:1 scale simulated humanoid model.
+
+All files across this repository retain mandatory copyright and attribution headers
+under the Proprietary All-Rights-Reserved LICENSE.

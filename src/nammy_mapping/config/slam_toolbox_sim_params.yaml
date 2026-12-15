@@ -1,0 +1,90 @@
+# Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+# Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+# Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+# Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+# License: Proprietary — All Rights Reserved (see LICENSE)
+
+# ==============================================================================
+# SLAM Toolbox Online Async Mapping Configuration (v1.1 Gazebo Simulation)
+# Synced with v1.1 nammy_exploration/config/slam_toolbox_params.yaml
+# ==============================================================================
+
+slam_toolbox:
+  ros__parameters:
+
+    # Plugin params (Ceres Solver)
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # Frame Identifiers
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    use_map_saver: true
+    mode: mapping
+    use_sim_time: true
+
+    # Mapping Operation Mode
+    map_update_interval: 1.0
+    transform_publish_period: 0.02
+    resolution: 0.05
+    min_laser_range: 0.12
+    max_laser_range: 12.0
+    minimum_time_interval: 0.10
+    transform_timeout: 0.50
+    tf_buffer_duration: 30.0
+    stack_size_to_use: 40000000
+    enable_interactive_mode: true
+
+    # Scan Matching & Keyframe Constraints (Zero Distortion Tuning)
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.08
+    minimum_travel_heading: 0.035
+    scan_buffer_size: 70
+    scan_buffer_maximum_scan_distance: 12.0
+    link_match_minimum_response_fine: 0.14
+    link_scan_maximum_distance: 1.50
+
+    # Loop Closure Constraints
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_covariance: 0.25
+    loop_match_minimum_response_coarse: 0.55
+    loop_match_minimum_response_fine: 0.65
+    loop_closure_threshold: 0.30
+    loop_closure_search_radius: 6.0
+    debug_logging: false
+    throttle_scans: 1
+    map_start_at_dock: true
+    map_start_pose: [0.0, 0.0, 0.0]
+    pose_topic: /odometry/filtered
+
+    # QoS Profile matching /scan stream (Reliable)
+    qos_scan:
+      reliability: reliable
+      history: keep_last
+      depth: 10
+      durability: volatile
+
+    # Correlation Matcher Parameters (tuned for front 180-deg Simulated 360-Deg 2D LiDAR)
+    correlation_search_space_dimension: 0.60
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.08
+    loop_search_space_dimension: 6.00
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+    distance_variance_penalty: 0.20
+    angle_variance_penalty: 0.50
+    fine_search_angle_offset: 0.00349
+    coarse_search_angle_offset: 0.174
+    coarse_angle_resolution: 0.0174
+    minimum_angular_criteria: 0.01
+    minimum_angle_penalty: 0.80
+    minimum_distance_penalty: 0.35
+    use_response_expansion: true

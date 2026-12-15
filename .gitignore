@@ -1,0 +1,44 @@
+# Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+# Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+# Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+# Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+# License: Proprietary — All Rights Reserved (see LICENSE)
+
+# ROS 2 / colcon workspace outputs
+build/
+install/
+log/
+_verify_ws/
+COLCON_IGNORE
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+media_venv/
+
+# IDEs & OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.bak
+
+# ROS bags, temporary test logs & private keystores
+*.bag
+*.db3
+*.mcap
+*.log
+*.pem
+*.key
+*.p12
+keystore/
+
+# Temporary runtime generated maps/recordings
+*.tmp
+/tmp/

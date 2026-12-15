@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<!--
+  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version="1.8">
+  <model name="order_t4_vip_cloche">
+    <static>true</static>
+    <link name="dish_link">
+      <!-- Gold-rimmed VIP Porcelain Plate -->
+      <visual name="vip_plate">
+        <pose>-0.010 0.005 0 0 0 0</pose>
+        <geometry><mesh><uri>model://order_t4_vip_cloche/meshes/plate.obj</uri><scale>1.02 1.02 1.0</scale></mesh></geometry>
+        <material><ambient>0.96 0.94 0.88 1</ambient><diffuse>1.0 0.98 0.92 1</diffuse><pbr><metal><roughness>0.12</roughness></metal></pbr></material>
+      </visual>
+      <!-- Gleaming Mirror-Brushed Stainless Cloche Dome -->
+      <visual name="silver_cloche">
+        <pose>-0.010 0.005 0 0 0 0</pose>
+        <geometry><mesh><uri>model://order_t4_vip_cloche/meshes/cloche.obj</uri><scale>0.94 0.94 0.94</scale></mesh></geometry>
+        <material><ambient>0.82 0.85 0.90 1</ambient><diffuse>0.92 0.94 0.98 1</diffuse><pbr><metal><metalness>0.95</metalness><roughness>0.10</roughness></metal></pbr></material>
+      </visual>
+      <!-- Gold Crown Ring Accent -->
+      <visual name="gold_finial">
+        <pose>-0.010 0.005 0.126 0 0 0</pose>
+        <geometry><cylinder><radius>0.015</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.85 0.68 0.15 1</ambient><diffuse>0.95 0.78 0.22 1</diffuse><pbr><metal><metalness>0.92</metalness><roughness>0.16</roughness></metal></pbr></material>
+      </visual>
+      <!-- Folded Emerald Napkin & Crystal Goblet -->
+      <visual name="napkin">
+        <pose>0.072 0.068 0.008 0 0 0.45</pose>
+        <geometry><box><size>0.032 0.068 0.016</size></box></geometry>
+        <material><ambient>0.04 0.35 0.26 1</ambient><diffuse>0.06 0.46 0.34 1</diffuse></material>
+      </visual>
+      <visual name="crystal_goblet">
+        <pose>0.070 -0.072 0.0 0 0 0</pose>
+        <geometry><mesh><uri>model://order_t4_vip_cloche/meshes/goblet.obj</uri><scale>0.92 0.92 0.92</scale></mesh></geometry>
+        <material><ambient>0.85 0.94 0.98 0.80</ambient><diffuse>0.90 0.96 1.0 0.75</diffuse><pbr><metal><metalness>0.2</metalness><roughness>0.05</roughness></metal></pbr></material>
+      </visual>
+      <visual name="t4_stand">
+        <pose>0.0880 0.0000 0.0020 0 0 0.0000</pose>
+        <geometry><box><size>0.036 0.056 0.004</size></box></geometry>
+        <material><ambient>0.12 0.14 0.18 1</ambient><diffuse>0.16 0.18 0.24 1</diffuse><pbr><metal><metalness>0.7</metalness><roughness>0.3</roughness></metal></pbr></material>
+      </visual>
+      <visual name="t4_card">
+        <pose>0.0880 0.0000 0.0260 0 0 0.0000</pose>
+        <geometry><box><size>0.006 0.054 0.044</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>model://order_t4_vip_cloche/materials/textures/t4.png</albedo_map><roughness>0.35</roughness></metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
