@@ -6,6 +6,14 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Documentation Index](README.md) · [Architecture](ARCHITECTURE.md) · [Real vs. Simulation](REAL_VS_SIMULATION.md) · [Hotel Workflows](HOTEL_SERVICE_WORKFLOWS.md)
+
+</div>
+
+---
+
 # Complete Physics, Kinematics & Mathematics Reference
 
 This guide derives every equation governing how **Commercial Hotel Serving Robot v1** moves, balances dual-tray food loads, fuses sensor streams, maps unknown rooms, avoids unexpected hotel obstacles, tracks plated dishes at 50 Hz, and docks autonomously within sub-2 cm precision.

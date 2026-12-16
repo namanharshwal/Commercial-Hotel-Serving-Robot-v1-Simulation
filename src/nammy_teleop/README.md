@@ -6,62 +6,85 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_teleop` — Safe Manual Keyboard Control & Spill-Safe Dead-Man Switch
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> Even a fully autonomous robot occasionally needs a human bellhop or engineer to steer it manually—such as driving onto a service elevator or testing how smoothly it rounds corners with loaded trays. **`nammy_teleop`** lets you drive Nammy gently using normal arrow keys or `WASD`, includes **5 calibrated speed gears** (from super-slow tabletop alignment at `5 cm/s` up to fast hallway cruise at `45 cm/s`), and automatically hits the brakes within **0.2 seconds** (`deadman_hold_timeout = 0.20 s`) the moment you lift your fingers off the keyboard!
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Real vs. Simulation](../../docs/REAL_VS_SIMULATION.md)
+
+</div>
 
 ---
 
-## 1. Hotel Service Controls & Calibrated Speed Gears (`teleop_keyboard.py`)
+# `nammy_teleop` — Safe Manual Control & Spill-Safe Dead-Man Switch
 
-| Key Bindings | Driving Motion |
-|---|---|
-| **`W` / `I` / `↑`** | Drive forward smoothly |
-| **`S` / `K` / `↓`** | Reverse straight backward |
-| **`A` / `J` / `←`** | Counter-clockwise turn in place (`+ω`) |
-| **`D` / `L` / `→`** | Clockwise turn in place (`-ω`) |
-| **`Q`/`E` or `U`/`O`** | Gentle forward arcs (`+v, ±0.5·ω`) |
-| **`Space` / `X`** | Instant zero-velocity emergency stop (`v = 0, ω = 0`) |
-| **`+` / `-` or `1`–`5`** | Step between the 5 precision hotel speed gears |
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_teleop` |
+| **Build Type** | `ament_python` |
+| **Subsystem Layer** | Manual Operations — Spill-Safe Keyboard Controller |
+| **Primary Node** | `teleop_keyboard` (`5` speed gears, `0.20 s` dead-man brake) |
+| **Convenience Script** | `./scripts/manual_teleop.sh` |
 
-### 1.1 Differential-Drive Spin Coupling (`TRACK_WIDTH_M = 0.380 m`)
-To keep wheel contact predictable when turning in tight dining aisles, angular velocity is coupled directly to the linear preset speed across the robot's half-track (`HALF_TRACK_M = 0.190 m`):
+---
 
-```text
-ω_preset = v_preset / 0.190     [rad/s]
+## 1. Plain-English Overview & Hospitality Role
+
+During facility testing, elevator staging, or manual floor inspections, engineers need gentle manual steering with instant braking if a key is released. **`nammy_teleop`** provides tactile keyboard driving (`WASD` / `IJKL` / Arrow keys), **5 calibrated speed presets** (`0.05 – 0.45 m/s`), smooth acceleration ramping to prevent beverage spills, and an automatic **`0.20 s` dead-man cutoff**.
+
+---
+
+## 2. Manual Control Dataflow
+
+```mermaid
+flowchart LR
+    KEY["Keyboard Input (WASD / Arrows / 1-5 / Space)"] --> WATCH["Dead-Man Watchdog (0.20 s Hold) + Slew Ramp"]
+    WATCH --> COUPLE["Track-Coupled Diff-Drive Scaling (omega = v / 0.190)"]
+    COUPLE -->|"/cmd_vel (geometry_msgs/Twist)"| GZ["Gazebo DiffDrive (ROS_TO_GZ Bridge)"]
 ```
 
-| Preset Gear | Linear Speed `v` | Angular Rate `ω` | Recommended Hotel Use Case |
-|---|---|---|---|
-| **1 — Crawl** | `0.05 m/s` (`5 cm/s`) | `0.26 rad/s` (`15°/s`) | Final millimeter table/dock approach with tall flutes |
-| **2 — Precision** | `0.12 m/s` (`12 cm/s`) | `0.63 rad/s` (`36°/s`) | Squeezing between banquet seating aisles |
-| **3 — Normal Cruise** | `0.20 m/s` (`20 cm/s`) | `1.05 rad/s` (`60°/s`) | Everyday lobby & hallway driving |
-| **4 — Brisk Service** | `0.32 m/s` (`32 cm/s`) | `1.68 rad/s` (`96°/s`) | Unloaded return runs to Kitchen Pass |
-| **5 — Max Speed** | `0.45 m/s` (`45 cm/s`) | `2.37 rad/s` (`136°/s`) | Wide open empty corridor transit |
+---
+
+## 3. Real Physical Robot vs. Simulation Equivalence
+
+| Feature | Real Physical Serving Robot | Simulation (`nammy_teleop`) |
+| :--- | :--- | :--- |
+| **Command Interface** | Publishes standard `geometry_msgs/Twist` onto `/cmd_vel` | Identical `/cmd_vel` bridged directly into Gazebo Harmonic `DiffDrive` |
+| **Operator Habits** | Same 5 precision speed gears, slewed braking & `Space` E-Stop | Works identically across real robot console and virtual hotel world |
 
 ---
 
-## 2. Spill-Safe `0.20 s` Dead-Man Watchdog & Slew Ramping
+## 4. Differential-Drive Gear Coupling & Slew Safety (`teleop_keyboard.py`)
 
-To stop a runaway key-repeat from ramming furniture, `teleop_keyboard.py` implements two safety layers:
-1. **Dead-Man Hold Timeout (`0.20 s`):** Publishes `Twist` only while active key events refresh the `0.20 s` hold timer; releasing keys immediately targets zero speed.
-2. **Smooth Slew-Rate Acceleration Limiting:** Ramps actual published `(v, ω)` smoothly rather than stepping instantaneously, preventing sloshing soup bowls or toppling cloches.
+To match linear rolling motion during pure turns around track separation $L = 0.380\ \text{m}$ (half-track $b = L/2 = 0.190\ \text{m}$), preset turn velocity scales cleanly via:
+
+$$\omega_{\text{preset}} = \frac{v_{\text{preset}}}{b} = \frac{v_{\text{preset}}}{0.190\ \text{m}} \quad [\text{rad/s}]$$
+
+| Gear | Linear $v_{\text{preset}}$ | Coupled Turn $\omega_{\text{preset}}$ | Hospitality Scenario | Key Controls |
+| :---: | :---: | :---: | :--- | :--- |
+| **1** | `0.05 m/s` | `0.26 rad/s` | Sub-centimeter charger & tray alignment | **`W / I / ↑`**: Forward · **`S / K / ↓`**: Reverse |
+| **2** | `0.12 m/s` | `0.63 rad/s` | Tight dining chair & banquet aisles | **`A / J / ←`**: Spin Left · **`D / L / →`**: Spin Right |
+| **3** | `0.20 m/s` | `1.05 rad/s` | Standard hotel lobby cruise | **`Q,E` / `U,O`**: Smooth Forward Arcs |
+| **4** | `0.32 m/s` | `1.68 rad/s` | Unloaded fast return runs | **`+` / `-` or `1`–`5`**: Gear Selection |
+| **5** | `0.45 m/s` | `2.37 rad/s` | Empty wide corridor transit | **`Space` / `X`**: Zero-Velocity Brake (`0.20 s` Dead-Man) |
 
 ---
 
-## 3. Real Robot vs. Simulation Equivalence
+## 5. Package Structure & Usage
 
-| Feature | Real Physical Robot | Simulation (`nammy_teleop`) |
-|---|---|---|
-| **Command Channel** | Publishes standard `geometry_msgs/Twist` on `/cmd_vel` to wheel motor driver | Identical `/cmd_vel` topic bridged cleanly into Gazebo Harmonic `DiffDrive` plugin (`ROS_TO_GZ`) |
-| **Convenience Wrapper** | Identical keyboard client over SSH or local console | Run directly via `ros2 run nammy_teleop teleop_keyboard` or `scripts/manual_teleop.sh` |
+| File | Responsibility |
+| :--- | :--- |
+| `nammy_teleop/teleop_keyboard.py` | Terminal keyboard listener, 5-gear track coupling, slew limiter & `0.20 s` dead-man safety cutoff |
+| `setup.py` / `package.xml` | Installs `teleop_keyboard` ROS 2 console entry point (`ament_python`) |
+
+---
+
+## 6. Build, Launch & Verification Commands
 
 ```bash
-# Start interactive precision manual teleop
+# Run spill-safe keyboard manual driving directly
 ros2 run nammy_teleop teleop_keyboard
-# Or via convenience launcher helper:
-./scripts/manual_teleop.sh
+
+# Or use helper wrapper script from repository root
+bash scripts/manual_teleop.sh
 ```
 
 ---

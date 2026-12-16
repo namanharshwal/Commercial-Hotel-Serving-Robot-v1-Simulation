@@ -6,6 +6,14 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Documentation Index](README.md) · [Architecture](ARCHITECTURE.md) · [Mathematics & Physics](MATHEMATICS_AND_PHYSICS.md) · [Real vs. Simulation](REAL_VS_SIMULATION.md)
+
+</div>
+
+---
+
 # Complete Hotel Service Operations & Shift Workflow Guide
 
 This manual explains **every real-world hotel operation** performed autonomously by the robot during the full simulation shift (`hotel_food_service_showcase.launch.py`), showing step-by-step how perception, navigation, tray payloads, obstacle avoidance, and bussing coordinate seamlessly.
@@ -39,6 +47,18 @@ Before serving a single meal in an unfamiliar hotel floor:
 4. Once `0` frontiers remain, the robot self-navigates back onto its initial Dock pose (`2.6 cm`, `2.0°` precision) and saves `grand_celeste_hotel_f2.{pgm,yaml}`.
 
 ### Phase B: Full Multi-Course Food Service, Detour & Bussing Shift (`ros2 launch nammy_navigation hotel_food_service_showcase.launch.py`)
+
+```mermaid
+flowchart LR
+    S1["1. Undock (STANDBY)"] --> S2["2. Kitchen Batch 1 (7.9 cm)"]
+    S2 --> S3["3. Serve Table 1 (4.3 cm)"]
+    S3 --> S4["4. Cart Yield + Detour -> Table 2"]
+    S4 --> S5["5. Table 4 (5.0 cm) & Table 3 (4.9 cm)"]
+    S5 --> S6["6. Kitchen Reload (5.4 cm)"]
+    S6 --> S7["7. Table 5 (7.0 cm) & Table 6 (7.9 cm)"]
+    S7 --> S8["8. Custom-Pin Bussing (5.9 cm) -> Mat (5.3 cm)"]
+    S8 --> S9["9. Dock Charge (1.8 cm / 27.65 V)"]
+```
 
 The full hospitality shift runs automatically across **9 coordinated operational stages**:
 

@@ -6,73 +6,88 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_mapping` — Real-Time 2D Floorplan Generation (SLAM Toolbox)
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> Before Nammy can take meal orders to Table 4, it needs a black-and-white bird's-eye floorplan showing every solid wall, dining table leg, planter, and open aisle—just like an architect's blueprint. **`nammy_mapping`** turns live 360° laser sweeps into that crisp 2D floorplan in real time using **SLAM** (*Simultaneous Localization and Mapping*): figuring out where it is inside a room while drawing the room at the exact same moment!
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Maps Folder](../../maps/README.md) · [Architecture](../../docs/ARCHITECTURE.md)
 
----
-
-## 1. Hotel Service Role: Turning Unknown Floors Into Service Maps
-
-When a hotel opens a new wing, rearranges banquet tables, or deploys Nammy for the very first time:
-1. Nammy sweeps its virtual 2D laser scanner (`0.12 m – 12.0 m`) while cruising aisles or exploring autonomously.
-2. **`slam_toolbox`** stitches overlapping laser snapshots using nonlinear scan-matching and **loop closure** (recognizing a wall it mapped 2 minutes ago so hallways snap cleanly together with zero double-walls).
-3. `save_map.py` exports the finished map as a standard `.pgm` image + `.yaml` metadata pair ready for daily food service.
+</div>
 
 ---
 
-## 2. Log-Odds Occupancy Grid & Ceres Optimization Math (`slam_toolbox_sim_params.yaml`)
+# `nammy_mapping` — Real-Time 2D Floorplan Generation (Ceres SLAM)
 
-### 2.1 How Each Laser Ray Paints the Map (`0.05 m × 0.05 m` Cells)
-The hotel floor is divided into square `5 cm × 5 cm` pixels. Each pixel `m_i` maintains a Bayesian **log-odds** probability `l_t(m_i)` that an obstacle is inside that square:
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_mapping` |
+| **Build Type** | `ament_cmake` |
+| **Subsystem Layer** | Mapping — Online Asynchronous `slam_toolbox` Pose-Graph Optimization |
+| **Primary Config** | `config/slam_toolbox_sim_params.yaml` (`0.05 m` grid, `CeresSolver`) |
+| **Utilities** | `scripts/save_map.py` · `scripts/waypoint_collector.py` · `scripts/rviz_window_helper.py` |
 
-```text
-l(m_i) = ln( P(occupied) / (1 - P(occupied)) )
+---
 
-Update for each ray:
-  - Pixel where laser hits a wall/table:   l_t(m_i) = l_{t-1}(m_i) + l_hit   (darker / occupied)
-  - Pixels laser passed freely through:   l_t(m_i) = l_{t-1}(m_i) + l_miss  (white / free aisle)
-  - Untouched shadow behind walls:        stays grey / unknown (-1)
+## 1. Plain-English Overview & Hospitality Role
+
+Before a robot can run daily food deliveries, it builds a crisp bird's-eye occupancy blueprint showing permanent walls, table bases, columns, and open dining lanes. **`nammy_mapping`** drives **`slam_toolbox`** (*Simultaneous Localization and Mapping*) with zero-distortion Ceres tuning so every hallway and corner aligns cleanly even on the robot's maiden run through Floor 2.
+
+---
+
+## 2. SLAM Pose-Graph Pipeline
+
+```mermaid
+flowchart LR
+    SCAN["/scan (0.12 - 12.0 m)"] --> MATCH["Correlation Matcher (0.01 m fine grid, 70-scan buffer)"]
+    EKF["/odometry/filtered"] --> MATCH
+    MATCH --> LOOP["Loop Closure Check (6.0 m search radius, threshold 0.30)"]
+    LOOP --> CERES["Ceres Solver (SPARSE_NORMAL_CHOLESKY + LEVENBERG_MARQUARDT)"]
+    CERES -->|"/map (0.05 m OccupancyGrid) + TF (map -> odom)"| SAVE["save_map.py (.pgm + .yaml)"]
 ```
 
-### 2.2 Non-Linear Ceres Scan Alignment & Loop Closure
-Using **Ceres Solver** (`SPARSE_NORMAL_CHOLESKY` linear solver + `SCHUR_JACOBI` preconditioner + `LEVENBERG_MARQUARDT` trust region), every new scan pose `x_t` is aligned against the rolling buffer of `70` nearby scans (`scan_buffer_maximum_scan_distance: 12.0 m`):
+---
 
-| Parameter | Verified Setting | Engineering Purpose |
-|---|---|---|
-| `resolution` | `0.05 m` (`5 cm/pixel`) | Captures narrow dining chair legs and doorway frames cleanly |
-| `minimum_travel_distance` / `heading` | `0.08 m` / `0.035 rad` (`2.0°`) | Captures dense keyframes during slow dock approaches and tight turns |
-| `max_laser_range` / `min_laser_range` | `12.0 m` / `0.12 m` | Ignores spurious self-hits on robot brackets while scanning across the full restaurant floor |
-| `do_loop_closing` | `true` (`search_radius: 6.0 m`, `threshold: 0.30`) | Eliminates closed-loop drift when returning to the Home Charging Dock |
-| `map_start_at_dock` / `pose_topic` | `true` / `/odometry/filtered` | Locks map origin `[0.0, 0.0, 0.0]` squarely onto Nammy's charging dock using EKF pose |
-| `correlation_search_space_resolution` | `0.01 m` (`1 cm` fine grid) | Sub-pixel correlation scan matching for crisp straight walls ("Zero Distortion Tuning") |
+## 3. Real Physical Robot vs. Simulation Equivalence
+
+| Aspect | Real Hotel Deployment | Simulation (`nammy_mapping`) |
+| :--- | :--- | :--- |
+| **Sensor Feed** | Rotating physical 360° laser scanner (`laser_frame`) | Gazebo GPU ray-traced 2D `LaserScan` on `/scan` |
+| **Optimization Stack** | Identical `slam_toolbox` Ceres pose-graph optimizer | Exact `slam_toolbox_sim_params.yaml` (`use_sim_time: true`) |
+| **Deliverable** | Production `.pgm` + `.yaml` map loaded into Nav2 | `grand_celeste_hotel_f2.{pgm,yaml}` (`675 × 517`, `807.0 m²` mapped cleanly) |
 
 ---
 
-## 3. Real Robot vs. Simulation Equivalence
+## 4. Occupancy Grid & Non-Linear Optimization Math (`slam_toolbox_sim_params.yaml`)
 
-| Feature | Real Hotel Deployment | Gazebo Simulation (`nammy_mapping`) |
-|---|---|---|
-| **Sensor Input** | Physical 360° optical LiDAR spinning atop the lower chassis (`0.168 m`) | Gazebo GPU-accelerated `LaserScan` plugin on `/scan` (`frame_id: laser_frame`) |
-| **Algorithm** | Exact same `slam_toolbox` Ceres pose-graph optimizer | Exact same `slam_toolbox_sim_params.yaml` (`use_sim_time: true`) |
-| **Output Deliverable** | Standard ROS occupancy map stored for Nav2 localization | `grand_celeste_hotel_f2.pgm` + `.yaml` (`675 × 517` cells, `807.0 m²` mapped cleanly) |
+Each $5\ \text{cm} \times 5\ \text{cm}$ floor cell $m_i$ accumulates Bayesian **log-odds** beliefs from laser endpoint hits and free-space ray traversal:
+
+$$l_t(m_i) = l_{t-1}(m_i) + \ln\!\frac{p(m_i \mid z_t)}{1 - p(m_i \mid z_t)} - l_0$$
+
+| Parameter | Calibrated Setting | Mapping Benefit |
+| :--- | :---: | :--- |
+| `resolution` | `0.05 m/px` | Captures thin chair legs, planters & doorway edges accurately |
+| `minimum_travel_distance` / `heading` | `0.08 m` / `0.035 rad` (`2.0°`) | Captures dense keyframes during slow docking approaches |
+| `ceres_linear_solver` / `trust_strategy` | `SPARSE_NORMAL_CHOLESKY` / `LEVENBERG_MARQUARDT` | Solves fast sparse graph optimization with `SCHUR_JACOBI` preconditioning |
+| `do_loop_closing` / `search_radius` | `true` / `6.0 m` (`threshold: 0.30`) | Eliminates closed-loop drift upon returning to Home Dock (`[0.0, 0.0, 0.0]`) |
+| `correlation_search_space_resolution` | `0.01 m` (`1 cm`) | Prevents double-walled mapping distortion |
 
 ---
 
-## 4. Package Files & Utilities (`src/nammy_mapping`)
+## 5. Package Files & Utilities (`src/nammy_mapping`)
 
 | File | Description |
-|---|---|
-| `config/slam_toolbox_sim_params.yaml` | Production Zero-Distortion `slam_toolbox` Ceres solver & loop-closure config |
-| `scripts/save_map.py` | Wraps `nav2_map_server map_saver_cli` (`free_thresh_default:=0.25`, `occupied_thresh_default:=0.65`) to save `.yaml` + `.pgm` snapshots |
-| `scripts/waypoint_collector.py` | Utility to capture service station coordinates during mapping runs |
-| `scripts/rviz_window_helper.py` | Window management helper keeping RViz cleanly positioned alongside Gazebo |
-| `rviz/mapping.rviz` | RViz2 layout pre-loaded with OccupancyGrid `/map`, `/scan`, TF frames, and EKF path |
+| :--- | :--- |
+| `config/slam_toolbox_sim_params.yaml` | Production Zero-Distortion online async Ceres SLAM configuration |
+| `scripts/save_map.py` | Wraps `nav2_map_server map_saver_cli` (`free_thresh:=0.25`, `occupied_thresh:=0.65`) to write `.yaml` + `.pgm` |
+| `scripts/waypoint_collector.py` | Captures table coordinates interactively during mapping runs |
+| `scripts/rviz_window_helper.py` | Keeps RViz mapping view neatly positioned alongside Gazebo |
+| `rviz/mapping.rviz` | RViz2 layout pre-configured for `/map`, `/scan`, TF frames & EKF path |
+
+---
+
+## 6. Build, Launch & Verification Commands
 
 ```bash
-# Save a live mapped floorplan at any moment during SLAM exploration
-ros2 run nammy_mapping save_map.py my_hotel_floorplan
+# Save an active SLAM /map snapshot to disk anytime during mapping
+ros2 run nammy_mapping save_map.py hotel_floor_snapshot
 ```
 
 ---

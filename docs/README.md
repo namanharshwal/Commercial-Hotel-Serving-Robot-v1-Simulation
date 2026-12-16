@@ -6,26 +6,50 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Installation](INSTALLATION.md) · [Architecture](ARCHITECTURE.md) · [Mathematics & Physics](MATHEMATICS_AND_PHYSICS.md) · [Real vs. Simulation](REAL_VS_SIMULATION.md)
+
+</div>
+
+---
+
 # Documentation Index (`docs/`)
+
+| Metadata | Specification |
+| :--- | :--- |
+| **Directory Role** | Central technical manuals, math derivations, workflows & demonstration media |
+| **Target Audience** | Zero-experience beginners, hospitality operators & autonomous robotics engineers |
 
 Complete technical, mathematical, architectural, and beginner-friendly setup documentation for the **Commercial Hotel Serving Robot v1 Simulation Platform**.
 
+---
+
+## 1. Engineering Manuals
+
 | Guide | Audience | Coverage |
 | :--- | :---: | :--- |
-| **[`INSTALLATION.md`](INSTALLATION.md)** | Beginners → Engineers | Fresh Ubuntu 24.04 LTS install, Intel Core i5 OpenGL tuning, ROS 2 Jazzy + Gazebo Harmonic setup, Fuel caching & troubleshooting |
-| **[`REAL_VS_SIMULATION.md`](REAL_VS_SIMULATION.md)** | Complete Beginners | Plain-English guide to ROS 2, Gazebo, RViz2 & conceptual mapping from physical robots to our simulation digital twin |
-| **[`MATHEMATICS_AND_PHYSICS.md`](MATHEMATICS_AND_PHYSICS.md)** | Engineers & Researchers | Full derivations & exact code numbers: Kinematics, Dynamics, Stability, Quaternions, EKF, SLAM, Frontiers, DWB, Closed-Loop Align, Sonar & Vision |
-| **[`HOTEL_SERVICE_WORKFLOWS.md`](HOTEL_SERVICE_WORKFLOWS.md)** | Hospitality & Operators | Step-by-step breakdown of SLAM mapping, Kitchen loading, Cart avoidance, Tables 1–6 service, Dish Bussing & Home Charging |
-| **[`ARCHITECTURE.md`](ARCHITECTURE.md)** | Robotics Developers | 12 ROS 2 package responsibilities, URDF sensor plugins, dataflow diagram & ROS topic contract |
+| **[`INSTALLATION.md`](INSTALLATION.md)** | Beginners $\to$ Engineers | Fresh Ubuntu 24.04 LTS install, Intel Core i5 OpenGL tuning, ROS 2 Jazzy + Gazebo Harmonic setup, Fuel caching & troubleshooting |
+| **[`REAL_VS_SIMULATION.md`](REAL_VS_SIMULATION.md)** | Complete Beginners | Plain-English guide to ROS 2, Gazebo, RViz2 & 12-subsystem conceptual parity between physical robot & digital twin |
+| **[`MATHEMATICS_AND_PHYSICS.md`](MATHEMATICS_AND_PHYSICS.md)** | Engineers & Researchers | Full derivations & exact parameters: Kinematics, Stability, Quaternions, EKF, SLAM, Frontiers, DWB, Closed-Loop Align, Sonar & Vision |
+| **[`HOTEL_SERVICE_WORKFLOWS.md`](HOTEL_SERVICE_WORKFLOWS.md)** | Hospitality & Operators | Step-by-step workflow of SLAM mapping, Kitchen loading, Cart avoidance, Tables 1–6 service, Dish Bussing & Home Charging |
+| **[`ARCHITECTURE.md`](ARCHITECTURE.md)** | Robotics Developers | 12 ROS 2 package responsibilities, URDF sensor plugins, Mermaid dataflow diagram & ROS topic contracts |
 
 ---
 
-## Included Media (`docs/media/`)
+## 2. Included Media (`docs/media/`)
 
-- `simulation_demo_preview.webp` — Animated WebP simulation highlight reel displayed on the main repository page.
-- `nammy_simulation_demo.mp4` — Clean 720p narrated pure-simulation demonstration (`02:21`, no commercial ads or hardware specs).
-- `sim_01_slam.png` through `sim_06_dock_charging.png` — High-resolution screenshots capturing every autonomous stage.
+| File | Format / Specs | Description |
+| :--- | :---: | :--- |
+| [`simulation_demo_preview.webp`](media/simulation_demo_preview.webp) | Animated WebP | Auto-playing full-shift highlight reel embedded in the main repository README |
+| [`nammy_simulation_demo.mp4`](media/nammy_simulation_demo.mp4) | `1280×720`, `02:21`, H.264/AAC | Clean narrated pure-simulation showcase video (no ads or hardware configurations) |
+| `sim_01_slam.png` – `sim_06_dock_charging.png` | PNG Captures | Verified telemetry screenshots covering SLAM, Kitchen loading, Cart detour, Table serving, Bussing & Dock charge |
 
 ---
 
-*Copyright (c) 2026 Naman Harshwal. All Rights Reserved. | Hardware & Design Engineer / Roboroid Owner: Rajkumar Rao.*
+<div align="center">
+
+**Copyright © 2026 Naman Harshwal. All Rights Reserved.**  
+*Software, Autonomy & Simulation Developer: **Naman Harshwal*** · *Hardware, Design Engineer & Owner of Roboroid: **Rajkumar Rao***
+
+</div>

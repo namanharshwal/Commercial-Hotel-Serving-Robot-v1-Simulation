@@ -6,71 +6,91 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_camera` — Chest Vision AI, Guest Segmentation & Distance Estimation
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> Lasers at ankle height can see walls and table legs, but they cannot recognize **who** or **what** is standing in a hotel lobby. **`nammy_camera`** gives Nammy its chest-mounted eyesight (`z = 1.312 m`): it spots seated and standing guests, dining tables, plated dishes, chairs, and wheeled luggage carts in real time, estimates how many meters away they are, draws crisp HUD brackets over the video feed inside RViz2, and alerts the lighting and service stack whenever a guest steps close (`< 1.15 m`).
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Real vs. Simulation](../../docs/REAL_VS_SIMULATION.md)
 
----
-
-## 1. Hotel Service Role & Hospitality Intelligence
-
-- **Guest Proximity Awareness:** Detects standing guests (HOG pedestrian detector) and seated diners (HSV chromatic + aspect segmentation), computing approximate distance so Nammy pauses politely or flashes guest-interaction lighting before crowding anyone.
-- **Luggage Cart & Obstacle Awareness:** Flags crimson/burgundy hotel luggage carts early (`175.0 / box_height`) visually alongside laser/sonar avoidance.
-- **Real-Time Operator HUD (`RViz2 CameraPanel`):** Broadcasts `/camera/image_segmented` (with corner bracket overlays & labels) and JSON object summaries (`/vision/hotel_summary`) directly into the custom C++ `CameraPanel`.
+</div>
 
 ---
 
-## 2. Vision Processing Pipeline & Pinhole Distance Math (`sim_hotel_vision_node.py`)
+# `nammy_camera` — Chest Vision AI, Guest Segmentation & Distance HUD
 
-### 2.1 CPU-Balanced Dual Detector Pipeline (`~13 Hz` Cap)
-To prevent computer vision inference from slowing down Gazebo physics (`200 Hz`), `SimHotelVisionNode` processes frames at `min_interval = 0.075 s` (`~13 Hz` cap):
-1. **Standing Guest Detector:** OpenCV Histogram of Oriented Gradients (`HOGDescriptor`) + linear SVM people detector.
-2. **Calibrated Indoor HSV + Contour Masking:** Masks regions below the ceiling lights (`y ≥ 0.25 · H`) into semantic classes (emerald/royal blue guest attire, turquoise/oak dining tables & plates, crimson/burgundy luggage carts, dark seating furniture), cleans gaps with `5 × 5` morphological closing, and merges overlapping boxes via **Intersection-over-Union Non-Maximum Suppression** (`IoU` threshold `0.30 – 0.35`):
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_camera` |
+| **Build Type** | `ament_python` |
+| **Subsystem Layer** | Perception — Monocular RGB Guest, Dining & Luggage Cart Vision |
+| **Primary Node** | `sim_hotel_vision_node` (`~13 Hz` CPU cap) |
+| **Output Topics** | `/camera/image_segmented` (`Image`) · `/vision/hotel_summary` (`String` JSON) |
 
-```text
-IoU(A, B) = Area(A ∩ B) / Area(A ∪ B)     (suppress box if IoU > 0.35)
+---
+
+## 1. Plain-English Overview & Hospitality Role
+
+Ankle-height laser beams detect solid obstacles, yet cannot tell apart a standing hotel guest, a dining table, and a rolling bellhop trolley. **`nammy_camera`** processes chest-mounted video (`z = 1.312 m`) to identify guests, dining surfaces, seating furniture, and luggage carts visually, estimate distance in meters, overlay live diagnostic HUD brackets inside RViz2 (`CameraPanel`), and flag nearby guests (`< 1.15 m`) so hospitality lighting reacts politely.
+
+---
+
+## 2. Vision Inference Pipeline
+
+```mermaid
+flowchart LR
+    RAW["/camera/image_raw (640x480 RGB, BEST_EFFORT)"] --> RATE["~13 Hz Frame Cap (0.075 s)"]
+    RATE --> HOG["OpenCV HOG + Linear SVM (Standing Guests)"]
+    RATE --> HSV["ROI Below Ceiling Lights -> HSV Color + 5x5 Morph Close"]
+    HOG --> NMS["IoU Non-Maximum Suppression (Threshold <= 0.35)"]
+    HSV --> NMS
+    NMS --> DIST["Pinhole Distance Projection (Z = K / h_px)"]
+    DIST -->|"/camera/image_segmented + /vision/hotel_summary"| RVIZ["RViz2 C++ CameraPanel & LED Controller"]
 ```
 
-### 2.2 Pinhole Camera Distance Estimation
-For a monocular perspective chest camera, real object height `H_real` relates to apparent image pixel height `h_px` through camera focal length `f_y` (calibrated into class constant `K_class = f_y · H_real`):
-
-```text
-Z ≈ K_class / h_px
-
-  • Guest Proximity Estimate:  Z_guest  ≈ 210.0 / h_guest_px   [m]  (proximity alert when Z < 1.15 m)
-  • Dining Table Estimate:     Z_dining ≈ 145.0 / h_dining_px  [m]
-  • Luggage Cart Estimate:     Z_cart   ≈ 175.0 / h_cart_px    [m]
-```
-
 ---
 
-## 3. Real Robot vs. Simulation Equivalence
+## 3. Real Physical Robot vs. Simulation Equivalence
 
 | Element | Real Physical Serving Robot | Simulation (`nammy_camera`) |
-|---|---|---|
-| **Optical Sensor** | Wide-angle chest USB/MIPI RGB color camera mounted on upper torso | Gazebo OGRE2 pinhole RGB camera plugin streaming `/camera/image_raw` & `/camera/camera_info` (`camera_optical_frame`) |
-| **Perception Node** | Same OpenCV/ROS 2 HSV + HOG + NMS inference architecture | `sim_hotel_vision_node` (`sensor_msgs/Image`, `BEST_EFFORT`, `depth=1`) |
-| **Outputs** | Visual segmentation overlay & structured telemetry JSON | `/camera/image_segmented` & `/vision/hotel_summary` |
+| :--- | :--- | :--- |
+| **Camera Stream** | Wide-angle torso USB/MIPI color sensor | Gazebo OGRE2 pinhole RGB camera (`camera_optical_frame`) |
+| **Detection Node** | Same OpenCV HOG + HSV + NMS computer vision binary | Identical `sim_hotel_vision_node` consuming `/camera/image_raw` |
+| **Operator HUD** | Segmented bounding overlay & structured JSON counts | Same `/camera/image_segmented` & `/vision/hotel_summary` contracts |
 
 ---
 
-## 4. Package Files & Interfaces (`src/nammy_camera`)
+## 4. Detection Merging & Pinhole Distance Math (`sim_hotel_vision_node.py`)
 
-| Path | Role |
-|---|---|
-| `nammy_camera/sim_hotel_vision_node.py` | OpenCV HOG + HSV + IoU NMS vision node publishing annotated HUD video and JSON telemetry |
-| `setup.py` / `package.xml` | Installs `sim_hotel_vision_node` console executable |
+### 4.1 Intersection-over-Union Non-Maximum Suppression (`IoU`)
+Overlapping detection boxes $A$ and $B$ are merged/pruned cleanly whenever overlap exceeds threshold `0.35`:
 
-| Topic | Direction | Type | Description |
-|---|---|---|---|
-| `/camera/image_raw` | Subscribed | `sensor_msgs/Image` | Raw chest camera feed from Gazebo bridge (`BEST_EFFORT`) |
-| `/hotel_service/status` | Subscribed | `std_msgs/String` | Displays live delivery stage inside HUD banner |
-| `/camera/image_segmented` | Published | `sensor_msgs/Image` | Annotated RGB frame with color brackets & distance tags |
-| `/vision/hotel_summary` | Published | `std_msgs/String` | JSON class counts, proximity summary & live FPS for `CameraPanel` |
+$$\text{IoU}(A, B) = \frac{\operatorname{Area}(A \cap B)}{\operatorname{Area}(A \cup B)} \qquad (\text{suppress secondary candidate if } \text{IoU} > 0.35)$$
+
+### 4.2 Monocular Pinhole Metric Distance Estimation
+Using calibrated pinhole focal-height constant $K_{\text{class}} = f_y \cdot H_{\text{real}}$ against pixel box height $h_{\text{px}}$:
+
+$$Z_{\text{class}} \approx \frac{K_{\text{class}}}{h_{\text{px}}} \implies \begin{cases}
+Z_{\text{guest}} \approx \dfrac{210.0}{h_{\text{px}}}\ \text{m} & (\text{proximity alert when } Z_{\text{guest}} < 1.15\ \text{m}) \\
+Z_{\text{dining}} \approx \dfrac{145.0}{h_{\text{px}}}\ \text{m} & (\text{tables & plated dishes}) \\
+Z_{\text{cart}} \approx \dfrac{175.0}{h_{\text{px}}}\ \text{m} & (\text{corridor luggage carts})
+\end{cases}$$
+
+---
+
+## 5. Package Structure & ROS 2 Interfaces
+
+| File / Topic | Type / Role | Details |
+| :--- | :---: | :--- |
+| `nammy_camera/sim_hotel_vision_node.py` | Console Executable | `sim_hotel_vision_node` (`BEST_EFFORT`, `depth=1`) |
+| `/camera/image_raw` | Subscribed (`Image`) | Input torso camera frames from `ros_gz_bridge` |
+| `/hotel_service/status` | Subscribed (`String`) | Displays live shift state inside HUD banner |
+| `/camera/image_segmented` | Published (`Image`) | Bracket-annotated RGB video stream |
+| `/vision/hotel_summary` | Published (`String`) | JSON counts, proximity flags & EMA frame rate |
+
+---
+
+## 6. Launch & Verification Commands
 
 ```bash
-# Run vision segmentation standalone alongside running Gazebo simulation
+# Run vision segmentation node standalone during an active Gazebo session
 ros2 run nammy_camera sim_hotel_vision_node --ros-args -p use_sim_time:=true
 ```
 

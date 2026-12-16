@@ -6,86 +6,100 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_navigation` — Autonomous Navigation, Precision Docking, Tray Physics & RViz Plugins
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> **`nammy_navigation`** is the brains and nervous system of the hotel server. Once Nammy has a map, this package figures out *where* the robot currently stands on the map (**AMCL localization**), draws a smooth path around tables, guests, and rogue luggage carts (**Nav2 A\* + DWB planner**), orchestrates multi-table food delivery & dirty-dish bussing shifts (`hotel_food_service_director.py`), keeps two trays of virtual steak dinners and VIP cloches glued horizontally onto the carrying shelves (`50 Hz` quaternion kinematics), parks at tables with centimeter precision (`hotel_docking_server.py`), synthesizes 4-channel ultrasonic + 24V battery telemetry, and provides custom C++ dashboard panels inside RViz2!
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Hotel Workflows](../../docs/HOTEL_SERVICE_WORKFLOWS.md) · [Architecture](../../docs/ARCHITECTURE.md)
 
----
-
-## 1. Hotel Service Role & Complete Verified Performance
-
-`nammy_navigation` orchestrates the end-to-end luxury dining shift across Floor 2 of *The Grand Celeste*:
-1. **Kitchen Pickup:** Leaves the Home Charging Dock, aligns at the Kitchen Pass (`~5–8 cm`), receives loaded orders onto **Upper (`z = 1.062 m`)** & **Lower (`z = 0.781 m`)** trays.
-2. **Table-to-Table Gourmet Service (Tables 1–6):** Navigates safely around dining groups, triggers hospitality chimes, status LEDs, and simulated guest touch confirmation (`5 s` timeout fail-safe).
-3. **Dynamic Luggage Cart Detour:** When a service luggage cart blocks the `Table 1 → Table 2` aisle, costmap obstacle fusion & DWB trajectory scoring dynamically steer Nammy cleanly around the cart.
-4. **Kitchen Reload + Dish Bussing + Precision Charging:** Picks up cleared plate stacks (`bussing_cleared_stack`), drops them at Kitchen Dishwashing, returns to the Charging Dock (`1.8 cm / 2.0°`), and re-engages smart charging (`27.65 V, +4.20 A`).
+</div>
 
 ---
 
-## 2. Core Algorithms & Control Mathematics
+# `nammy_navigation` — Autonomous Navigation, Docking, Tray Physics & RViz Plugins
 
-### 2.1 Monte Carlo Localization (`amcl` in `config/nav2_sim_params.yaml`)
-AMCL maintains `300 – 1,500` weighted pose hypotheses `{(x^[i], y^[i], ψ^[i], w^[i])}` using a **Differential Motion Model** and **Likelihood Field** laser model (`180` beams):
-
-```text
-p(z_t | x_t, m) = z_hit · N(d_hit; 0, σ_hit²) + z_rand / z_max
-  where z_hit = 0.85,  z_rand = 0.10,  σ_hit = 0.15 m,  pf_err = 0.02,  pf_z = 0.99
-```
-
-### 2.2 Global A\* Path Planning & Costmap Safety Buffer
-- **Planner:** `NavfnPlanner` (`use_astar: true`, `tolerance: 0.35 m`) refined by `SimpleSmoother` (`max_its: 500`, `tolerance: 1e-10`).
-- **Exponential Safety Field:** Around every wall, sofa leg, and ultrasonic point (`robot_radius = 0.42 m`, `inflation_radius = 0.65 m`, `cost_scaling_factor = 5.0`), cell cost decays exponentially so Nammy hugs aisle centerlines instead of scraping corners:
-
-```text
-cost(d) = exp( -5.0 · (d - 0.42) ) · 252      for  0.42 m < d ≤ 0.65 m
-```
-
-### 2.3 DWB Local Trajectory Critic Scoring (`15.0 Hz`)
-At each control cycle (`0.067 s`), DWB forward-simulates `20 × 40 = 800` candidate trajectories over `sim_time = 1.7 s` constrained cleanly for liquid/plate stability (`max_vel_x = 0.34 m/s`, `max_vel_theta = 0.90 rad/s`, `acc_lim_x = 0.40 m/s²`, `decel_lim_x = -0.45 m/s²`, `acc_lim_theta = 1.4 rad/s²`):
-
-```text
-Score(v, ω) = 32.0·PathDist + 24.0·PathAlign + 24.0·GoalDist
-            + 18.0·RotateToGoal + 16.0·GoalAlign + 0.08·BaseObstacle
-```
-
-### 2.4 Precision Table & Dock Alignment (`hotel_docking_server.py`, `12.0 Hz`)
-For final `≤ 5 cm` parking accuracy below Nav2's `0.25 m` tolerance, the closed-loop final aligner enters two hysteresis-guarded phases:
-- **Position Lock Hysteresis:** Locks when `dist ≤ 0.045 m` (Dock) / `0.090 m` (Tables); unlocks only if `dist > tol + 0.035 m`, preventing rapid cycling.
-- **Phase 1 (Approach):** If bearing error `|e_steer| > 0.30 rad`, rotates in place with `ω = clip(1.6 · e_steer, ±0.48)` (min breakaway `0.22 rad/s`); otherwise approaches smoothly at `v = clip(0.85 · d, 0.10, 0.16) m/s` (reversing gently if overshoot exceeds `d ≤ 0.25 m`).
-- **Phase 2 (Final Orientation):** Continuous proportional turn for `|e_yaw| > 0.14 rad`; below `0.14 rad`, switches to **anti-stiction `2-on / 1-off` micro-pulses at `±0.28 rad/s`** until `|e_yaw| ≤ 0.044 rad (2.5°)` holds for `≥ 3` consecutive cycles (`0.25 s`).
-
-### 2.5 `50 Hz` Rigid-Body Quaternion Tray Pose Lock (`hotel_food_service_director.py`)
-Every `20 ms`, carried dishes track the robot's `base_footprint` quaternion `q_r` via Hamilton product & vector rotation through `/world/grand_luxury_hotel_world/set_pose_vector`:
-
-```text
-p_dish = p_robot + R(q_r) · [0.3215, 0, z_tray]^T     (z_low = 0.7812 m, z_up = 1.0620 m)
-q_dish = q_r ⊗ q_local_offset
-```
-
-### 2.6 Virtual 4-Channel Ultrasonic & 24V Smart Battery Model (`sim_ultrasonic_battery_node.py`)
-- **Ultrasonic Cones:** Samples live `/scan` across `±7.5°` (`15°` beamwidth, FOV `0.2618 rad`) along `0°`, `+30°`, `-30°`, and `180°` -> publishes `sensor_msgs/Range` (`0.02 – 3.50 m`) on `sonar/{front,left,right,rear}`.
-- **24V LiFePO₄ Pack (`30.0 Ah`):** Draws `I_drive = -(1.4 + 4.8·|v| + 2.2·|ω|) A` during service and charges at `+4.20 A` when `DOCKED`, estimating pack terminal voltage (`~27.65 V` charging) on `/battery_state`.
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_navigation` |
+| **Build Type** | `ament_cmake` + C++/Qt5 RViz2 Plugins (`libnammy_navigation_rviz_plugins.so`) |
+| **Subsystem Layer** | Core Autonomy — Localization, Planning, Precision Docking, Tray Kinematics & Shift Director |
+| **Verified Precision** | Tables **4.3 – 7.9 cm** (`1.1° – 2.2°`) · Dock Lock **1.8 cm / 2.0°** |
+| **Master Launch** | `ros2 launch nammy_navigation hotel_food_service_showcase.launch.py` |
 
 ---
 
-## 3. Package Inventory (`src/nammy_navigation`)
+## 1. Plain-English Overview & Hospitality Role
 
-| Directory / File | Description |
-|---|---|
-| `config/nav2_sim_params.yaml` | Complete AMCL, Costmap2D, Navfn A\*, SimpleSmoother, DWB Controller & Behavior Server parameters |
-| `behavior_trees/navigate_{to_pose,through_poses}_smooth.xml` | Custom Nav2 XML behavior trees eliminating unnecessary recovery spins during smooth dining delivery |
-| `scripts/hotel_food_service_director.py` | Full multi-stage dining orchestrator: kitchen prep, 50 Hz dual-tray dish kinematics, luggage cart obstacle scenario, guest confirmation, dish bussing & dock return |
-| `scripts/hotel_docking_server.py` | Precision `12 Hz` closed-loop table/dock aligner & station destination manager (`dock`, `kitchen`, `table_1..6`, custom pins) |
-| `scripts/hotel_autonomous_service.py` | Combined SLAM + table patrol autonomy runner |
-| `scripts/sim_ultrasonic_battery_node.py` | Virtual 4-channel ultrasonic cone synthesizer & 24V `30 Ah` smart battery telemetry node |
-| `scripts/hotel_rviz_panel.py` & `scripts/waypoint_*.py` | Python service helper panel & patrol waypoint utilities |
-| `src/{docking_station_panel,camera_panel,clock_direction_widget}.cpp` | Compiled C++ RViz2 custom operator GUI plugins (`plugins_description.xml`) displaying live docking status, directional cues & segmented camera HUD |
-| `launch/hotel_food_service_showcase.launch.py` | Master launch starting Gazebo, AMCL, Nav2, Vision AI, Sonar Fusion, LED, Touch Button, Audio & Food Service Director |
-| `launch/hotel_autonomous_service.launch.py` | Autonomous mapping + service sequence launcher |
+**`nammy_navigation`** acts as the central autonomy brain and hospitality shift coordinator:
+- **Self-Localization & Obstacle Avoidance:** Uses AMCL particle filtering, `NavfnPlanner A*`, `SimpleSmoother`, and `15 Hz` DWB trajectory rollouts to steer cleanly around chairs and unexpected luggage carts without spilling soup or drinks.
+- **Chef-to-Table Dual-Tray Shift Orchestration (`hotel_food_service_director.py`):** Loads meals onto Upper (`1.062 m`) & Lower (`0.781 m`) trays at Kitchen Pass, tracks every plated dish at `50 Hz`, serves Tables 1–6, triggers guest touch confirmations, collects cleared dish stacks (`CUSTOM_PIN`), and locks onto the charger.
+- **Sub-2 cm Final Docking (`hotel_docking_server.py`):** Closes the last decimeters via a `12 Hz` dual-phase feedback controller.
+- **Custom C++/Qt5 RViz2 Operator Panels:** Embeds `DockingStationPanel` (with `360° ClockDirectionWidget`) & `CameraPanel` directly inside RViz2.
+
+---
+
+## 2. Integrated Navigation & Food Service Dataflow
+
+```mermaid
+flowchart LR
+    MAP["/map + /scan"] --> AMCL["AMCL (300 - 1500 Particles)"]
+    SONAR["/sonar/obstacle_cloud"] --> COSTMAP["Global & Local Costmap2D (0.65 m Inflation)"]
+    AMCL --> NAV2["Navfn A* + SimpleSmoother + 15 Hz DWB (800 Trajectories)"]
+    COSTMAP --> NAV2
+    DIR["hotel_food_service_director.py"] -->|"Goals + 50 Hz Tray Pose Lock"| GZ["Gazebo Physics"]
+    DIR --> DOCK["hotel_docking_server.py (12 Hz Precision Align)"]
+    NAV2 -->|"/cmd_vel"| GZ
+    DOCK -->|"/cmd_vel"| GZ
+    BAT["sim_ultrasonic_battery_node.py"] -->|"/sonar/* + /battery_state"| UI["RViz2 C++ Panels"]
+```
+
+---
+
+## 3. Core Algorithms & Control Mathematics (`nav2_sim_params.yaml`)
+
+### 3.1 AMCL Likelihood Field Localization
+Using `DifferentialMotionModel` across $300 \dots 1500$ particles and $180$ laser beams (`pf_err = 0.02`, `pf_z = 0.99`):
+
+$$p(z_t \mid x_t, m) = z_{\text{hit}}\,\mathcal{N}(d_{\text{hit}}; 0, \sigma_{\text{hit}}^2) + \frac{z_{\text{rand}}}{z_{\max}} \qquad (z_{\text{hit}} = 0.85,\ z_{\text{rand}} = 0.10,\ \sigma_{\text{hit}} = 0.15\ \text{m})$$
+
+### 3.2 Exponential Costmap Safety Field & `15 Hz` DWB Scoring
+Around every obstacle (`robot_radius = 0.42 m`, `inflation_radius = 0.65 m`, `cost_scaling_factor = 5.0`), cost decays exponentially to keep paths along aisle centerlines:
+
+$$\text{cost}(d) = \exp\!\big(-5.0\,(d - 0.42)\big) \cdot 252 \qquad (0.42\ \text{m} < d \le 0.65\ \text{m})$$
+
+Every cycle at `15.0 Hz`, `DWB` simulates $20 \times 40 = 800$ trajectories over `sim_time = 1.7 s` constrained cleanly (`v_max = 0.34 m/s`, `w_max = 0.90 rad/s`, `a_x = 0.40`, `d_x = -0.45 m/s²`, peak slosh $\le 2.63^\circ$) scored by:
+
+$$J(v, \omega) = 32.0\,\text{PathDist} + 24.0\,\text{PathAlign} + 24.0\,\text{GoalDist} + 18.0\,\text{RotateToGoal} + 16.0\,\text{GoalAlign} + 0.08\,\text{BaseObstacle}$$
+
+### 3.3 `12 Hz` Closed-Loop Docking & Anti-Stiction Pulses (`hotel_docking_server.py`)
+- **Position Hysteresis:** Locks at $d \le 0.045\ \text{m}$ (Dock) or $0.090\ \text{m}$ (Tables); unlocks only if $d > \text{tol} + 0.035\ \text{m}$.
+- **Phase 1 (Final Approach):** Turns in place at $\operatorname{clip}(1.6\,e_{\text{steer}}, \pm 0.48)$ ($\min 0.22\ \text{rad/s}$) when $|e_{\text{steer}}| > 0.30\ \text{rad}$, else tracks linearly at $\operatorname{clip}(0.85\,d,\ 0.10,\ 0.16)\ \text{m/s}$ (gentle reverse if overshoot reaches $d \le 0.25\ \text{m}$).
+- **Phase 2 (Clock Heading Lock):** Inside $|e_{\text{yaw}}| \le 0.14\ \text{rad}$, executes **`2-on / 1-off` anti-stiction pulses at $\pm 0.28\ \text{rad/s}$** until $|e_{\text{yaw}}| \le 0.044\ \text{rad}\ (2.5^\circ)$ holds for $\ge 3$ cycles ($0.25\ \text{s}$).
+
+### 3.4 `50 Hz` Rigid-Body Tray Lock & Virtual `24V` Smart BMS
+- **Tray Pose Lock (`hotel_food_service_director.py`):** Updates carried models at $50\ \text{Hz}$ ($\Delta t = 20\ \text{ms}$) onto `x = +0.3215 m`, `z_low = 0.7812 m` / `z_up = 1.0620 m` via $\mathbf{p}_{\text{dish}} = \mathbf{p}_r + R(\mathbf{q}_r)\mathbf{p}_{\text{off}}$ and $\mathbf{q}_{\text{dish}} = \mathbf{q}_r \otimes \mathbf{q}_{\text{off}}$.
+- **Battery & Ultrasonic Synthesizer (`sim_ultrasonic_battery_node.py`):** Samples `15°` cones (`0°, +30°, -30°, 180°`) and models `24V 30.0 Ah` LiFePO₄ load $I = -(1.4 + 4.8|v| + 2.2|\omega|)\ \text{A}$ vs. `+4.20 A` smart dock charging (`27.65 V`).
+
+---
+
+## 4. Package Inventory (`src/nammy_navigation`)
+
+| Path | Responsibility |
+| :--- | :--- |
+| `config/nav2_sim_params.yaml` | Complete AMCL, Costmap2D, Navfn A\*, SimpleSmoother, `15 Hz` DWB & Behavior Server tuning |
+| `behavior_trees/navigate_{to_pose,through_poses}_smooth.xml` | Custom Nav2 XML trees suppressing disruptive recovery rotations |
+| `scripts/hotel_food_service_director.py` | 9-stage dining orchestrator: kitchen loads, `50 Hz` dual-tray sync, luggage cart test, touch HRI, bussing & dock return |
+| `scripts/hotel_docking_server.py` | Precision `12 Hz` closed-loop table/dock aligner & station pose manager |
+| `scripts/sim_ultrasonic_battery_node.py` | Virtual 4-channel ultrasonic range synthesizer & `24V 30.0 Ah` smart battery node |
+| `scripts/hotel_autonomous_service.py`, `hotel_rviz_panel.py`, `waypoint_*.py` | Autonomous mapping-to-service runner & patrol utilities |
+| `src/{docking_station_panel,camera_panel,clock_direction_widget}.cpp` | Compiled C++/Qt5 RViz2 operator HUD plugins (`plugins_description.xml`) |
+| `launch/hotel_food_service_showcase.launch.py` | Master showcase launcher starting Gazebo, AMCL, Nav2, Vision, Sonar, LED, Touch, Audio & Food Director |
+| `launch/hotel_autonomous_service.launch.py` | SLAM + autonomous service tour launcher |
+
+---
+
+## 5. Build, Launch & Verification Commands
 
 ```bash
-# Run the complete showcase food-delivery, cart-avoidance, dish-bussing & charging shift
+# Run complete autonomous food delivery, cart detour, bussing & charging showcase
 ros2 launch nammy_navigation hotel_food_service_showcase.launch.py
 ```
 

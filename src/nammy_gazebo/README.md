@@ -6,82 +6,96 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Hotel Workflows](../../docs/HOTEL_SERVICE_WORKFLOWS.md)
+
+</div>
+
+---
+
 # `nammy_gazebo` — The Grand Celeste 6-Floor Hotel World & Physics Engine
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> `nammy_gazebo` builds the entire virtual luxury hotel—walls, floors, glass storefronts, dining tables, seating sofas, seated hotel guests, the chef's kitchen counter, the wireless charging dock, plated gourmet dishes, and a mobile luggage cart—inside **Gazebo Harmonic**, a real-time 3D physics engine. Every wheel spin, collision surface, light shadow, camera pixel, and laser reflection is calculated at `200 Hz` physics ticks so the navigation software reacts identically to how it behaves on a real hotel floor.
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_gazebo` |
+| **Build Type** | `ament_cmake` |
+| **Subsystem Layer** | Core Simulation — 3D World Physics, Sensor Bridge & Gourmet Models |
+| **World Asset** | `worlds/grand_luxury_hotel.sdf` (`200 Hz` physics step, `807.0 m²` Floor-2 suite) |
+| **Primary Launches** | `hotel_world.launch.py` · `hotel_explore.launch.py` · `hotel_nav.launch.py` |
 
 ---
 
-## 1. Hotel Service Role & Environment Design
+## 1. Plain-English Overview & Hospitality Role
 
-Instead of testing a heavy dining robot around fragile porcelain dishes and real guests during early tuning, `nammy_gazebo` recreates **Floor 2 Restaurant & Lounge of "The Grand Celeste" (`675 × 517` mapped cells ≈ `807.0 m²` explored)** with:
-1. **Six Distinct Service Stations + Kitchen Pass + Home Charging Dock** (`maps/hotel_destinations_gazebo.json`).
-2. **Perimeter Glass Cover & Enclosures:** Properly sealed exterior glass storefronts so simulated laser scans register room boundaries cleanly rather than leaking rays infinitely outdoors.
-3. **Ergonomic Dining Seating:** Sofas and dining chairs oriented directly facing each dining table, inhabited by static seated/standing guest models wearing realistic attire recognized by Nammy's vision pipeline.
-4. **Realistic Dishware Props & Dynamic Luggage Cart:** `hotel_luggage_cart` can be spawned along corridor lanes (`T1 -> T2`) to force live costmap rerouting and sonar safety responses.
-
----
-
-## 2. Physics Engine, Solver Tuning & Bridge Architecture
-
-### 2.1 Simulation Time-Stepping (`worlds/grand_luxury_hotel.sdf`)
-| Physics Parameter | Configured Value | Why It Matters for Hotel Food Delivery |
-|---|---|---|
-| **Max Step Size (`Δt_phys`)** | `0.005 s` (`200 Hz`) | Prevents wheel micro-chatter on hardwood/marble seams and keeps heavy rigid-body contacts (`57.93 kg`) numerically stable |
-| **Real-Time Update Rate** | `200 Hz` (`RTF = 1.0`) | Keeps virtual time synchronized 1:1 with human perception and video demonstrations |
-| **Gravity (`g`)** | `(0, 0, -9.80) m/s²` | Accurate normal force `N = m · g ≈ 567.7 N` for caster friction and tipping thresholds |
-| **Active Gazebo Systems** | `Physics`, `UserCommands`, `SceneBroadcaster`, `Sensors` (`ogre2`), `Imu` | Renders real-time OGRE2 shaders, GPU ray-traced LiDAR/RGB camera sensors, IMU linear/angular acceleration, and pose commands |
-
-### 2.2 Bidirectional ROS 2 ↔ Gazebo Bridge (`config/ros_gz_bridge.yaml`)
-| Direction | ROS 2 Topic | Message Type | Purpose in Hotel Service |
-|---|---|---|---|
-| `ROS → GZ` | `/cmd_vel` | `geometry_msgs/Twist` | Sends linear `(m/s)` & angular `(rad/s)` velocity targets from Nav2/Teleop to wheel controllers |
-| `GZ → ROS` | `/odom` | `nav_msgs/Odometry` | Raw differential-drive wheel encoder pose/twist feedback |
-| `GZ → ROS` | `/scan` | `sensor_msgs/LaserScan` | Virtual 2D laser scan for mapping & AMCL/DWB obstacle clearing |
-| `GZ → ROS` | `/imu/data` | `sensor_msgs/Imu` | Virtual MEMS gyro/accelerometer orientation and yaw rate |
-| `GZ → ROS` | `/camera/image_raw` & `/camera/camera_info` | `sensor_msgs/Image`, `CameraInfo` | Chest camera RGB pixels and intrinsics (`Pinhole`) for hotel vision AI |
-| `GZ → ROS` | `/joint_states` | `sensor_msgs/JointState` | Live left/right wheel rotation angles for RViz2 visualization |
-| `GZ → ROS` | `/clock` | `rosgraph_msgs/Clock` | Global simulation time synchronization (`use_sim_time:=true`) |
-
-> **TF Hygiene Design:** Raw `/odom` does **not** broadcast the `odom → base_footprint` TF directly from Gazebo; instead, `robot_localization` EKF fuses `/odom` + `/imu/data` and publishes a single conflict-free `odom → base_footprint` transform on `/tf`.
+**`nammy_gazebo`** builds the virtual luxury hotel inside **Gazebo Harmonic**—replacing physical concrete, porcelain plates, guests, and glass facades with physically simulated rigid bodies, friction surfaces, optical lighting, and virtual sensors:
+- **Enclosed Perimeter Glass Cover:** Properly seals exterior Floor-2 glazing so laser rays register crisp architectural walls cleanly.
+- **Inward-Oriented Guest Seating:** Sofas and dining chairs face seated guest actors across Tables 1–6.
+- **Gourmet Orders & Corridor Obstacles:** Houses all photorealistic plated meals (`order_t1`–`order_t6`), cleared dish bussing stacks (`bussing_cleared_stack`), Chef Kitchen Prep Counter, and dynamic bellhop luggage cart (`hotel_luggage_cart`).
 
 ---
 
-## 3. Gazebo Model & Prop Inventory (`models/`)
+## 2. Bridge & Physics Dataflow
 
-| Model Directory | Description in Hotel Floor 2 Scenario |
-|---|---|
-| `nammy_robot/` | Complete simulation SDF assembly (`57.93 kg`, CoM `(-0.0097, -0.000013, 0.7665) m`, `0.380 m` track) |
-| `kitchen_prep_counter/` | Chef staging station pass (`[0.85, -1.32]` zone) where prepared dishes await pickup |
-| `order_t1_steak_feast/` | Gourmet plated steak dinner order bound for Table 1 (North-East Banquet) |
-| `order_t2_coffee_pastry/` | Morning coffee & pastry service tray bound for Table 2 (North-West Bistro) |
-| `order_t3_bagel_brunch/` | Artisanal bagel brunch plate bound for Table 3 (Garden Alcove) |
-| `order_t4_vip_cloche/` | Silver cloche covered VIP executive dish bound for Table 4 (VIP Marble Round) |
-| `order_t5_salad_carafe/` | Fresh garden salad & beverage carafe bound for Table 5 (South Banquet Salon) |
-| `order_t6_cake_refreshment/` | Dessert cake & refreshment order bound for Table 6 (South Bistro Window) |
-| `bussing_cleared_stack/` | Stacked cleared plates collected from tables during end-of-shift dish bussing |
-| `hotel_luggage_cart/` | Dynamic corridor obstacle spawned along aisles to test live DWB avoidance & rerouting |
-| `fuel_props/` | Offline-bundled SDF props (`bagel_with_cheese`, `bowl`) so worlds load reliably without internet lookups |
+```mermaid
+flowchart LR
+    ROS_OUT["Nav2 / Teleop (/cmd_vel)"] -->|"ROS_TO_GZ"| BR["ros_gz_bridge (ros_gz_bridge.yaml)"]
+    BR -->|"gz.msgs.Twist"| DIFF["Gazebo DiffDrive + 200 Hz Physics Solver"]
+    DIFF -->|"World Motion"| SENS["OGRE2 Ray-Trace LiDAR + RGB Camera + IMU"]
+    SENS -->|"GZ_TO_ROS"| BR
+    BR -->|"/scan, /odom, /imu/data, /camera/image_raw, /joint_states, /clock"| STACK["ROS 2 Autonomy Stack"]
+```
+
+> [!NOTE]
+> Raw `/odom` from Gazebo intentionally omits broadcasting `odom → base_footprint` TF so `robot_localization` (`ekf.yaml`) owns a single conflict-free `odom → base_footprint` transform.
 
 ---
 
-## 4. Launch Workflows (`launch/`)
+## 3. Real Physical Robot vs. Simulation Equivalence
 
-| Launch File | Key Arguments | What It Starts |
-|---|---|---|
-| `hotel_world.launch.py` | `rviz:=true\|false`, `teleop:=false\|true`, `gui:=true\|false`, `use_ekf:=true\|false` | Gazebo Harmonic + Grand Celeste Floor 2 SDF + `ros_gz_bridge` + EKF + `robot_state_publisher` + optional RViz2 & xterm keyboard teleop |
-| `hotel_explore.launch.py` | `map_name:=grand_celeste_hotel_f2`, `rviz:=true\|false`, `return_home:=true\|false` | Phase A autonomous frontier SLAM mapping (`slam_toolbox` + Nav2 + `frontier_explorer.py` + auto return-to-dock + map saving) |
-| `hotel_nav.launch.py` | `localization:=slam\|amcl`, `map:=<yaml>`, `rviz:=true\|false` | Complete Gazebo + Nav2 + AMCL/SLAM + `hotel_docking_server` + custom RViz2 panels (`Docking station` & `Camera`) |
+| Aspect | Real Hotel Floor Environment | Simulation (`nammy_gazebo`) |
+| :--- | :--- | :--- |
+| **Physical Venue** | Multi-floor boutique restaurant, kitchen pass & marble corridors | `grand_luxury_hotel.sdf` (`807.0 m²` enclosed Floor-2 suite at `z = 3.625 m`) |
+| **Sensor Signals** | Rotating optical laser, chest webcam & solid-state gyro wires | Bridged `LaserScan` (`/scan`), `Imu` (`/imu/data`), `Image` (`/camera/image_raw`) & `/clock` |
+| **Plated Payloads** | Physical kitchen bowls, steak plates, coffee cups & luggage trolleys | Self-contained 3D `.SDF` models + bundled `fuel_props` without external lookup failures |
+
+---
+
+## 4. Physics Solver Constants (`grand_luxury_hotel.sdf`)
+
+| Parameter | Calibrated Value | Physical Role |
+| :--- | :---: | :--- |
+| **Max Physics Step (`Δt`)** | `0.005 s` (`200 Hz`) | Guarantees crisp caster/floor contact stability for `57.93 kg` robot hull |
+| **Real-Time Factor (`RTF`)** | `1.0` (`200` updates/s) | Keeps simulated timing synchronized 1:1 with real wall-clock pacing |
+| **Gravitational Field (`g`)** | `(0,\ 0,\ -9.80)\ \text{m/s}^2$ | Produces accurate wheel normal force $N = m g \approx 567.7\ \text{N}$ |
+| **Active GZ Systems** | `Physics`, `UserCommands`, `SceneBroadcaster`, `Sensors` (`ogre2`), `Imu` | Computes dynamics, OGRE2 camera/laser rays, and `/world/.../set_pose_vector` |
+
+---
+
+## 5. Package Inventory & Bridged ROS 2 Contracts
+
+| Directory / Asset | Role |
+| :--- | :--- |
+| `worlds/grand_luxury_hotel.sdf` | Complete 6-floor hotel architectural environment & OGRE2 scene configuration |
+| `config/ros_gz_bridge.yaml` | Bidirectional bridge for `/cmd_vel`, `/odom`, `/scan`, `/imu/data`, `/camera/*`, `/joint_states`, `/clock` |
+| `models/` (`11` directories) | `nammy_robot`, `kitchen_prep_counter`, `order_t1_steak_feast`..`order_t6_cake_refreshment`, `bussing_cleared_stack`, `hotel_luggage_cart`, `fuel_props` |
+| `maps/` | Runtime copy of `grand_celeste_hotel_f2.{pgm,yaml}` & `hotel_destinations_gazebo.json` |
+| `launch/hotel_world.launch.py` | Starts Gazebo world + bridge + EKF (`rviz`, `teleop`, `gui`, `use_ekf`) |
+| `launch/hotel_explore.launch.py` | Starts Phase A Yamauchi frontier SLAM mapping + map saver (`map_name`, `rviz`, `return_home`) |
+| `launch/hotel_nav.launch.py` | Starts AMCL/SLAM Nav2 navigation + docking server + RViz2 (`localization:=slam\|amcl`, `map`, `rviz`) |
+
+---
+
+## 6. Build, Launch & Verification Commands
 
 ```bash
-# 1. Open Hotel World + Robot + Manual Driving Terminal
+# 1. Open Hotel World + Manual Driving Terminal
 ros2 launch nammy_gazebo hotel_world.launch.py teleop:=true
 
-# 2. Run Full Phase A Autonomous Room Exploration & SLAM Mapping
+# 2. Launch Phase A Autonomous Frontier SLAM Exploration
 ros2 launch nammy_gazebo hotel_explore.launch.py
 
-# 3. Launch Pre-Mapped AMCL Navigation Stack Ready for Service
+# 3. Launch Pre-Mapped AMCL Navigation & Custom RViz UI
 ros2 launch nammy_gazebo hotel_nav.launch.py localization:=amcl
 ```
 

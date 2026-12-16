@@ -6,6 +6,14 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Documentation Index](README.md) · [Installation](INSTALLATION.md) · [Mathematics & Physics](MATHEMATICS_AND_PHYSICS.md) · [Hotel Workflows](HOTEL_SERVICE_WORKFLOWS.md)
+
+</div>
+
+---
+
 # Simulation Architecture & Technical Reference
 
 This document details the software architecture, 12 modular ROS 2 Jazzy packages, Gazebo Harmonic 3D physics world topology, sensor fusion pipeline, autonomous hospitality workflows, and ROS topic contracts inside the **Commercial Hotel Serving Robot v1 Simulation Platform**.
@@ -52,18 +60,23 @@ Represented at **1:1 real physical dimensions** in REP-103 (`+X` forward, `+Y` l
 
 ## 3. Data Flow & Autonomy Pipeline
 
-```text
-Gazebo Harmonic (grand_luxury_hotel_world)
-  ├──► /odom + /imu/data ──► robot_localization (ekf_node) ──► TF (odom -> base_footprint) + /odometry/filtered
-  ├──► /scan ──────────────┬─► slam_toolbox / AMCL ───────────► TF (map -> odom)
-  │                        ├─► Nav2 DWB + Navfn Costmaps ─────► /cmd_vel
-  │                        └─► sim_ultrasonic_battery_node ───► /sonar/{front,left,right,rear} ─► sonar_fusion_node ─► /sonar/obstacle_cloud
-  ├──► /camera/image_raw ──► sim_hotel_vision_node ───────────► /camera/image_segmented + /vision/hotel_summary
-  └──► /world/.../set_pose_vector ◄── hotel_food_service_director (50 Hz dual-tray atomic lock + cart obstacle spawn)
-                                            │
-                                            ├──► hotel_docking_server (closed-loop dock + 360° clock yaw alignment)
-                                            ├──► led_controller_node / touch_button_node / audio_player_node
-                                            └──► RViz2 Custom C++/Qt5 Panels (CameraPanel + DockingStationPanel)
+```mermaid
+flowchart LR
+    GZ["Gazebo Harmonic (grand_luxury_hotel_world)"] -->|"/odom + /imu/data"| EKF["robot_localization EKF (30 Hz)"]
+    EKF -->|"TF (odom -> base_footprint) + /odometry/filtered"| LOC["slam_toolbox / AMCL (TF: map -> odom)"]
+    GZ -->|"/scan"| LOC
+    GZ -->|"/scan"| NAV2["Nav2 DWB + Navfn A* Costmaps"]
+    GZ -->|"/scan"| SB["sim_ultrasonic_battery_node"]
+    SB -->|"/sonar/{front,left,right,rear}"| SF["sonar_fusion_node -> /sonar/obstacle_cloud"]
+    SF --> NAV2
+    LOC --> NAV2
+    NAV2 -->|"/cmd_vel"| GZ
+    GZ -->|"/camera/image_raw"| CAM["sim_hotel_vision_node -> /camera/image_segmented + /vision/hotel_summary"]
+    DIR["hotel_food_service_director (50 Hz Tray Pose Lock + Cart Spawn)"] -->|"set_pose_vector"| GZ
+    DIR --> DOCK["hotel_docking_server (12 Hz Closed-Loop Align)"]
+    DIR --> HRI["led_controller / touch_button / audio_player"]
+    CAM --> RVIZ["RViz2 C++/Qt5 Panels (CameraPanel + DockingStationPanel)"]
+    DOCK --> RVIZ
 ```
 
 ---

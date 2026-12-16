@@ -6,6 +6,14 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Documentation Index](README.md) · [Architecture](ARCHITECTURE.md) · [Mathematics & Physics](MATHEMATICS_AND_PHYSICS.md) · [Hotel Workflows](HOTEL_SERVICE_WORKFLOWS.md)
+
+</div>
+
+---
+
 # Complete Beginner Guide: Real Hotel Serving Robot vs. Simulation Digital Twin
 
 Never touched robotics, ROS 2, or Gazebo before? Start here. This guide explains **every concept in plain English** and shows how a **real-world hotel delivery robot** works side-by-side with **how our Gazebo & ROS 2 simulation mirrors the exact same behavior** mathematically and operationally (without exposing any private physical hardware configurations or schematics).

@@ -6,78 +6,86 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_exploration` — Autonomous Yamauchi Frontier Exploration (Phase A)
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> Instead of making an engineer manually steer the robot with a keyboard through every dining room corner just to map a hotel, **`nammy_exploration`** turns Nammy into a self-guided scout. It looks at its partially finished floorplan, automatically finds the borders between *"places already seen"* and *"unexplored mysteries"* (called **frontiers**), drives safely to inspect every single corner of the restaurant, saves the completed map, and automatically drives itself back home to its charging dock!
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Hotel Workflows](../../docs/HOTEL_SERVICE_WORKFLOWS.md)
 
----
-
-## 1. Hotel Service Role & Phase A Verified Achievement
-
-When setting up service in a new venue:
-- **Zero Human Joystick Needed:** Launch `hotel_explore.launch.py`, and Nammy autonomously discovers the Dining Hall, VIP Suite, Kitchen Pass, Alcoves, and Window Bistro tables.
-- **Verified Simulation Benchmark:**
-  - **Frontiers Cleared:** **`44 / 44`** (`100%` of Floor 2 restaurant reachable space)
-  - **Mapped Area:** **`807.0 m²`**
-  - **Recovery Backups Triggered:** **`0`** (zero stuck events or wall contacts)
-  - **Autonomous Dock Return Error:** **`2.6 cm` position / `2.0°` heading**
+</div>
 
 ---
 
-## 2. Frontier Detection & Scoring Mathematics (`frontier_explorer.py`)
+# `nammy_exploration` — Autonomous Yamauchi Frontier Mapping (Phase A)
 
-A **Yamauchi Frontier** is defined morphologically on the `OccupancyGrid` `/map`:
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_exploration` |
+| **Build Type** | `ament_cmake` |
+| **Subsystem Layer** | Autonomous Discovery — Yamauchi Frontier Clustering & Auto-Dock Return |
+| **Primary Script** | `scripts/frontier_explorer.py` |
+| **Verified Performance** | **`44 / 44` frontiers** · **`807.0 m²`** · **`0` recoveries** · **`2.6 cm / 2.0°` dock return** |
 
-```text
-Free Space:  F = { cell | val == 0 }
-Unknown:     U = { cell | val == -1 }
-Obstacle:    O = { cell | val >= 50 }  -> dilated by safety radius into Safe-Free mask F_safe
+---
 
-Frontier Mask:
-  M_frontier = F_safe  ∩  dilate_3x3(U)
+## 1. Plain-English Overview & Hospitality Role
+
+Rather than manually joystick-driving the robot down every aisle to map a restaurant wing, **`nammy_exploration`** acts as a self-guided architectural scout. It inspects the evolving live `/map`, isolates boundaries separating **known open floor** from **unknown unexplored space** (*frontiers*), sends Nav2 smoothly toward high-gain forward aisles, saves the completed blueprint once `0` reachable frontiers remain, and drives itself back onto the charging pad.
+
+---
+
+## 2. Frontier Discovery & Goal Selection Flow
+
+```mermaid
+flowchart LR
+    MAP["Live OccupancyGrid (/map)"] --> MASK["Morphological Frontier Extraction (Free & dilate Unknown)"]
+    MASK --> CLUST["8-Connected Clustering + Sector Arc Split (>45 cells)"]
+    CLUST --> SCORE["Directional Utility Scoring -> Top Candidate"]
+    SCORE -->|"NavigateToPose"| NAV["Nav2 A* + DWB Execution"]
+    SCORE -->|"0 Frontiers Remaining"| HOME["Auto Return to Dock (2.6 cm) + Save Map"]
 ```
 
-### 2.1 Clustering, Arc-Splitting & Goal Utility Equation
-1. **Connected Components:** `scipy.ndimage.label` groups adjacent frontier cells using 8-connectivity (`min_size = 3` cells).
-2. **Sector Splitting for Large Open Regions:** If any frontier cluster exceeds `45` cells (e.g., an open ballroom expanse), it is angularly partitioned by bearing relative to the robot into `4 .. 12` sectors so Nammy sweeps the hall systematically rather than oscillating back and forth.
-3. **Proximity & Heading Filter:** Any frontier closer than `0.55 m` with heading offset `< 60°` that offers minimal new information is suppressed once inspected.
-4. **Information-vs-Effort Utility Score:** Every candidate centroid at distance `d` (meters) and turn angle `Δθ ∈ [0, π]` (radians) relative to the robot's current heading is ranked by:
+---
 
-```text
-Score(c) = (size(c) · 2.5) / [ (1.0 + 1.2 · d) · (1.0 + 3.0 · (Δθ / π)²) ]
-```
+## 3. Real Physical Robot vs. Simulation Equivalence
 
-| Term | Mathematical Effect on Hotel Behavior |
-|---|---|
-| `size(c) · 2.5` | Prioritizes large unmapped hallways & dining sections before tiny furniture alcoves |
-| `1.0 + 1.2 · d` | Prefers nearby frontiers first so the robot doesn't zigzag unnecessarily across the restaurant |
-| `1.0 + 3.0 · (Δθ / π)²` | Strongly rewards straight-ahead continuation (`Δθ ≈ 0`), creating smooth cinematic mapping sweeps instead of constant 180° U-turns |
+| Aspect | Real Hotel Deployment | Simulation (`nammy_exploration`) |
+| :--- | :--- | :--- |
+| **Exploration Planner** | Runs identically atop ROS 2 Nav2 & `slam_toolbox` | Exact `frontier_explorer.py` subscribed to `/map` & TF |
+| **Dining Safety Margin** | Protects chairs via inflated local costmap (`0.65 m` radius) | Uses live `/scan` + Nav2 inflation (`0.65 m`) around tables & sofas |
+| **Auto-Dock & Save** | Autonomous `(0,0,0)` return & map persistence when complete | Returns cleanly at `2.6 cm / 2.0°` and saves `grand_celeste_hotel_f2` |
 
 ---
 
-## 3. Real Robot vs. Simulation Equivalence
+## 4. Morphological Frontier Extraction & Scoring Math (`frontier_explorer.py`)
 
-| Aspect | Real Hotel Deployment | Gazebo Simulation (`nammy_exploration`) |
-|---|---|---|
-| **Exploration Brain** | Runs identically on onboard compute over ROS 2 Nav2 | Exact same `frontier_explorer.py` subscribing to `/map` and sending `NavigateToPose` actions |
-| **Collision Protection** | Avoids dining chairs via real-time LiDAR + ultrasonic local costmap | Uses Gazebo `/scan` + Nav2 inflation (`0.65 m` inflation radius) around tables and sofas |
-| **Dock Return** | Navigates back to `(0, 0, 0)` home charger at end of mapping tour | Automatically returns to dock and runs map saver when frontier list reaches `0` remaining |
+Let free space $\mathcal{F} = \{\text{val}=0\}$, unknown cells $\mathcal{U} = \{\text{val}=-1\}$, and obstacles dilated by safety clearance yield safe-free $\mathcal{F}_{\text{safe}}$. **Yamauchi Frontier Cells** satisfy:
+
+$$\mathcal{M}_{\text{frontier}} = \mathcal{F}_{\text{safe}} \cap \operatorname{dilate}_{3\times 3}(\mathcal{U})$$
+
+1. **8-Connected Component Labeling (`scipy.ndimage.label`):** Rejects noise artifacts smaller than `min_size = 3` cells.
+2. **Sector Splitting:** Oversized open-ballroom arcs ($> 45$ cells) are partitioned angularly into $4 \dots 12$ sectors for systematic room sweeping.
+3. **Proximity Suppression:** Ignores already-inspected nearby cells ($d < 0.55\ \text{m}$ and $|\Delta\theta| < 60^\circ$).
+4. **Smooth Sweep Utility Score:** Candidates at Euclidean distance $d$ and relative bearing offset $\Delta\theta \in [0, \pi]$ rank via:
+
+$$\text{Score}(c) = \frac{\text{size}(c) \cdot 2.5}{(1.0 + 1.2\,d)\,\left(1.0 + 3.0\,\left(\frac{\Delta\theta}{\pi}\right)^2\right)}$$
 
 ---
 
-## 4. Package Files (`src/nammy_exploration`)
+## 5. Package Structure (`src/nammy_exploration`)
 
 | File | Description |
-|---|---|
-| `scripts/frontier_explorer.py` | Yamauchi frontier detector, arc-splitter, Nav2 action client, stuck-goal blacklist manager, dock return sequencer & map saver |
-| `scripts/rviz_window_helper.py` | Keeps RViz Exploration display cleanly visible during automated mapping demos |
-| `config/nav2_params.yaml` | Exploration-profile Nav2 configuration |
+| :--- | :--- |
+| `scripts/frontier_explorer.py` | Yamauchi frontier detector, arc splitter, Nav2 goal dispatcher, stuck-goal blacklist & dock returner |
+| `scripts/rviz_window_helper.py` | Keeps RViz2 exploration dashboard visible cleanly beside Gazebo |
+| `config/nav2_params.yaml` | Exploration-tuned Nav2 stack configuration |
 | `config/slam_toolbox_params.yaml` | Synchronized SLAM Toolbox config paired with exploration |
-| `rviz/exploration.rviz` | RViz2 dashboard highlighting colored frontier target markers, live SLAM grid, robot footprint, and planned path |
+| `rviz/exploration.rviz` | Visualizes colored frontier target markers, live `/map`, robot footprint & global plan |
+
+---
+
+## 6. Build, Launch & Verification Commands
 
 ```bash
-# Launch complete autonomous Yamauchi hotel floor mapping + auto-return
+# Execute full Phase A autonomous whole-room SLAM exploration + auto-dock + map saving
 ros2 launch nammy_gazebo hotel_explore.launch.py map_name:=grand_celeste_hotel_f2 return_home:=true
 ```
 

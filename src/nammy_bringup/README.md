@@ -6,76 +6,90 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
-# `nammy_bringup` — Sensor Fusion (EKF), Shared Parameters & Waypoint Patrols
+<div align="center">
 
-> **Plain-English Summary (For Zero Robotics Background):**  
-> Even a careful robot slips slightly on marble hotel tiles when turning with heavy plates, and wheel counters alone gradually drift out of accuracy. `nammy_bringup` runs the **Extended Kalman Filter (EKF)**—the mathematical referee that continuously blends wheel movement speed (`/odom`) with an onboard digital compass & gyroscope (`/imu/data`) `30 times per second` so the robot always has a crisp, drift-free estimate of how far it moved and which direction it is facing. It also stores baseline navigation/SLAM configs and programmable waypoint patrol scripts.
+[← Root README](../../README.md) · [Math & Physics](../../docs/MATHEMATICS_AND_PHYSICS.md) · [Architecture](../../docs/ARCHITECTURE.md) · [Real vs. Simulation](../../docs/REAL_VS_SIMULATION.md)
 
----
-
-## 1. Hotel Service Role: Why Dual-Sensor Fusion Matters
-
-- **Preventing Smooth-Floor Spin Drift:** When Nammy pivots `90°` at the tight Kitchen Pass (`0.85, -1.32`), polished floor friction variations can cause raw wheel odometry to disagree with true rotation by a few degrees. Over a 6-table shift, raw error adds up.
-- **Stable Straight Corridors:** Fusing high-precision IMU heading yaw (`σ² = 0.01`) and yaw-rate (`σ² = 0.01`) against wheel forward speed (`vx`) eliminates false sideways curvature (`y`-creep) while preserving fast stop response for tray balance.
-- **Patrol Waypoints:** Provides ready-to-adapt multi-point hospitality patrol sequences (`waypoint_collector.py`, `waypoint_follower.py`).
+</div>
 
 ---
 
-## 2. EKF Mathematical Formulation (`config/ekf.yaml`)
+# `nammy_bringup` — 30 Hz EKF Sensor Fusion & Waypoint Patrols
 
-`robot_localization`'s `ekf_filter_node` estimates the planar robot state vector `x_k` in **`two_d_mode: true`** (`z`, `roll`, `pitch`, and their rates are locked to `0.0`):
+| Package Metadata | Specification |
+| :--- | :--- |
+| **ROS 2 Package** | `nammy_bringup` |
+| **Build Type** | `ament_cmake` |
+| **Subsystem Layer** | State Estimation — Extended Kalman Filter (`robot_localization`) & Base Presets |
+| **Primary Config** | `config/ekf.yaml` (`30.0 Hz`, `two_d_mode: true`) |
+| **Utilities** | `scripts/waypoint_collector.py` · `scripts/waypoint_follower.py` |
 
-```text
-x_k = [ X, Y, 0,  0, 0, ψ,  v_x, v_y, 0,  0, 0, ω_z,  a_x, a_y, 0 ]^T
+---
+
+## 1. Plain-English Overview & Hospitality Role
+
+Even careful traction wheels slip slightly on smooth hotel marble tiles during loaded turns. **`nammy_bringup`** runs the **Extended Kalman Filter (`EKF`)**—acting as an impartial `30 Hz` mathematical referee that continuously blends raw wheel encoder velocity (`/odom`) with precision inertial orientation & gyro rate (`/imu/data`):
+- **Eliminates Corridor Drift:** Prevents cumulative heading errors across long loops between Tables 1–6 and the Kitchen Pass.
+- **Zero Sideways Slide Assumption:** Enforces non-holonomic planar constraints (`vy` trust variance `0.005`) so wheel micro-jitters never appear as false lateral sliding.
+
+---
+
+## 2. EKF Fusion Pipeline
+
+```mermaid
+flowchart LR
+    ODOM["/odom (vx, vy, vyaw) - Twist Cov: 0.05, 0.005, 0.20"] --> EKF["robot_localization EKF (30.0 Hz, two_d_mode: true)"]
+    IMU["/imu/data (yaw, vyaw) - Var: 0.01, Gravity Removed"] --> EKF
+    EKF -->|"/odometry/filtered"| NAV["SLAM Toolbox / AMCL / Nav2"]
+    EKF -->|"TF: odom -> base_footprint"| TF["TF2 Broadcast"]
 ```
 
-### 2.1 Predict-Update Equations (`30.0 Hz` Continuous Loop)
+---
 
-```text
-1. Prediction:   x̂_{k|k-1} = F(Δt) · x̂_{k-1|k-1}
-                 P_{k|k-1} = F · P_{k-1|k-1} · F^T + Q
+## 3. Real Physical Robot vs. Simulation Equivalence
 
-2. Innovation:   y_k = z_k - H · x̂_{k|k-1}
-   Kalman Gain:  K_k = P_{k|k-1} · H^T · (H · P_{k|k-1} · H^T + R)^{-1}
-
-3. Update:       x̂_{k|k} = x̂_{k|k-1} + K_k · y_k
-                 P_{k|k} = (I - K_k · H) · P_{k|k-1}
-```
-
-### 2.2 Exact Verified Fusion Weighting Table (`ekf.yaml`)
-| Sensor Topic | Fused Quantities | Diagonal Covariance (`R` / Process Tuning) | Physical Meaning in Hotel Simulation |
-|---|---|---|---|
-| `/odom` (`odom0`) | Linear velocities `v_x`, `v_y`, angular rate `ω_z` | `odom0_twist_covariance`: `v_x=0.05`, `v_y=0.005`, `ω_z=0.20` | Trusts wheel forward progress strongly; enforces non-holonomic zero sideways slide (`v_y`); treats wheel turn rate conservatively |
-| `/imu/data` (`imu0`) | Absolute `ψ` (yaw) & `ω_z` (gyro yaw rate) | `yaw` & `vyaw` variance `0.01`; gravity acceleration removed (`true`) | Locks heading accuracy onto the gyroscope + magnetometer-like orientation reference |
-| Output | `/odometry/filtered` + TF `odom → base_footprint` | `publish_tf: true`, `smooth_lagged_data: false` | Publishes smoothed pose at `30 Hz` directly consumed by SLAM, AMCL & Nav2 |
+| Element | Real Physical Serving Robot | Simulation (`nammy_bringup`) |
+| :--- | :--- | :--- |
+| **Wheel Velocity Input** | Encoder tick rates converted into `/odom` velocities | Gazebo `DiffDrive` plugin publishes simulated `/odom` |
+| **Inertial Orientation** | 9-Axis MEMS gyro & accelerometer `/imu/data` | Gazebo `Imu` sensor stream on `imu_link` |
+| **Filter Node & Params** | Identical `robot_localization` binary & covariance matrices | Exact `config/ekf.yaml` (`30.0 Hz`, `smooth_lagged_data: false`) |
 
 ---
 
-## 3. Real Robot vs. Simulation Equivalence
+## 4. State Vector & Extended Kalman Filter Equations (`config/ekf.yaml`)
 
-| Component | Real Serving Robot | Gazebo Simulation (`nammy_bringup`) |
-|---|---|---|
-| **Motion Feedback** | Quadrature wheel encoders (`ticks/rev`) converted into `/odom` velocities | Gazebo `DiffDrive` plugin outputs simulated `/odom` |
-| **Inertial Reference** | 9-Axis MEMS IMU (3-axis gyro + 3-axis accelerometer + heading) | Gazebo `Imu` sensor system outputs `/imu/data` on `imu_link` |
-| **Sensor Fusion Node** | Identical `robot_localization` EKF binary + same state equations | Exact same `ekf.yaml` (`30.0 Hz`, `two_d_mode: true`) producing `/odometry/filtered` |
+Operating in **`two_d_mode: true`** ($z = \phi = \theta = \dot{z} = \dot{\phi} = \dot{\theta} \equiv 0$), the planar 15-state tracker estimates $\mathbf{x}_k = [X, Y, \dots, \psi, \dots, v_x, v_y, \dots, \omega_z, a_x, a_y]^T$:
+
+$$\hat{\mathbf{x}}_{k|k-1} = F(\Delta t)\,\hat{\mathbf{x}}_{k-1|k-1}, \qquad P_{k|k-1} = F\,P_{k-1|k-1}\,F^T + Q$$
+
+$$K_k = P_{k|k-1}\,H^T\left(H\,P_{k|k-1}\,H^T + R\right)^{-1}, \qquad \hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + K_k\left(\mathbf{z}_k - H\,\hat{\mathbf{x}}_{k|k-1}\right)$$
+
+| Sensor Source | Fused Components | Variance / Covariance Profile | Physical Interpretation |
+| :--- | :--- | :--- | :--- |
+| **`odom0`** (`/odom`) | Linear $v_x, v_y$, angular $\omega_z$ | `odom0_twist_covariance`: $0.05,\ 0.005,\ 0.20$ | Trusts forward rolling progress closely; locks sideways $v_y \approx 0$; yields yaw rate to IMU |
+| **`imu0`** (`/imu/data`) | Heading $\psi$, gyro $\omega_z$ | $\sigma^2_{\psi} = 0.01,\ \sigma^2_{\omega_z} = 0.01$ (`remove_gravitational_acceleration: true`) | Anchors accurate floor heading across tight banquet turns |
 
 ---
 
-## 4. Package Files (`src/nammy_bringup`)
+## 5. Package Structure (`src/nammy_bringup`)
 
-| File | Description |
-|---|---|
-| `config/ekf.yaml` | Production `30 Hz` Extended Kalman Filter tuning fusing `/odom` + `/imu/data` -> `/odometry/filtered` & `odom → base_footprint` TF |
-| `config/nav2_params.yaml` | Shared baseline Nav2 parameter template |
-| `config/slam_toolbox_params.yaml` | Shared baseline SLAM Toolbox parameter template |
-| `scripts/waypoint_collector.py` | Interactive RViz/pose tool to record hotel table poses into route lists |
-| `scripts/waypoint_follower.py` | Sends sequential `NavigateThroughPoses` multi-waypoint patrol loops (`loop_waypoints`, `waypoint_pause_sec`) |
+| File | Responsibility |
+| :--- | :--- |
+| `config/ekf.yaml` | Production `30.0 Hz` EKF tuning outputting `/odometry/filtered` & `odom → base_footprint` TF |
+| `config/nav2_params.yaml` | Baseline Nav2 simulation parameter template |
+| `config/slam_toolbox_params.yaml` | Baseline SLAM Toolbox parameter template |
+| `scripts/waypoint_collector.py` | Helper utility capturing destination poses from RViz |
+| `scripts/waypoint_follower.py` | Multi-waypoint `NavigateThroughPoses` patrol script (`loop_waypoints`, `waypoint_pause_sec`) |
+
+---
+
+## 6. Build, Launch & Verification Commands
 
 ```bash
-# Monitor the live 30 Hz EKF-filtered robot odometry during navigation
+# Inspect fused 30 Hz state estimation output during live Gazebo simulation
 ros2 topic echo /odometry/filtered --once
 
-# Run a multi-waypoint patrol sequence (requires active Nav2 stack)
+# Dispatch multi-waypoint patrol loop over active Nav2 stack
 ros2 run nammy_bringup waypoint_follower.py --ros-args -p loop_waypoints:=true
 ```
 

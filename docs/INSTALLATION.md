@@ -6,6 +6,14 @@
   License: Proprietary — All Rights Reserved (see LICENSE)
 -->
 
+<div align="center">
+
+[← Repository Root](../README.md) · [Documentation Index](README.md) · [Architecture](ARCHITECTURE.md) · [Mathematics & Physics](MATHEMATICS_AND_PHYSICS.md) · [Real vs. Simulation](REAL_VS_SIMULATION.md)
+
+</div>
+
+---
+
 # Complete Setup & Installation Guide (Ubuntu 24.04 LTS — Intel Core i5 Verified)
 
 This guide walks you step-by-step from a **fresh Ubuntu 24.04 LTS (Noble Numbat) installation** on an Intel Core i5 (or any modern x86_64/ARM64 Ubuntu 24.04 PC) to running the full autonomous Gazebo Harmonic hotel food-service simulation cleanly.
