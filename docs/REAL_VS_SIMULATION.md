@@ -56,6 +56,9 @@ Every module in our simulation was built so the **high-level autonomy algorithms
 | **Food Placement & Bussing** | Kitchen staff load trays onto the robot at the pass counter; guests pick up plates at the table and place dirty dishes back for return | `hotel_food_service_director.py` spawns 9 photorealistic 3D meals & luggage cart, locks dishes at `50 Hz` on both trays, & transfers them onto tables/kitchen |
 | **Dock Charging & Power BMS** | Battery management monitors voltage/current; infrared or precision pose aligns rear/base contacts onto floor charging pad | `hotel_docking_server.py` executes 12 Hz closed-loop clock alignment (`1.8 cm / 2.0°`); `sim_ultrasonic_battery_node.py` charges `/battery_state` at `+4.20 A` |
 | **Guest Feedback (LED, Touch, Audio)** | Perimeter RGB light ring signals yield/arrival; screen/touch button confirms delivery; speaker plays pleasant arrival chimes | `led_controller_node`, `touch_button_node`, and `audio_player_node` publish clean optical states, touch confirmations, and chimes via desktop audio |
+| **Multi-Floor Elevator Integration (v2)** | Building lift controller API / PLC interlocks call the cab, wait for flush door-open signal, and confirm destination floor arrival | `v2_elevator_controller.py` drives Gazebo `cabin_lift_joint` PID (`±2.5 mm` settle, `0.0 mm` sill step) + doorway clearance safety guard before closing doors |
+| **Multi-Map Floor Hot-Swapping (v2)** | Saved floor map bank switches dynamically when changing stories inside the elevator cab | `v2_multimap_manager.py` calls `/map_server/load_map`, clears both costmaps, and re-seeds AMCL on `/initialpose` across F1–F5 |
+| **3D AR Camera Projection (v2)** | Augmented-reality diagnostic frustum & detected object tags overlaid inside fleet operator viewer | `sim_hotel_vision_node.py` publishes `/vision/projected_markers`, `/vision/projected_points`, and `/vision/projected_image_cloud` live in `navigation_v2.rviz` |
 
 ---
 

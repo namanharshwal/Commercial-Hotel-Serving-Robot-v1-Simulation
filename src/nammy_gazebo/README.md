@@ -83,13 +83,22 @@ flowchart LR
 | `launch/hotel_world.launch.py` | Starts Gazebo world + bridge + EKF (`rviz`, `teleop`, `gui`, `use_ekf`) |
 | `launch/hotel_explore.launch.py` | Starts Phase A Yamauchi frontier SLAM mapping + map saver (`map_name`, `rviz`, `return_home`) |
 | `launch/hotel_nav.launch.py` | Starts AMCL/SLAM Nav2 navigation + docking server + RViz2 (`localization:=slam\|amcl`, `map`, `rviz`) |
+| `worlds/grand_luxury_hotel_v2.sdf` *(v2)* | 5-floor Grand Celeste v2 SDF world (`F1`–`F5`) with portable `model://nammy_robot` & panoramic elevator |
+| `config/ros_gz_bridge_v2.yaml` *(v2)* | Bridges robot sensors/actuators plus elevator cabin lift & all 12 floor/cab door joint controllers |
+| `models/hotel_panoramic_elevator/` *(v2)* | Flush `0.0 mm` landing sills, `2 mm` cab seam, `40000 N` lift PID `(200k, 150k, 7k)` & glass cab doors |
+| `maps/v2/` *(v2)* | Runtime copy of synchronized F1–F5 PGMs/YAMLs & `multifloor_destinations_v2.json` |
+| `launch/hotel_world_v2.launch.py` *(v2)* | Starts v2 5-floor Gazebo world + elevator bridge + EKF (`rviz`, `gui`, `teleop`, `use_ekf`) |
+| `launch/hotel_nav_v2.launch.py` *(v2)* | Starts v2 world + `map_server` + AMCL + Nav2 + `v2_multimap_manager` + `navigation_v2.rviz` |
 
 ---
 
 ## 6. Build, Launch & Verification Commands
 
 ```bash
-# 1. Open Hotel World + Manual Driving Terminal
+# v2: Launch 5-Floor World + Panoramic Elevator + Multi-Map Nav2
+ros2 launch nammy_gazebo hotel_nav_v2.launch.py
+
+# 1. Open v1 Hotel World + Manual Driving Terminal
 ros2 launch nammy_gazebo hotel_world.launch.py teleop:=true
 
 # 2. Launch Phase A Autonomous Frontier SLAM Exploration

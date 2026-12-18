@@ -267,4 +267,37 @@ $$V(t) = 24.4 + 2.8\,\text{SoC}(t) + \Delta V_I, \qquad Q_{\text{Ah}}(t) = 30.0\
 
 ---
 
+## 10. v2 Multi-Floor Extensions: Unified Maps, Panoramic Elevator PID & 3D AR Vision
+
+### 10.1 Unified 5-Floor World-to-Map Rigid Transform (`tools/generate_v2_floor_maps.py`)
+
+All five floor maps (`F1`–`F5`, `720 × 560 px`, $r = 0.050\ \text{m/px}$, origin $(-10.0, -11.0)\ \text{m}$) apply a shared $90^\circ$ planar rotation and translation so every elevator portal registers identically in the ROS `map` frame:
+
+$$m_x = 8.0 - w_y, \qquad m_y = w_x, \qquad \psi_m = \operatorname{wrap}_{[-\pi,\pi]}\!\left(\psi_w - \frac{\pi}{2}\right)$$
+
+$$\text{col} = \left\lfloor \frac{m_x - (-10.0)}{0.050} \right\rfloor, \qquad \text{row} = 559 - \left\lfloor \frac{m_y - (-11.0)}{0.050} \right\rfloor$$
+
+### 10.2 Panoramic Elevator Cabin PID Leveling & Zero-Step Sill Geometry
+
+The cabin prismatic joint (`cabin_lift_joint`, effort limit $40{,}000\ \text{N}$, viscous damping $c = 250.0\ \text{N}\cdot\text{s/m}$) tracks target floor elevations $z^* \in \{0.120, 3.645, 7.125, 10.625, 14.125\}\ \text{m}$ (joint offsets $q^* \in \{-3.525, 0.000, +3.480, +6.980, +10.480\}\ \text{m}$) using Gazebo's continuous PID controller (`Kp = 200000`, `Ki = 150000`, `Kd = 7000`, integral clamp `imax = 10000`):
+
+$$e(t) = q^*(t) - q(t), \qquad F(t) = \operatorname{clip}\!\left(K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \dot{e}(t),\ -40000,\ +40000\right)$$
+
+- **Velocity Profile:** Trapezoidal/ramped reference at $v_{\text{cab}} = 1.35\ \text{m/s}$ (`~2.6 s` per floor); doors stroke $0.82\ \text{m}$ at $0.90\ \text{m/s}$ (`Kp=450, Ki=20, Kd=80`).
+- **Leveling Settle Criterion (`v2_elevator_controller.py`):** $|q - q^*| \le 2.5\ \text{mm}$ held across 3 consecutive ticks (`10.0 s` bounded fallback: $|q - q^*| \le 5.0\ \text{mm}$ with $q \ge q^* - 2.0\ \text{mm}$, preventing negative lip snags across the `2 mm` cab-to-sill seam).
+
+### 10.3 Z-Aware 50 Hz Dual-Tray Tracking Inside a Moving Elevator
+
+In v2, dish elevation $z_{\text{robot}}(t)$ is no longer fixed to Floor 2—it tracks the live 3D pose $\mathbf{p}_r(t) = [x_r, y_r, z_r]^\top$ at `50 Hz`:
+
+$$\mathbf{p}_{\text{dish}}(t) = \begin{bmatrix} x_r(t) \\ y_r(t) \\ z_r(t) \end{bmatrix} + R(\mathbf{q}_r(t))\begin{bmatrix} 0.3215 \\ y_{\text{slot}} \\ z_{\text{low/up}} \end{bmatrix}, \qquad z_{\text{low}} = 0.7812\ \text{m},\ z_{\text{up}} = 1.0620\ \text{m}$$
+
+### 10.4 3D Pinhole Back-Projection for RViz2 AR Camera Frustum (`sim_hotel_vision_node.py`)
+
+Using live intrinsics $(f_x, f_y, c_x, c_y)$ from `/camera/camera_info`, pixel coordinates $(u, v)$ and estimated metric depth $Z$ project directly into `camera_optical_frame` for `/vision/projected_markers`, `/vision/projected_points`, and `/vision/projected_image_cloud`:
+
+$$X_c = \frac{(u - c_x)\,Z}{f_x}, \qquad Y_c = \frac{(v - c_y)\,Z}{f_y}, \qquad Z_c = Z$$
+
+---
+
 *Copyright (c) 2026 Naman Harshwal. All Rights Reserved. | Hardware & Design Engineer / Roboroid Owner: Rajkumar Rao.*

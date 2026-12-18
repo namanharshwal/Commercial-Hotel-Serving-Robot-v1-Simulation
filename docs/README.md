@@ -33,6 +33,7 @@ Complete technical, mathematical, architectural, and beginner-friendly setup doc
 | **[`REAL_VS_SIMULATION.md`](REAL_VS_SIMULATION.md)** | Complete Beginners | Plain-English guide to ROS 2, Gazebo, RViz2 & 12-subsystem conceptual parity between physical robot & digital twin |
 | **[`MATHEMATICS_AND_PHYSICS.md`](MATHEMATICS_AND_PHYSICS.md)** | Engineers & Researchers | Full derivations & exact parameters: Kinematics, Stability, Quaternions, EKF, SLAM, Frontiers, DWB, Closed-Loop Align, Sonar & Vision |
 | **[`HOTEL_SERVICE_WORKFLOWS.md`](HOTEL_SERVICE_WORKFLOWS.md)** | Hospitality & Operators | Step-by-step workflow of SLAM mapping, Kitchen loading, Cart avoidance, Tables 1–6 service, Dish Bussing & Home Charging |
+| **[`MULTIFLOOR_AND_ELEVATOR_V2.md`](MULTIFLOOR_AND_ELEVATOR_V2.md)** | Engineers & Operators | v2 5-floor world, 25 stations, panoramic elevator PID & sill alignment, doorway guard, multi-map hot-swap & 3D AR vision |
 | **[`ARCHITECTURE.md`](ARCHITECTURE.md)** | Robotics Developers | 12 ROS 2 package responsibilities, URDF sensor plugins, Mermaid dataflow diagram & ROS topic contracts |
 
 ---
@@ -41,9 +42,12 @@ Complete technical, mathematical, architectural, and beginner-friendly setup doc
 
 | File | Format / Specs | Description |
 | :--- | :---: | :--- |
-| [`simulation_demo_preview.webp`](media/simulation_demo_preview.webp) | Animated WebP | Auto-playing full-shift highlight reel embedded in the main repository README |
-| [`nammy_simulation_demo.mp4`](media/nammy_simulation_demo.mp4) | `1280×720`, `02:21`, H.264/AAC | Clean narrated pure-simulation showcase video (no ads or hardware configurations) |
-| `sim_01_slam.png` – `sim_06_dock_charging.png` | PNG Captures | Verified telemetry screenshots covering SLAM, Kitchen loading, Cart detour, Table serving, Bussing & Dock charge |
+| [`v2/simulation_v2_preview.webp`](media/v2/simulation_v2_preview.webp) | Animated WebP (`960×540`) | Auto-playing **v2 5-floor** multi-map & elevator highlight reel embedded in root README |
+| [`v2/nammy_v2_simulation_demo.mp4`](media/v2/nammy_v2_simulation_demo.mp4) | `1280×720`, `02:51`, H.264/AAC | Clean narrated **v2 pure-simulation** showcase video (no ads or hardware configs) |
+| `v2/v2_sim_01_*.png` – `v2/v2_sim_06_*.png` | `1280×720` PNG Captures | Verified v2 stills: 5-floor maps, F2 dining, glass elevator ride, F3 conference, F5 penthouse & dock |
+| [`simulation_demo_preview.webp`](media/simulation_demo_preview.webp) | Animated WebP | Preserved **v1** Floor-2 highlight reel (git tag `v1`) |
+| [`nammy_simulation_demo.mp4`](media/nammy_simulation_demo.mp4) | `1280×720`, `02:21`, H.264/AAC | Preserved **v1** Floor-2 narrated simulation video (no ads or hardware configs) |
+| `sim_01_slam.png` – `sim_06_dock_charging.png` | PNG Captures | Preserved **v1** captures covering SLAM, Kitchen loading, Cart detour, Table serving, Bussing & Dock charge |
 
 ---
 

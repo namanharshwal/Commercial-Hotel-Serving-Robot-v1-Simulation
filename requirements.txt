@@ -1,13 +1,14 @@
 # ==============================================================================
-# Commercial Hotel Serving Robot v1 — Simulation Python Dependencies
+# Commercial Hotel Serving Robot v2 — Simulation Python Dependencies (v1 tagged)
 # Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
 # Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
 # Hardware & Design / Roboroid Owner: Rajkumar Rao
 # License: Proprietary — All Rights Reserved (see LICENSE)
 # Target Host: Ubuntu 24.04 LTS (Noble Numbat) · Python 3.12 · ROS 2 Jazzy
 # ==============================================================================
-# Note: Primary ROS 2 Python packages (rclpy, cv_bridge, ament_index_python)
-# are installed via apt (`scripts/install_ubuntu24_sim.sh`). Install additional
+# Note: Primary ROS 2 & Gazebo Python bindings (rclpy, cv_bridge, geometry_msgs,
+# visualization_msgs, ament_index_python, gz.transport13, gz.msgs10) are
+# installed via apt (`scripts/install_ubuntu24_sim.sh`). Install additional
 # runtime libraries cleanly with system apt (`python3-numpy`, `python3-opencv`,
 # `python3-transforms3d`, `python3-yaml`, `python3-pygame`).
 

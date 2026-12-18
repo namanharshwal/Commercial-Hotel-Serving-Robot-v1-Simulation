@@ -29,7 +29,7 @@
 | :--- | :--- | :--- |
 | [`install_ubuntu24_sim.sh`](install_ubuntu24_sim.sh) | `bash scripts/install_ubuntu24_sim.sh` | One-command setup: adds ROS 2 Jazzy repo, installs `ros-jazzy-desktop`, Gazebo Harmonic (`ros_gz`), Nav2, SLAM Toolbox, EKF, Qt5/Mesa Intel i5 tuning, caches Fuel assets & builds all 12 packages |
 | [`download_gazebo_assets.sh`](download_gazebo_assets.sh) | `bash scripts/download_gazebo_assets.sh` | Pre-downloads all 24 official Gazebo Fuel models (`Apartment`, `Cafe table`, `VisitorChair`, actors, food props, charger) into `~/.gz/fuel` |
-| [`verify_simulation.sh`](verify_simulation.sh) | `bash scripts/verify_simulation.sh` | Verifies all 12 packages are indexed, expands `xacro` URDF cleanly, validates launch `--show-args`, checks `libnammy_navigation_rviz_plugins.so`, and calls `security_check.py` |
+| [`verify_simulation.sh`](verify_simulation.sh) | `bash scripts/verify_simulation.sh` | Verifies all 12 packages are indexed, expands `xacro` URDF cleanly, validates all 7 v1/v2 launch `--show-args`, checks F1–F5 `maps/v2`, panoramic elevator SDF, `libnammy_navigation_rviz_plugins.so`, and calls `security_check.py` |
 | [`security_check.py`](security_check.py) | `python3 scripts/security_check.py` | Static repository auditor verifying zero leaked tokens/PATs, zero hardcoded workstation `/home/<user>` paths, zero physical hardware configurations, and full copyright attribution |
 | [`manual_teleop.sh`](manual_teleop.sh) | `bash scripts/manual_teleop.sh` | Sources ROS 2 + workspace cleanly and starts `ros2 run nammy_teleop teleop_keyboard` for manual Gazebo driving |
 

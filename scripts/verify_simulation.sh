@@ -40,12 +40,20 @@ xacro "${DESC_SHARE}/urdf/nammy_robot.urdf.xacro" > /tmp/nammy_urdf_check.xml
 wc -c /tmp/nammy_urdf_check.xml
 rm -f /tmp/nammy_urdf_check.xml
 
-echo "[4/5] Verifying launch descriptions (--show-args)..."
+echo "[4/5] Verifying v1 & v2 launch descriptions (--show-args) and v2 multi-map assets..."
 ros2 launch nammy_gazebo hotel_world.launch.py --show-args > /dev/null
 ros2 launch nammy_gazebo hotel_explore.launch.py --show-args > /dev/null
 ros2 launch nammy_gazebo hotel_nav.launch.py --show-args > /dev/null
 ros2 launch nammy_navigation hotel_food_service_showcase.launch.py --show-args > /dev/null
-echo "  All 4 primary Gazebo launch files parsed cleanly."
+ros2 launch nammy_gazebo hotel_world_v2.launch.py --show-args > /dev/null
+ros2 launch nammy_gazebo hotel_nav_v2.launch.py --show-args > /dev/null
+ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py --show-args > /dev/null
+GZ_SHARE="$(ros2 pkg prefix nammy_gazebo)/share/nammy_gazebo"
+for mf in floor_1_lobby.yaml floor_2_dining.yaml floor_3_conference.yaml floor_4_suites.yaml floor_5_skylounge.yaml multifloor_destinations_v2.json; do
+    test -f "${GZ_SHARE}/maps/v2/${mf}"
+done
+test -f "${GZ_SHARE}/models/hotel_panoramic_elevator/model.sdf"
+echo "  All 7 v1/v2 launch files, 5 floor maps & panoramic elevator model verified."
 
 echo "[5/5] Verifying compiled RViz2 C++ panel plugin library..."
 NAV_LIB="$(ros2 pkg prefix nammy_navigation)/lib/libnammy_navigation_rviz_plugins.so"

@@ -91,15 +91,24 @@ $$J(v, \omega) = 32.0\,\text{PathDist} + 24.0\,\text{PathAlign} + 24.0\,\text{Go
 | `scripts/sim_ultrasonic_battery_node.py` | Virtual 4-channel ultrasonic range synthesizer & `24V 30.0 Ah` smart battery node |
 | `scripts/hotel_autonomous_service.py`, `hotel_rviz_panel.py`, `waypoint_*.py` | Autonomous mapping-to-service runner & patrol utilities |
 | `src/{docking_station_panel,camera_panel,clock_direction_widget}.cpp` | Compiled C++/Qt5 RViz2 operator HUD plugins (`plugins_description.xml`) |
-| `launch/hotel_food_service_showcase.launch.py` | Master showcase launcher starting Gazebo, AMCL, Nav2, Vision, Sonar, LED, Touch, Audio & Food Director |
+| `launch/hotel_food_service_showcase.launch.py` | v1 Master showcase launcher starting Gazebo, AMCL, Nav2, Vision, Sonar, LED, Touch, Audio & Food Director |
 | `launch/hotel_autonomous_service.launch.py` | SLAM + autonomous service tour launcher |
+| `config/nav2_sim_v2_params.yaml` *(v2)* | Tuned 5-floor Nav2 + AMCL parameters for elevator portal entry/exit and multi-map resets |
+| `rviz/navigation_v2.rviz` *(v2)* | Multi-floor RViz2 HUD with live 3D AR camera frustum, floor overlays & custom panels |
+| `scripts/v2_elevator_controller.py` *(v2)* | Safety-interlocked elevator controller (`±2.5 mm` settle, `0.82 m` door stroke, `/v2/elevator/*`) |
+| `scripts/v2_multimap_manager.py` *(v2)* | Runtime `/map_server/load_map` hot-swap, costmap reset & AMCL re-seed (`/v2/multimap/*`) |
+| `scripts/v2_multifloor_service_director.py` *(v2)* | Full 5-floor shift director (`F2→F4→F3→F5→F1→F2`), doorway clearance guard & 50 Hz Z-aware tray sync |
+| `launch/hotel_multifloor_service_v2.launch.py` *(v2)* | Master v2 launcher orchestrating all 5 floors, elevator, multi-map swap, AR vision & service shift |
 
 ---
 
 ## 5. Build, Launch & Verification Commands
 
 ```bash
-# Run complete autonomous food delivery, cart detour, bussing & charging showcase
+# v2: Run complete 5-floor autonomous service shift with panoramic elevator & live AR vision
+ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py
+
+# v1: Run single-floor food delivery, cart detour, bussing & charging showcase
 ros2 launch nammy_navigation hotel_food_service_showcase.launch.py
 ```
 

@@ -84,6 +84,10 @@ Z_{\text{cart}} \approx \dfrac{175.0}{h_{\text{px}}}\ \text{m} & (\text{corridor
 | `/hotel_service/status` | Subscribed (`String`) | Displays live shift state inside HUD banner |
 | `/camera/image_segmented` | Published (`Image`) | Bracket-annotated RGB video stream |
 | `/vision/hotel_summary` | Published (`String`) | JSON counts, proximity flags & EMA frame rate |
+| `/camera/camera_info` *(v2)* | Subscribed (`CameraInfo`) | Live pinhole intrinsics $(f_x, f_y, c_x, c_y)$ for 3D AR back-projection |
+| `/vision/projected_markers` *(v2)* | Published (`MarkerArray`) | Wireframe 3D camera frustum rays & floating detection tags in RViz2 |
+| `/vision/projected_points` *(v2)* | Published (`PointCloud2`) | Floor-projected RGB camera feed strip on the active floor plane |
+| `/vision/projected_image_cloud` *(v2)* | Published (`PointCloud2`) | True-color floating 3D AR camera projection screen in `navigation_v2.rviz` |
 
 ---
 

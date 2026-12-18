@@ -84,6 +84,9 @@ install(
     scripts/hotel_autonomous_service.py
     scripts/sim_ultrasonic_battery_node.py
     scripts/hotel_food_service_director.py
+    scripts/v2_elevator_controller.py
+    scripts/v2_multimap_manager.py
+    scripts/v2_multifloor_service_director.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

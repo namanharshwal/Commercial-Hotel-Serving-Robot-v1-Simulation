@@ -86,4 +86,21 @@ When launched with `auto_start:=false` or via `hotel_nav.launch.py`, human opera
 
 ---
 
+## 4. v2 Five-Floor Multipurpose Service Shift (`hotel_multifloor_service_v2.launch.py`)
+
+Expanding beyond Floor 2, **v2** runs an autonomous **5-floor shift across 25 mapped stations** (`maps/v2/multifloor_destinations_v2.json`), riding the panoramic glass elevator with Z-aware dual trays and swapping Nav2 occupancy maps live inside the closed cab:
+
+| Leg | Floor Transition | Stations Served & Operations | Elevator Interlock |
+| :---: | :---: | :--- | :--- |
+| **1** | **F2 Dining** (`+3.645 m`) | `dock → f2_kitchen → f2_table_1 → f2_table_4` (gourmet meal pickup & service) | — |
+| **2** | **F2 → F4 Suites** (`+10.625 m`) | `f4_suite_402` espresso delivery, `f4_suite_401` dish bussing, `f4_pantry` drop-off & brunch load | Attempt 1/3 · Map swap `floor_4_suites` |
+| **3** | **F4 → F3 Conference** (`+7.125 m`) | Atrium perimeter loop around open void → `f3_conference_a` catering | Attempt 1/3 · Map swap `floor_3_conference` |
+| **4** | **F3 → F5 Penthouse** (`+14.125 m`) | `f5_sky_bar` pickup → `f5_lounge_nw` aperitif → `f5_spa_reception` check-in | Attempt 1/3 · Map swap `floor_5_skylounge` |
+| **5** | **F5 → F1 Lobby** (`+0.120 m`) | `f1_bistro` pickup → `f1_suite_101` room service → `f1_reception` concierge check-in | Attempt 1/3 · Map swap `floor_1_lobby` |
+| **6** | **F1 → F2 Home Dock** (`+3.645 m`) | Return ride, swap back to `floor_2_dining`, auto-dock on Floor 2 Home Pad | Attempt 1/3 · **`DOCKED`** (`20/20` ops, `0` stalls) |
+
+See [**`docs/MULTIFLOOR_AND_ELEVATOR_V2.md`**](MULTIFLOOR_AND_ELEVATOR_V2.md) for full portal geometry, doorway clearance guards, and PID leveling specs.
+
+---
+
 *Copyright (c) 2026 Naman Harshwal. All Rights Reserved. | Hardware & Design Engineer / Roboroid Owner: Rajkumar Rao.*

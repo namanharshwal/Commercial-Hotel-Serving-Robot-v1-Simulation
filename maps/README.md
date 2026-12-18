@@ -66,6 +66,22 @@ $$W_{\text{meters}} \times H_{\text{meters}} = (675 \times 0.05) \times (517 \ti
 
 ---
 
+## 4. v2 Five-Floor Synchronized Multi-Maps (`maps/v2/`)
+
+All five floors of **Grand Celeste Hotel v2** share an identical `720 × 560 px @ 0.050 m/px` (`36.0 m × 28.0 m`, `origin: [-10.000, -11.000, 0.0]`) grid with unified transform $m_x = 8.0 - w_y,\ m_y = w_x$ (mirrored inside `src/nammy_gazebo/maps/v2/` for `ament_index` portability):
+
+| File | Floor / Elevation | Registered Destinations (`25` Total in `multifloor_destinations_v2.json`) |
+| :--- | :---: | :--- |
+| `floor_1_lobby.{pgm,yaml}` | F1 · `+0.120 m` | `f1_reception`, `f1_lounge`, `f1_suite_101`, `f1_bistro` |
+| `floor_2_dining.{pgm,yaml}` | F2 · `+3.645 m` | `dock`, `f2_kitchen`, `f2_table_1`..`f2_table_6`, `f2_bar` |
+| `floor_3_conference.{pgm,yaml}` | F3 · `+7.125 m` | `f3_conference_a`, `f3_podium_coffee`, `f3_study_west`, `f3_banquet_east` |
+| `floor_4_suites.{pgm,yaml}` | F4 · `+10.625 m` | `f4_pantry`, `f4_suite_401`..`f4_suite_404` |
+| `floor_5_skylounge.{pgm,yaml}` | F5 · `+14.125 m` | `f5_sky_bar`, `f5_lounge_nw`, `f5_spa_reception` |
+
+Regenerate or re-verify BFS navigation reachability across all 25 stations anytime using `python3 tools/generate_v2_floor_maps.py`.
+
+---
+
 <div align="center">
 
 **Copyright © 2026 Naman Harshwal. All Rights Reserved.**  

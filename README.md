@@ -1,5 +1,5 @@
 <!--
-  Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+  Commercial Hotel Serving Robot v2 — Autonomous 5-Floor Gazebo & ROS 2 Simulation
   Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
   Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
   Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
@@ -8,21 +8,21 @@
 
 <div align="center">
 
-# Commercial Hotel Serving Robot v1 — Autonomous Gazebo & ROS 2 Simulation
+# Commercial Hotel Serving Robot v2 — 5-Floor Autonomous Gazebo & ROS 2 Simulation
 
-**Enterprise-Grade Digital Twin & Hospitality Robotics Reference Platform**  
-*Whole-Room Frontier SLAM · Spill-Safe Dual-Tray Physics · Dynamic Obstacle Rerouting · Sub-2 cm Closed-Loop Auto-Docking*
+**Enterprise Multi-Floor Digital Twin & Panoramic Elevator Hospitality Reference Platform**  
+*5 Unique Hotel Floors · 25 Mapped Stations · Live Multi-Map Hot-Swap · ±2.5 mm Glass Elevator Leveling · 3D RViz2 AR Camera Projection · Z-Aware Dual-Tray Physics*
 
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS_(Noble)-E95420?logo=ubuntu&logoColor=white)](docs/INSTALLATION.md)
 [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy_Jalisco-22314E?logo=ros&logoColor=white)](docs/INSTALLATION.md)
 [![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic_8.15-F58113?logo=gazebo&logoColor=white)](docs/ARCHITECTURE.md)
-[![Intel Core i5 Verified](https://img.shields.io/badge/Verified-Intel_Core_i5_Ubuntu_24.04-0071C5?logo=intel&logoColor=white)](scripts/install_ubuntu24_sim.sh)
+[![Multi-Floor v2](https://img.shields.io/badge/Version-v2.0_Multi--Floor_(v1_tagged)-0891B2)](docs/MULTIFLOOR_AND_ELEVATOR_V2.md)
 [![License](https://img.shields.io/badge/License-Proprietary_All_Rights_Reserved-111827)](LICENSE)
 [![Security](https://img.shields.io/badge/Security-Simulation_Only_%7C_No_Hardware_Config-059669)](SECURITY.md)
 
 <br/>
 
-[Live Demo](#live-simulation-demonstration) · [Architecture](#system-architecture--operational-flow) · [Beginner Primer](#track-a--beginners-guide-zero-robotics-background) · [Real vs. Simulation](#track-b--physical-robot-vs-simulation-digital-twin) · [Physics & Math](#track-c--physics-kinematics--mathematical-foundations) · [Packages](#modular-workspace--documentation-matrix) · [Quick Start](#ubuntu-2404-deployment--launch-modes)
+[v2 Demo](#live-v2-multi-floor-simulation-demonstration) · [v1 → v2 Upgrades](#whats-new-in-v2-vs-v1-tag-v1) · [Architecture](#system-architecture--multi-floor-flow) · [5-Floor Map Index](#five-floor-hotel-world--25-mapped-stations) · [Beginner Guide](#track-a--beginners-guide-zero-robotics-background) · [Real vs. Sim](#track-b--physical-robot-vs-simulation-digital-twin) · [Physics & Math](#track-c--physics-kinematics--mathematical-foundations) · [Quick Start](#ubuntu-2404-deployment--launch-modes)
 
 </div>
 
@@ -30,287 +30,226 @@
 
 ## Executive Specification Summary
 
-| Platform Parameter | Verified Value / Specification | Scope & Verification Source |
+| Platform Parameter | Verified Value / Specification | Verification Source |
 | :--- | :--- | :--- |
-| **Target Environment** | Ubuntu **24.04 LTS** · ROS 2 **Jazzy** · Gazebo **Harmonic** (`RTF = 1.0`) | Verified on Intel Core i5 workstation |
-| **1:1 Robot Envelope** | $0.806\ \text{m (L)} \times 0.581\ \text{m (W)} \times 1.626\ \text{m (H)}$ | [`nammy_robot.urdf.xacro`](src/nammy_description/urdf/nammy_robot.urdf.xacro) |
-| **Mass & Center of Mass** | $m = 57.93\ \text{kg}$ · $\text{CoM} = (-0.0097,\ -0.000013,\ 0.7665)\ \text{m}$ | [`nammy_robot/model.sdf`](src/nammy_gazebo/models/nammy_robot/model.sdf) |
-| **Differential Drivetrain** | Track $L = 0.380\ \text{m}$ ($b = 0.190\ \text{m}$) · Wheel Radius $R = 0.050\ \text{m}$ | Closed-loop velocity control on `/cmd_vel` |
-| **Autonomy Stack** | **EKF (`30 Hz`)** · **Ceres SLAM** · **AMCL + A\* + DWB (`15 Hz`)** · **Aligner (`12 Hz`)** | [`nammy_bringup`](src/nammy_bringup/README.md), [`nammy_navigation`](src/nammy_navigation/README.md) |
-| **SLAM Coverage Performance** | **44 / 44** frontiers · **807.0 m²** mapped · **0 recoveries** · **2.6 cm** return | [`nammy_exploration`](src/nammy_exploration/README.md) |
-| **Table & Dock Precision** | Tables **4.3 – 7.9 cm** (`1.1° – 2.2°`) · Dock Lock **1.8 cm / 2.0°** | `hotel_docking_server.py` |
-| **Simulated Power Pack** | Virtual `24V 30.0 Ah` LiFePO₄ (`27.65 V`, `+4.20 A` smart dock charging) | `sim_ultrasonic_battery_node.py` |
+| **Target Environment** | Ubuntu **24.04 LTS** · ROS 2 **Jazzy** · Gazebo **Harmonic** (`200 Hz` physics) | Verified on Intel Core i5 workstation |
+| **Building Footprint (v2)** | **5 unique floors** (`F1` `+0.120 m` to `F5` `+14.125 m`) · **25 mapped stations** | [`maps/v2/multifloor_destinations_v2.json`](maps/v2/multifloor_destinations_v2.json) |
+| **Unified Multi-Map Frame** | `720 × 560 px @ 0.050 m/px` (`36 × 28 m`) · `origin: [-10.0, -11.0, 0.0]` | [`tools/generate_v2_floor_maps.py`](tools/generate_v2_floor_maps.py) |
+| **Panoramic Glass Elevator** | `effort = 40000` · `damping = 250` · PID `(200k, 150k, 7k)` · **±2.5 mm** settle | [`hotel_panoramic_elevator/model.sdf`](src/nammy_gazebo/models/hotel_panoramic_elevator/model.sdf) |
+| **Elevator Shift Performance** | **F2 → F4 → F3 → F5 → F1 → F2 DOCK** · **20 / 20 ops** on Attempt 1/3 · **0 stalls** | [`v2_multifloor_service_director.py`](src/nammy_navigation/scripts/v2_multifloor_service_director.py) |
+| **3D AR Vision Projection** | Live `/vision/projected_markers`, `/vision/projected_points`, `/vision/projected_image_cloud` | [`sim_hotel_vision_node.py`](src/nammy_camera/nammy_camera/sim_hotel_vision_node.py) |
+| **1:1 Robot Envelope & Mass** | $0.806\times0.581\times1.626\ \text{m}$ · $m = 57.93\ \text{kg}$ · $L = 0.380\ \text{m}$ · $R = 0.050\ \text{m}$ | [`nammy_robot.urdf.xacro`](src/nammy_description/urdf/nammy_robot.urdf.xacro) |
+| **v1 Single-Floor Baseline** | Preserved intact at git tag **`v1`** (`44/44` frontiers, `807.0 m²`, `1.8 cm` dock) | [`docs/media/`](docs/media/) · `git checkout v1` |
 
 > [!IMPORTANT]
 > **Ownership, Licensing & Zero-Hardware Security Policy:**
-> - **Software, Autonomy, Navigation & Simulation Developer:** **Naman Harshwal** (`namanharshwal@gmail.com`) — *Lead & sole software developer of every ROS 2 node, simulation plugin, Gazebo world/food asset, navigation stack, vision/sonar simulator, RViz2 C++ UI panel, and documentation in this repository.*
+> - **Software, Autonomy, Navigation & Simulation Developer:** **Naman Harshwal** (`namanharshwal@gmail.com`) — *Sole software developer of every ROS 2 node, Gazebo world/elevator/food model, multi-map manager, navigation stack, AR vision/sonar simulator, RViz2 C++ UI panel, tooling script, and documentation in this repository.*
 > - **Hardware, Mechanical Design Engineer & Owner of Roboroid Company & Robot Platform:** **Rajkumar Rao**
 > - Distributed strictly under a **Proprietary Software License — All Rights Reserved** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Strictly **simulation-only**: zero physical hardware configurations, microcontroller firmware, wiring pinouts, motor driver configs, or secret credentials exist anywhere in this repository ([`SECURITY.md`](SECURITY.md)).
 
 ---
 
-## Live Simulation Demonstration
+## Live v2 Multi-Floor Simulation Demonstration
 
-> **Full-Shift Autonomous Highlight Reel:** Autonomous SLAM Exploration $\to$ Chef's Kitchen Pass Dual-Tray Load $\to$ Corridor Luggage Cart Yield & Reroute $\to$ Tables 1–6 Plated Service $\to$ Custom-Pin Dish Bussing $\to$ `1.8 cm` Home Charging Lock.
+> **Full 5-Floor Autonomous Shift Highlight Reel:** Floor 2 Dining & Kitchen Load → Panoramic Glass Elevator (`F2 → F4`) & Live Map Swap → Floor 4 Suites Room Service & Pantry → `F4 → F3` Atrium Conference → `F3 → F5` Penthouse Sky Bar, VIP Lounge & Spa → `F5 → F1` Grand Bistro, Suite 101 & Concierge → Return & Floor 2 Home Charging Dock.
 
 <div align="center">
-  <img src="docs/media/simulation_demo_preview.webp" alt="Commercial Hotel Serving Robot v1 Autonomous Simulation Highlight Demo" width="100%" />
+  <img src="docs/media/v2/simulation_v2_preview.webp" alt="Commercial Hotel Serving Robot v2 — 5-Floor Autonomous Multi-Map Simulation Demo" width="100%" />
 </div>
 
-- **Full 720p Narrated Simulation Demonstration (`02:21`, `16.6 MB`, H.264 + AAC, Ad-Free):**
-  - Repository Copy: [`docs/media/nammy_simulation_demo.mp4`](docs/media/nammy_simulation_demo.mp4)
-  - Direct Raw Stream / Download: [`nammy_simulation_demo.mp4` (GitHub Raw)](https://github.com/namanharshwal/Commercial-Hotel-Serving-Robot-v1-Simulation/raw/main/docs/media/nammy_simulation_demo.mp4)
+- **Full 720p Narrated v2 Simulation Demonstration (`02:51`, `30.8 MB`, H.264 + AAC, Ad-Free / No Hardware Specs):**
+  - Repository Copy: [`docs/media/v2/nammy_v2_simulation_demo.mp4`](docs/media/v2/nammy_v2_simulation_demo.mp4)
+  - Direct Raw Stream / Download: [`nammy_v2_simulation_demo.mp4` (GitHub Raw)](https://github.com/namanharshwal/Commercial-Hotel-Serving-Robot-v1-Simulation/raw/main/docs/media/v2/nammy_v2_simulation_demo.mp4)
 
-### Visual Stage-by-Stage Walkthrough
+### v2 Stage-by-Stage Visual Walkthrough
 
-| Phase | Simulated Operation & Verified Quantitative Telemetry | Capture |
+| Stage | Autonomous Multi-Floor Operation | Capture |
 | :--- | :--- | :---: |
-| **1. Autonomous Room SLAM** | Explores **44 / 44** reachable frontiers across **807.0 m²** Floor-2 suite with **0 recoveries**; returns to dock at **2.6 cm / 2.0°** | ![Autonomous SLAM](docs/media/sim_01_slam.png) |
-| **2. Chef Kitchen Load** | Aligns within **7.9 cm** at Kitchen Pass; loads Course Batch 1 (`T1 Steak`, `T4 VIP Cloche`, `T2 Cappuccino`, `T3 Brunch`) across both trays | ![Kitchen Dual Tray Load](docs/media/sim_02_kitchen_load.png) |
-| **3. Dynamic Cart Yield** | Detects corridor luggage cart ahead via simulated LiDAR + ultrasonic cones (`EMERGENCY_STOP` yield $\to$ Nav2 costmap detour) | ![Luggage Cart Yield](docs/media/sim_03_luggage_avoidance.png) |
-| **4. Table Service (T1–T6)** | Closed-loop alignment (**4.3 – 7.9 cm**) placing plated meals directly onto guest dining tables with audio chimes & LEDs | ![VIP Delivery](docs/media/sim_04_vip_delivery.png) |
-| **5. Custom-Pin Bussing** | Dispatched via `/nammy/goal_pose` (**5.9 cm**) to pick up `bussing_cleared_stack` and offload onto Kitchen Sanitizing Mat (**5.3 cm**) | ![Dish Bussing](docs/media/sim_05_dish_bussing.png) |
-| **6. Sub-2 cm Dock Lock** | Final `12 Hz` lock onto Home Charger at **1.8 cm / 2.0°** (`Part-2: 2.6 cm / 1.9°`), engaging simulated smart charge (`27.65V / +4.20A`) | ![Docked Charging](docs/media/sim_06_dock_charging.png) |
+| **1. Unified 5-Floor Multi-Map** | Synchronized `720 × 560` occupancy grids (`F1`–`F5`) sharing `mx = 8.0 - wy, my = wx` with **25 BFS-verified stations** | ![5-Floor Multi-Map](docs/media/v2/v2_sim_01_multimap.png) |
+| **2. Floor 2 Kitchen & Dining** | Undocks from Home Pad, aligns at Executive Kitchen Pass, loads dual gourmet trays, serves Table 1 & VIP Table 4 | ![Floor 2 Dining](docs/media/v2/v2_sim_02_f2_dining.png) |
+| **3. Panoramic Elevator Ride** | Boards glass elevator with Z-aware trays, locks doors via ground-truth portal guard, levels within **±2.5 mm** (`0.0 mm` sill step) | ![Elevator Ride](docs/media/v2/v2_sim_03_elevator_ride.png) |
+| **4. Floor 3 Atrium Conference** | Hot-swaps map to `floor_3_conference.yaml`, re-seeds AMCL inside cab, navigates around central atrium to Conference Hall A | ![Floor 3 Conference](docs/media/v2/v2_sim_04_f3_conference.png) |
+| **5. Floor 5 Penthouse & Spa** | Ascends to `+14.125 m`, executes Sky Bar pickup, Skyline VIP Lounge delivery, and Wellness Spa Reception check-in | ![Floor 5 Penthouse](docs/media/v2/v2_sim_05_f5_penthouse.png) |
+| **6. End-of-Shift Dock Capture** | Completes `F5 → F1 → F2` loop (**20/20** elevator ops, **7** deliveries, **0** stalls); clean Floor 2 Home Pad capture\* | ![Floor 2 Dock](docs/media/v2/v2_sim_06_dock.png) |
+
+*\*Note: The 2-hour raw screen capture ended right before the final `F1 → F2 → Dock` return leg; the live v2 simulation run itself completed and docked on Floor 2 at Gazebo `(0.048, 7.729, 3.645)`.*
+
+<details>
+<summary><strong>View Preserved v1 Single-Floor Simulation Demo (git tag <code>v1</code>)</strong></summary>
+
+- v1 single-floor video: [`docs/media/nammy_simulation_demo.mp4`](docs/media/nammy_simulation_demo.mp4) (`02:21`, `16.6 MB`, `44/44` frontiers, `807.0 m²`, dynamic cart detour, dish bussing, `1.8 cm` dock lock).
+- v1 animated preview: [`docs/media/simulation_demo_preview.webp`](docs/media/simulation_demo_preview.webp) and captures `docs/media/sim_01_slam.png`–`sim_06_dock_charging.png`.
+
+</details>
 
 ---
 
-## System Architecture & Operational Flow
+## What's New in v2 (vs. v1 Tag `v1`)
 
-### Control & Sensor Fusion Pipeline
+| Capability | v1 Baseline (Tag `v1`) | v2 Multi-Floor Upgrade (`main`) |
+| :--- | :--- | :--- |
+| **Hotel Environment** | Floor-2 Dining Suite (`grand_luxury_hotel.sdf`) | **5 unique floors** (`grand_luxury_hotel_v2.sdf`): Lobby, Dining, Atrium Conference, Guest Suites & Penthouse Spa |
+| **Registered Destinations** | 8 Floor-2 waypoints (`dock`, `kitchen`, `table_1`–`6`) | **25 mapped stations** across F1–F5 (`maps/v2/multifloor_destinations_v2.json`) |
+| **Vertical Transport** | Single level only | **Panoramic Glass Elevator** (`hotel_panoramic_elevator`) with **0.0 mm** flush sills, PID `(200k, 150k, 7k)`, **±2.5 mm** settle & doorway clearance guard |
+| **Localization & Maps** | Single static map (`grand_celeste_hotel_f2`) | **Runtime multi-map hot-swap** (`v2_multimap_manager.py` via `/map_server/load_map`, costmap reset & AMCL re-seed) |
+| **Payload Tracking** | 2D XY + fixed Floor-2 tray heights (`50 Hz`) | **Z-aware 3D tray pose tracking** (`50 Hz`) lifting dual trays smoothly inside the moving elevator cab |
+| **Vision Perception** | 2D RViz2 `CameraPanel` HUD | **+ Live 3D AR Frustum & PointClouds** in RViz2 (`/vision/projected_markers`, `/vision/projected_points`, `/vision/projected_image_cloud`) |
+| **World & Map Generation** | Hand-authored SDF + SLAM | Reproducible Python generators: [`tools/build_hotel_v2_world.py`](tools/build_hotel_v2_world.py) & [`tools/generate_v2_floor_maps.py`](tools/generate_v2_floor_maps.py) |
+| **Dedicated v2 Launches** | `hotel_food_service_showcase.launch.py` | **+ `hotel_multifloor_service_v2.launch.py`**, `hotel_world_v2.launch.py`, `hotel_nav_v2.launch.py` (all v1 launches remain functional) |
+
+---
+
+## System Architecture & Multi-Floor Flow
 
 ```mermaid
 flowchart LR
-    subgraph GZ["Gazebo Harmonic World (200 Hz Physics)"]
-        DIFF["DiffDrive & Passive Casters"]
-        SENS["360° LiDAR + 9-Axis IMU + Chest RGB Camera"]
+    subgraph GZ["Gazebo Harmonic v2 (200 Hz Physics)"]
+        WORLD["5-Floor Grand Celeste v2 SDF"]
+        ELEV["Panoramic Glass Elevator (PID + Flush Sills)"]
+        ROBOT["Nammy DiffDrive + LiDAR + IMU + RGB Camera"]
     end
 
-    BRIDGE["ros_gz_bridge + Sim Clock"]
-    EKF["30 Hz EKF Sensor Fusion (odom + imu)"]
-    SLAM_AMCL["Ceres SLAM / AMCL Particle Localization"]
-    SONAR["20 Hz 4-Cone Ultrasonic Shield (PointCloud2)"]
-    VISION["13 Hz OpenCV HOG/HSV Vision AI"]
-    NAV2["Nav2 Global A* + 15 Hz DWB Trajectory Scorer"]
-    DIRECTOR["Food Service Director (50 Hz Tray Pose) & 12 Hz Aligner"]
-    HRI[" Hospitality LEDs + Chimes + Touch HRI + Virtual 24V BMS"]
+    BRIDGE["ros_gz_bridge_v2.yaml + /clock"]
+    EKF["30 Hz EKF Sensor Fusion"]
+    AMCL["AMCL + /map_server/load_map"]
+    MAPMGR["v2_multimap_manager (Atomic Swap + Reset)"]
+    ECTRL["v2_elevator_controller (Interlocks + ±2.5mm)"]
+    VISION["sim_hotel_vision_node (HUD + 3D AR Frustum)"]
+    NAV2["Nav2 A* + 15 Hz DWB (nav2_sim_v2_params)"]
+    DIR["v2_multifloor_service_director (50 Hz Z-Aware Trays)"]
 
-    SENS --> BRIDGE
+    ROBOT --> BRIDGE
+    ELEV <--> BRIDGE
     BRIDGE -->|"/odom, /imu/data"| EKF
-    EKF -->|"/odometry/filtered + TF"| SLAM_AMCL
-    BRIDGE -->|"/scan"| SLAM_AMCL
-    BRIDGE -->|"/scan"| SONAR
-    BRIDGE -->|"/camera/image_raw"| VISION
-    SLAM_AMCL --> NAV2
-    SONAR -->|"/sonar/obstacle_cloud + Safety Stop"| NAV2
-    VISION -->|"/vision/hotel_summary + Alert"| DIRECTOR
-    DIRECTOR -->|"Goal Poses"| NAV2
+    EKF -->|"/odometry/filtered + TF"| AMCL
+    BRIDGE -->|"/scan"| AMCL
+    BRIDGE -->|"/camera/image_raw, /camera_info"| VISION
+    VISION -->|"/vision/projected_* + HUD"| RVIZ["RViz2 navigation_v2.rviz"]
+    DIR <-->|"/v2/elevator/cmd & state"| ECTRL
+    ECTRL -->|"20 Hz Joint Targets"| BRIDGE
+    DIR <-->|"/v2/multimap/switch & status"| MAPMGR
+    MAPMGR -->|"/map_server/load_map + /initialpose"| AMCL
+    MAPMGR -->|"Clear Global/Local Costmaps"| NAV2
+    DIR -->|"NavigateToPose + Portal Guards"| NAV2
     NAV2 -->|"/cmd_vel"| BRIDGE
-    DIRECTOR -->|"Direct Final Align /cmd_vel"| BRIDGE
-    DIRECTOR -->|"50 Hz set_pose_vector"| GZ
-    DIRECTOR --> HRI
-    BRIDGE -->|"Wheel Setpoints"| DIFF
+    DIR -->|"50 Hz set_pose_vector"| WORLD
 ```
 
-### Hospitality Shift State Lifecycle
+### Verified Full 5-Floor Autonomous Shift Sequence
 
 ```mermaid
-flowchart TD
-    DOCK0["HOME CHARGING DOCK (0.00, 0.00)"] --> CHOICE{"Mission Launch Mode"}
-    CHOICE -->|"Phase A: hotel_explore"| EXP["Yamauchi Frontier SLAM (44/44 Frontiers, 807.0 m²)"]
-    EXP --> SAVE["Save Map + Return to Dock (2.6 cm / 2.0°)"]
-    CHOICE -->|"Phase B: hotel_food_service_showcase"| K1["KITCHEN #1 (7.9 cm): Load Batch 1 (T1, T4, T2, T3)"]
-    K1 --> T1["Serve TABLE_1 (4.3 cm): Steak Feast"]
-    T1 --> CART["Luggage Cart Yield -> Nav2 Costmap Detour -> Serve TABLE_2"]
-    CART --> T43["Serve TABLE_4 VIP Cloche (5.0 cm) & TABLE_3 Brunch (4.9 cm)"]
-    T43 --> K2["KITCHEN #2 Reload (5.4 cm): Load T5 & T6"]
-    K2 --> T56["Serve TABLE_5 Salon (7.0 cm) & TABLE_6 Window (7.9 cm)"]
-    T56 --> BUSS["CUSTOM_PIN Pickup (5.9 cm) -> KITCHEN Sanitizing Mat (5.3 cm)"]
-    BUSS --> DOCK1["12 Hz Dock Lock (1.8 cm / 2.0°) -> CHARGING (27.65V / +4.20A)"]
+flowchart LR
+    F2A["F2 Dock -> Kitchen -> T1 & VIP T4"] --> E1["Elev F2 → F4 + Map Swap"]
+    E1 --> F4["F4 Suite 402 Serve, 401 Bussing & Pantry"]
+    F4 --> E2["Elev F4 → F3 + Map Swap"]
+    E2 --> F3["F3 Atrium Loop -> Conference Hall A"]
+    F3 --> E3["Elev F3 → F5 + Map Swap"]
+    E3 --> F5["F5 Sky Bar -> VIP Lounge -> Spa Desk"]
+    F5 --> E4["Elev F5 → F1 + Map Swap"]
+    E4 --> F1["F1 Bistro -> Suite 101 -> Concierge"]
+    F1 --> E5["Elev F1 → F2 + Dock"]
 ```
+
+---
+
+## Five-Floor Hotel World & 25 Mapped Stations
+
+All five floors share an identical **`720 × 560 px` (`0.050 m/px`, `origin [-10.0, -11.0, 0.0]`)** grid coordinate frame:
+
+$$m_x = 8.0 - w_y, \qquad m_y = w_x$$
+
+| Floor | Elevation (`Z`) | Cabin Joint (`m`) | Environment Theme | Registered Stations (`25` total) |
+| :---: | :---: | :---: | :--- | :--- |
+| **F1** | `+0.120 m` | `-3.525 m` | Grand Lobby, Bistro & Suite 101 | `f1_reception`, `f1_lounge`, `f1_suite_101`, `f1_bistro` *(4)* |
+| **F2** | `+3.645 m` | `0.000 m` | Executive Dining, Kitchen & Home Dock | `dock`, `f2_kitchen`, `f2_table_1`..`f2_table_6`, `f2_bar` *(9)* |
+| **F3** | `+7.125 m` | `+3.480 m` | Open Atrium & Conference Wing | `f3_conference_a`, `f3_podium_coffee`, `f3_study_west`, `f3_banquet_east` *(4)* |
+| **F4** | `+10.625 m` | `+6.980 m` | Guest Suites 401–404 & Pantry | `f4_pantry`, `f4_suite_401`, `f4_suite_402`, `f4_suite_403`, `f4_suite_404` *(5)* |
+| **F5** | `+14.125 m` | `+10.480 m` | Penthouse Sky Bar, Lounge & Spa | `f5_sky_bar`, `f5_lounge_nw`, `f5_spa_reception` *(3)* |
+
+Full portal coordinates, floor maps, and safety clearance rules are documented in [**`docs/MULTIFLOOR_AND_ELEVATOR_V2.md`**](docs/MULTIFLOOR_AND_ELEVATOR_V2.md) and [**`maps/README.md`**](maps/README.md).
 
 ---
 
 ## Track A — Beginner's Guide (Zero Robotics Background)
 
-> New to ROS 2, Gazebo, or autonomous robots? Start with the four core concepts below—no hardware or programming prerequisite required. For a complete operational shift walkthrough, see [**`docs/HOTEL_SERVICE_WORKFLOWS.md`**](docs/HOTEL_SERVICE_WORKFLOWS.md).
+New to ROS 2, Gazebo, or multi-floor robotics? Read [**`docs/REAL_VS_SIMULATION.md`**](docs/REAL_VS_SIMULATION.md) and [**`docs/HOTEL_SERVICE_WORKFLOWS.md`**](docs/HOTEL_SERVICE_WORKFLOWS.md). In plain English:
 
-### The Four Building Blocks Explained Simply
-
-| Component | Real-World Hotel Analogy | Engineering Responsibility |
-| :--- | :--- | :--- |
-| **1. Robot Blueprint (`URDF`)** | Architectural tape measure & CAD suit | Defines exact width (`0.581 m`), height (`1.626 m`), weight (`57.93 kg`), wheel radius (`0.050 m`), tray deck elevations, and exact sensor bolt positions |
-| **2. Gazebo Harmonic (3D Simulator)** | Virtual luxury hotel + laws of physics | Simulates gravity ($9.80\ \text{m/s}^2$), marble floor friction, perimeter glass walls, diners, lighting, plated meals, and virtual sensor beams at `200 Hz` |
-| **3. ROS 2 Jazzy (Middleware Spine)** | Hotel radio dispatch & kitchen ticket network | Connects independent specialist programs (**Nodes**) over named streams (**Topics** like `/scan`), trackable tasks (**Actions**), and spatial rulers (**TF Tree**) |
-| **4. RViz2 (Operator Control Wall)** | The robot's live "X-Ray Brain View" | Visualizes the 2D occupancy blueprint, red safety costmaps around chairs, live laser rays, planned green paths, segmented camera HUD, and docking controls |
-
-<details>
-<summary><strong>Expand Plain-English Explanation: How Nammy Navigates a Crowded Dining Floor Without Spilling</strong></summary>
-
-1. **Building Memory (Mapping / SLAM):** On its first visit, Nammy sweeps a virtual floor-level laser beam (`0.12–12.0 m`) to paint white pixels for open walkways and black pixels for solid tables/walls—remembering previously visited corners (**loop closure**) so hallways align cleanly without double walls.
-2. **Knowing Its Location (EKF + AMCL):** Nammy counts how far each drive wheel turns, checks its internal gyro compass `30 times per second` (**EKF**), and matches live laser hits against the saved map using up to `1,500` probability guesses (**AMCL**).
-3. **Drawing Safe Paths Around Obstacles (Costmap + A\* + DWB):** Every obstacle receives an invisible safety cushion (`0.65 m` inflation halo). A global planner (**A\***) plots the centerline route through dining aisles while a local planner (**DWB**) simulates `800` short trajectories `15 times per second`—picking only smooth, spill-safe motions.
-4. **Precision Serving & Polite Interaction:** Inside the final centimeter zone, a dedicated `12 Hz` closed-loop aligner eases Nammy within `1.8 – 7.9 cm` of tables or chargers, flashes intuitive perimeter LEDs, plays polite arrival chimes, and awaits guest confirmation before departing.
-
-</details>
+1. **Building Blueprint (`URDF`)**: Defines Nammy's exact dimensions, wheel spacing, sensors, and tray heights.
+2. **Gazebo Harmonic (`3D World`)**: Simulates gravity, marble floors, 5 hotel stories, diners, food trays, and the moving glass elevator at `200 Hz`.
+3. **ROS 2 Jazzy (`Intercom`)**: Connects independent programs (**Nodes**) over named streams (**Topics**), tasks (**Actions**), and spatial rulers (**TF**).
+4. **Multi-Map Brain + Elevator Interlock**: When Nammy rides the lift from Floor 2 to Floor 4, it locks all doors, verifies the floor is flush within **`±2.5 mm`**, swaps the active blueprint map inside RViz2, resets its obstacle memory, and rolls straight out into the Suites hallway!
+5. **RViz2 AR Vision (`navigation_v2.rviz`)**: Projects the robot's live camera view and bounding boxes directly in 3D space floating ahead of the robot on the floor map.
 
 ---
 
 ## Track B — Physical Robot vs. Simulation Digital Twin
 
-The simulation runs the **exact same autonomy, estimation, planning, perception, and docking software algorithms** used on physical hospitality platforms—only the bottom hardware I/O layer is swapped cleanly for Gazebo physics and virtual sensor bridges ([**`docs/REAL_VS_SIMULATION.md`**](docs/REAL_VS_SIMULATION.md)).
+The simulation runs the **exact same high-level autonomy algorithms** (`EKF`, `SLAM`, `AMCL`, `Nav2`, `Docking`, `Multi-Map Switching`, `Elevator Interlocks`, `Vision`) used on physical hospitality robots—only the bottom hardware I/O layer is replaced cleanly by Gazebo physics and virtual sensor bridges ([**`docs/REAL_VS_SIMULATION.md`**](docs/REAL_VS_SIMULATION.md)). No physical hardware configurations, wiring diagrams, or microcontroller firmware exist in this repository.
 
-| Subsystem | Conceptual Operation on Real Physical Robot | Equivalent Digital Twin in Simulation | Package Reference |
-| :--- | :--- | :--- | :--- |
-| **Drivetrain & Chassis** | Twin DC traction motors w/ quadrature encoders + 4 corner swivel casters (`57.93 kg` chassis) | Gazebo `DiffDrive` physics plugin (`R = 0.050 m`, `L = 0.380 m`) + passive corner casters | [`nammy_description`](src/nammy_description/README.md) · [`nammy_gazebo`](src/nammy_gazebo/README.md) |
-| **Compute & Sync** | Onboard Linux workstation running ROS 2 autonomy nodes | Ubuntu 24.04 desktop (`use_sim_time:=true`) synced to Gazebo `/clock` | Workspace root |
-| **360° LiDAR Scanner** | Rotating optical laser scanner measuring dining room floor geometry | Gazebo GPU raycast 2D `LaserScan` (`0.12–12.0 m`, `z = 0.168 m`) on `/scan` | [`nammy_mapping`](src/nammy_mapping/README.md) |
-| **9-Axis MEMS IMU** | Solid-state gyro + accelerometer measuring turn rates & chassis orientation | Gazebo `Imu` sensor plugin streaming `/imu/data` fused in `30 Hz` EKF | [`nammy_bringup`](src/nammy_bringup/README.md) |
-| **4-Channel Ultrasonic** | Bumper acoustic rangefinders catching transparent glass walls & low curbs | `sim_ultrasonic_battery_node.py` + `sonar_fusion_node.py` (`15°` cones, `< 0.15 m` stop) | [`nammy_sonar`](src/nammy_sonar/README.md) |
-| **Chest Vision Camera** | Forward wide-angle RGB camera observing standing/seated hotel guests | Gazebo OGRE2 pinhole RGB camera + OpenCV HOG/HSV `sim_hotel_vision_node` | [`nammy_camera`](src/nammy_camera/README.md) |
-| **Dual Serving Trays** | Upper & lower laminated service shelves (`z = 1.062 m` / `0.781 m`) | `50 Hz` quaternion rigid-body tray sync via `set_pose_vector` | [`nammy_navigation`](src/nammy_navigation/README.md) |
-| **Hospitality HRI** | Capacitive delivery touch button, perimeter RGB LEDs & lobby speakers | `touch_button_node`, `led_controller_node`, `audio_player_node` (`paplay`/`aplay`) | [`nammy_touch_button`](src/nammy_touch_button/README.md) · [`nammy_led`](src/nammy_led/README.md) · [`nammy_audio`](src/nammy_audio/README.md) |
-| **Smart Battery & Dock** | `24V` LiFePO₄ pack + BMS telemetry + floor charging contacts | `/battery_state` model: drive draw proportional to speed, `+4.20 A` smart charge when `DOCKED` | [`nammy_navigation`](src/nammy_navigation/README.md) |
+| Subsystem | Conceptual Physical Hotel Robot | Simulation Digital Twin (Ubuntu 24.04) |
+| :--- | :--- | :--- |
+| **Chassis & Drivetrain** | Differential drive + 4 casters (`57.93 kg`) | Gazebo `DiffDrive` plugin (`R=0.050 m`, `L=0.380 m`) |
+| **360° LiDAR, IMU & Sonar** | Optical laser, MEMS gyro, bumper acoustics | GPU raycast `/scan`, `Imu` `/imu/data`, 4× `15°` sonar cones |
+| **Lift Communication** | Building elevator API / PLC dry contacts | `v2_elevator_controller.py` + `hotel_panoramic_elevator` PID joints |
+| **Floor Map Switching** | Stored building map bank per floor | `v2_multimap_manager.py` calling `/map_server/load_map` |
+| **AR Camera Vision** | Forward torso color camera | OGRE2 RGB camera + `sim_hotel_vision_node` 3D frustum & PointClouds |
+| **Dual Trays & Power BMS** | Dual shelves + smart dock charger | `50 Hz` Z-aware tray lock + virtual `24V 30Ah` LiFePO₄ BMS |
 
 ---
 
 ## Track C — Physics, Kinematics & Mathematical Foundations
 
-> All parameters below reflect exact verified calibration constants inside this repository. Full step-by-step derivations, Jacobian structures, and worked examples live in [**`docs/MATHEMATICS_AND_PHYSICS.md`**](docs/MATHEMATICS_AND_PHYSICS.md).
+Full derivations live in [**`docs/MATHEMATICS_AND_PHYSICS.md`**](docs/MATHEMATICS_AND_PHYSICS.md) (Sections 1–9 cover v1 core kinematics, dynamics, EKF, SLAM, Frontiers, AMCL, DWB, docking, sonar, vision & battery; **Section 10** covers all v2 multi-floor elevator, coordinate transform, and 3D AR projection math):
 
-### Core Mathematical Models Overview
-
-| Layer | Formulation / Governing Relation | Key Tuned Parameters | Source Module |
-| :--- | :--- | :--- | :--- |
-| **Liquid Slosh Stability** | $\theta_{\text{slosh}} = \arctan\!\left(\frac{\|a_{\text{horiz}}\|}{g}\right)$ | $a_{x,\max} = 0.40$, $a_{\text{decel}} = -0.45\ \text{m/s}^2 \Rightarrow \theta_{\text{slosh}} \le 2.63^\circ$ | `nav2_sim_params.yaml` |
-| **Diff-Drive Kinematics** | $v_x = \frac{R}{2}(\dot{\phi}_R+\dot{\phi}_L),\quad \omega_z = \frac{R}{L}(\dot{\phi}_R-\dot{\phi}_L),\quad R_{\text{ICC}} = \frac{v_x}{\omega_z}$ | $R = 0.050\ \text{m}$, $L = 0.380\ \text{m}$, $b = L/2 = 0.190\ \text{m}$ | `nammy_robot.urdf.xacro`, `teleop_keyboard.py` |
-| **50 Hz Tray SE(3) Sync** | $\mathbf{p}_{\text{dish}} = \mathbf{p}_r + R(\mathbf{q}_r)\mathbf{p}_{\text{off}},\quad \mathbf{q}_{\text{dish}} = \mathbf{q}_r \otimes \mathbf{q}_{\text{off}}$ | $\mathbf{p}_{\text{off}} = [0.3215, 0, z_{\text{low/up}}]^T$, $z = 0.7812 / 1.0620\ \text{m}$ | `hotel_food_service_director.py` |
-| **30 Hz Sensor EKF** | $\hat{\mathbf{x}}_{k\|k} = \hat{\mathbf{x}}_{k\|k-1} + K_k(\mathbf{z}_k - H\hat{\mathbf{x}}_{k\|k-1})$ | `odom0` $(v_x, v_y, \omega_z)$ var $(0.05, 0.005, 0.20)$; `imu0` var $0.01$ | `ekf.yaml` |
-| **Bayes Log-Odds & Ceres SLAM** | $l_t(m_i) = l_{t-1}(m_i) + \ln\frac{p(m_i\|z_t)}{1-p(m_i\|z_t)}$ | $0.05\ \text{m}$ resolution, $6.0\ \text{m}$ loop closure, $70$-scan buffer | `slam_toolbox_sim_params.yaml` |
-| **Yamauchi Frontier Score** | $\text{Score}(c) = \frac{\text{size}(c) \cdot 2.5}{(1.0 + 1.2d)\,(1.0 + 3.0(\Delta\theta/\pi)^2)}$ | Cluster split $> 45$ cells into $4\dots12$ sectors; `min_size = 3` | `frontier_explorer.py` |
-| **Costmap Decay & DWB (`15 Hz`)** | $\text{cost}(d) = \exp(-5.0\,(d - 0.42))\cdot 252$ | $800$ trajectories (`20 vx × 40 vtheta`) over $1.7\ \text{s}$ | `nav2_sim_params.yaml` |
-| **Closed-Loop Aligner (`12 Hz`)** | Hysteresis `tol + 0.035 m` + anti-stiction `2-on/1-off` pulses | $\omega_{\text{pulse}} = \pm 0.28\ \text{rad/s}$, yaw tol $0.044\ \text{rad}\ (2.5^\circ)$ | `hotel_docking_server.py` |
-| **Sonar Cones & Vision** | $\mathbf{p}_i = \mathbf{s} + r[\cos\theta_i,\sin\theta_i,0]^T,\quad Z \approx K / h_{\text{px}}$ | $4\times 15^\circ$ cones (`< 0.15 m` stop); $K_{\text{guest}} = 210.0$ (`< 1.15 m` alert) | `sonar_fusion_node.py`, `sim_hotel_vision_node.py` |
-| **Virtual 24V Battery BMS** | $I = -(1.4 + 4.8\|v\| + 2.2\|\omega\|)\ \text{A}$ ($\text{Charge}: +4.20\ \text{A}$) | `30.0 Ah` LiFePO₄ pack, `27.65 V` at full docked charge | `sim_ultrasonic_battery_node.py` |
-
-<details>
-<summary><strong>Expand Detailed Mathematical Equations (Kinematics, Stability, Quaternions, EKF, SLAM, Nav2 & Control)</strong></summary>
-
-#### 1. Differential-Drive Inverse Kinematics & Pose Integration
-Given target chassis twist $(v_x, \omega_z)$ on `/cmd_vel`, each wheel angular spin $\dot{\phi}_L, \dot{\phi}_R$ and planar Runge-Kutta step over $\Delta t$ is:
-
-$$v_L = v_x - \frac{L}{2}\omega_z, \qquad v_R = v_x + \frac{L}{2}\omega_z, \qquad \dot{\phi}_L = \frac{v_L}{R}, \qquad \dot{\phi}_R = \frac{v_R}{R}$$
-
-$$\psi_{k+1} = \operatorname{wrap}_{\pi}(\psi_k + \omega_z \Delta t), \qquad x_{k+1} = x_k + v_x \cos\!\left(\psi_k + \frac{1}{2}\omega_z\Delta t\right)\Delta t, \qquad y_{k+1} = y_k + v_x \sin\!\left(\psi_k + \frac{1}{2}\omega_z\Delta t\right)\Delta t$$
-
-#### 2. Dynamic Tipping Safety & Liquid Slosh Margin
-At total mass $m = 57.93\ \text{kg}$ ($W = 567.7\ \text{N}$) and $\text{CoM}$ height $z_{\text{com}} = 0.7665\ \text{m}$ over lateral half-track $b = 0.190\ \text{m}$:
-
-$$a_{\text{tip, lat}} = g \cdot \frac{b}{z_{\text{com}}} \approx 9.80 \cdot \frac{0.190}{0.7665} \approx 2.43\ \text{m/s}^2 \qquad \text{vs. peak DWB } a_c = v_{\max}\omega_{\max} \le 0.306\ \text{m/s}^2\ (\text{> 7.9× safety margin})$$
-
-#### 3. AMCL Likelihood Field & DWB Multi-Critic Trajectory Utility
-For $N \in [300, 1500]$ particles and $M = 180$ laser beams, measurement likelihood blends Gaussian obstacle proximity with uniform outlier weighting:
-
-$$p(z_t \mid x_t, m) = z_{\text{hit}}\,\mathcal{N}(d_{\text{hit}}; 0, \sigma_{\text{hit}}^2) + \frac{z_{\text{rand}}}{z_{\max}} \qquad (z_{\text{hit}} = 0.85,\ z_{\text{rand}} = 0.10,\ \sigma_{\text{hit}} = 0.15\ \text{m})$$
-
-At `15.0 Hz`, `DWB` scores `800` candidate trajectories via the linear weighted sum:
-
-$$J(v, \omega) = 32.0\,\text{PathDist} + 24.0\,\text{PathAlign} + 24.0\,\text{GoalDist} + 18.0\,\text{RotateToGoal} + 16.0\,\text{GoalAlign} + 0.08\,\text{BaseObstacle}$$
-
-</details>
-
----
-
-## Floor-2 Hospitality Suite & Verified Telemetry
-
-### Floor-2 Registered Service Coordinates (`maps/hotel_destinations_gazebo.json`)
-
-| Station Key | Map Pose `(X, Y, Yaw)` | Hospitality Assignment |
-| :--- | :---: | :--- |
-| `dock` | `(0.00, 0.00, 0.000 rad)` | Home Charging Pad (Origin Reference) |
-| `kitchen` | `(0.85, -1.32, -1.571 rad)` | Chef's Kitchen Pass (`f2_kitchen_prep_counter`) & Dish Sanitizing Mat |
-| `table_1` | `(2.80, +1.85, +1.571 rad)` | North-East Banquet Suite — `order_t1_steak_feast` |
-| `table_2` | `(1.55, -3.20, 0.000 rad)` | North-West Bistro — `order_t2_coffee_pastry` |
-| `table_3` | `(7.00, -5.15, -1.571 rad)` | Garden Alcove — `order_t3_bagel_brunch` |
-| `table_4` | `(4.85, 0.00, 0.000 rad)` | Executive VIP Marble Round — `order_t4_vip_cloche` |
-| `table_5` | `(11.50, +1.70, +1.571 rad)` | South Banquet Salon — `order_t5_salad_carafe` |
-| `table_6` | `(10.25, -3.20, 0.000 rad)` | South Bistro Window — `order_t6_cake_refreshment` |
-
-### End-to-End Quantitative Telemetry Benchmarks
-
-| Shift Stage | Target | Verified Log Accuracy (Position / Yaw) | Operational Highlights |
-| :--- | :--- | :--- | :--- |
-| **Phase 1: Frontier SLAM** | Floor-2 Suite $\to$ `DOCK` | **2.6 cm · 2.0°** | `44 / 44` reachable frontiers, `0` recoveries, `807.0 m²` mapped |
-| **Kitchen Batch 1** | `KITCHEN` | **7.9 cm · 2.2°** | Loads `T1`, `T4`, `T2`, `T3` across Upper (`1.062 m`) & Lower (`0.781 m`) Trays |
-| **Table 1 Serve** | `TABLE_1` | **4.3 cm · 1.9°** | Plated steak order transferred smoothly onto Table 1 |
-| **Luggage Cart Yield** | Corridor (`T1 → T2`) | Dynamic `EMERGENCY_STOP` $\to$ Detour | Live LiDAR + sonar reflex halt followed by Nav2 reroute to Table 2 |
-| **VIP Table 4 & Table 3** | `TABLE_4` / `TABLE_3` | **5.0 cm · 1.7°** / **4.9 cm · 1.6°** | Cloche VIP dish & Garden Alcove brunch served |
-| **Kitchen Reload + Wing 2** | `KITCHEN` $\to$ `T5`, `T6` | **5.4 cm** $\to$ **7.0 cm**, **7.9 cm** | South Banquet & Bistro Window completed |
-| **Custom-Pin Bussing** | `CUSTOM_PIN` $\to$ `KITCHEN` | **5.9 cm · 1.8°** $\to$ **5.3 cm · 1.1°** | Dispatched via `/nammy/goal_pose`, loads `bussing_cleared_stack` $\to$ Sanitizing Mat |
-| **Home Charging Dock** | `DOCK` | **1.8 cm · 2.0°** (`Part-2: 2.6 cm / 1.9°`) | `/battery_state`: `27.65 V`, `+4.20 A CHARGING` (`100% / 30.0 Ah`) |
+| Layer | Governing Equation | Key Tuned Parameters |
+| :--- | :--- | :--- |
+| **Liquid Slosh Margin** | $\theta_{\text{slosh}} = \arctan(\|a_{\text{horiz}}\|/g)$ | $a_x = 0.40$, $d_x = -0.45\ \text{m/s}^2 \Rightarrow \theta_{\text{slosh}} \le 2.63^\circ$ |
+| **Diff-Drive Kinematics** | $v_x = \frac{R}{2}(\dot{\phi}_R+\dot{\phi}_L),\ \omega_z = \frac{R}{L}(\dot{\phi}_R-\dot{\phi}_L)$ | $R = 0.050\ \text{m}$, $L = 0.380\ \text{m}$, $b = 0.190\ \text{m}$ |
+| **Unified Multi-Map Transform** | $m_x = 8.0 - w_y,\quad m_y = w_x,\quad \psi_m = \psi_w - \pi/2$ | `720×560 px`, `0.050 m/px`, `origin [-10, -11, 0]` |
+| **Elevator PID Leveling** | $u(t) = K_p e + K_i \int e\,dt + K_d \dot{e}$ | `Kp=200k`, `Ki=150k`, `Kd=7k`, `imax=10k`, settle `±2.5 mm` |
+| **Z-Aware Tray SE(3) Lock** | $\mathbf{p}_{\text{dish}}(t) = \mathbf{p}_r(t) + R(\mathbf{q}_r)\mathbf{p}_{\text{off}}$ | `50 Hz`, `x=+0.3215 m`, `z_low=0.7812`, `z_up=1.0620 m` |
+| **3D AR Pinhole Back-Projection** | $X = \frac{(u-c_x)Z}{f_x},\ Y = \frac{(v-c_y)Z}{f_y}$ | `640×480` intrinsics from `/camera/camera_info` |
 
 ---
 
 ## Modular Workspace & Documentation Matrix
 
-Every top-level folder and all **12 ROS 2 packages** ship with a dedicated, structured **`README.md`** covering plain-English hospitality purpose, architecture, math, ROS interfaces, and launch commands.
-
-### Engineering Manuals & Top-Level Directories
-
-| Module / Folder | Dedicated Guide | Scope & Audience |
+| Manual / Directory | Guide | Scope |
 | :--- | :--- | :--- |
-| **Mathematics & Physics** | [`docs/MATHEMATICS_AND_PHYSICS.md`](docs/MATHEMATICS_AND_PHYSICS.md) | Complete derivations: kinematics, slosh limits, `SE(3)` quaternions, EKF, Ceres SLAM, AMCL, DWB & docking |
-| **Real vs. Simulation Twin** | [`docs/REAL_VS_SIMULATION.md`](docs/REAL_VS_SIMULATION.md) | Beginner robotics primer & 12-subsystem conceptual parity table (zero hardware secrets) |
-| **Hotel Workflows** | [`docs/HOTEL_SERVICE_WORKFLOWS.md`](docs/HOTEL_SERVICE_WORKFLOWS.md) | Floor-2 coordinates, Phase A exploration, and 9-stage Phase B delivery & bussing sequence |
-| **System Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Package build types, Gazebo plugin configuration, topic topology & sensor parameters |
-| **Installation Manual** | [`docs/INSTALLATION.md`](docs/INSTALLATION.md) | Clean Ubuntu 24.04 LTS OS setup through Gazebo verification on Intel Core i5 & compatible hosts |
-| **Folder Guides** | [`docs/README.md`](docs/README.md) · [`maps/README.md`](maps/README.md) · [`scripts/README.md`](scripts/README.md) | Media index, `675 × 517` PGM pixel-to-world math, installer/verifier & security audit guides |
-
-### ROS 2 Packages (`src/*`)
-
-| Layer | Package | Build Type | Primary Hotel Service Function | Documentation |
-| :--- | :--- | :---: | :--- | :--- |
-| **Simulation & Model** | `nammy_description` | `ament_cmake` | 1:1 CAD URDF/Xacro, `22` STL meshes, REP-103 transforms, standalone RViz kinematics | [`README.md`](src/nammy_description/README.md) |
-| **Simulation & World** | `nammy_gazebo` | `ament_cmake` | 6-Floor Grand Celeste SDF (`200 Hz`), `ros_gz_bridge`, 9 gourmet/cart models & launches | [`README.md`](src/nammy_gazebo/README.md) |
-| **Estimation & Config** | `nammy_bringup` | `ament_cmake` | `30 Hz` EKF sensor fusion (`ekf.yaml`: `/odom` + `/imu/data`) & waypoint patrols | [`README.md`](src/nammy_bringup/README.md) |
-| **SLAM & Mapping** | `nammy_mapping` | `ament_cmake` | Online async `slam_toolbox` Ceres pose-graph solver (`0.05 m`) & `save_map.py` | [`README.md`](src/nammy_mapping/README.md) |
-| **Autonomous Discovery** | `nammy_exploration` | `ament_cmake` | Yamauchi frontier clustering, sector arc splitting, utility scoring & dock return | [`README.md`](src/nammy_exploration/README.md) |
-| **Core Autonomy & UI** | `nammy_navigation` | `ament_cmake` | AMCL, Costmaps, A\*, `15 Hz` DWB, `12 Hz` aligner, `50 Hz` tray sync, BMS & C++ RViz panels | [`README.md`](src/nammy_navigation/README.md) |
-| **Vision Perception** | `nammy_camera` | `ament_python` | OpenCV HOG + HSV segmentation (`IoU ≤ 0.35` NMS) & pinhole distance HUD | [`README.md`](src/nammy_camera/README.md) |
-| **Safety Shield** | `nammy_sonar` | `ament_python` | 4-channel `15°` ultrasonic arc projection to `PointCloud2` & `< 0.15 m` reflex stop | [`README.md`](src/nammy_sonar/README.md) |
-| **Optical HRI** | `nammy_led` | `ament_python` | Pure-simulation RGB state machine across `TRANSIT`, `DELIVERY_COMPLETE`, `CHARGING`, `ESTOP` | [`README.md`](src/nammy_led/README.md) |
-| **Tactile HRI** | `nammy_touch_button` | `ament_python` | Tap vs. `≥ 1.5 s` long-press guest delivery confirmation & feedback dispatch | [`README.md`](src/nammy_touch_button/README.md) |
-| **Acoustic HRI** | `nammy_audio` | `ament_python` | Non-blocking `8`-cue `.wav` hospitality chime engine & concierge TTS announcer | [`README.md`](src/nammy_audio/README.md) |
-| **Manual Teleop** | `nammy_teleop` | `ament_python` | `WASD`/Arrow keyboard control, 5 speed gears ($\omega = v / 0.190$), `0.20 s` dead-man switch | [`README.md`](src/nammy_teleop/README.md) |
+| **v2 Multi-Floor & Elevator Manual** | [`docs/MULTIFLOOR_AND_ELEVATOR_V2.md`](docs/MULTIFLOOR_AND_ELEVATOR_V2.md) | 5 floors, 25 stations, elevator PID & sill geometry, doorway guard, multi-map swap & AR projection |
+| **Mathematics & Physics** | [`docs/MATHEMATICS_AND_PHYSICS.md`](docs/MATHEMATICS_AND_PHYSICS.md) | Complete derivations (v1 core + v2 Section 10 elevator, multi-map & AR math) |
+| **Real vs. Simulation Twin** | [`docs/REAL_VS_SIMULATION.md`](docs/REAL_VS_SIMULATION.md) | Beginner robotics primer & 15-subsystem digital twin parity |
+| **Hotel Service Workflows** | [`docs/HOTEL_SERVICE_WORKFLOWS.md`](docs/HOTEL_SERVICE_WORKFLOWS.md) | v1 Floor-2 dining shift + v2 full 5-floor autonomous service route |
+| **System Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 12 ROS 2 packages, Gazebo plugins, bridges, topics & services |
+| **Installation Guide** | [`docs/INSTALLATION.md`](docs/INSTALLATION.md) | Fresh Ubuntu 24.04 LTS → Intel Core i5 tuned ROS 2 Jazzy + Gazebo Harmonic setup |
+| **Folder Guides** | [`docs/`](docs/README.md) · [`maps/`](maps/README.md) · [`tools/`](tools/README.md) · [`scripts/`](scripts/README.md) | Media index, v1+v2 maps, SDF/PGM generators, installer, verifier & security auditor |
+| **All 12 ROS 2 Packages (`src/*`)** | `nammy_{audio,bringup,camera,description,exploration,gazebo,led,mapping,navigation,sonar,teleop,touch_button}` | Every package includes its own structured `README.md` |
 
 ---
 
 ## Ubuntu 24.04 Deployment & Launch Modes
 
-### 1. Automated Installation & Verification
-
-> Detailed step-by-step OS-to-simulation instructions (including Mesa graphics configuration & Fuel model caching) live in [**`docs/INSTALLATION.md`**](docs/INSTALLATION.md).
+### 1. One-Command Automated Setup & Verification
 
 ```bash
-# 1. Clone repository & install ROS 2 Jazzy + Gazebo Harmonic + workspace dependencies
 sudo apt update && sudo apt install -y git curl
 git clone https://github.com/namanharshwal/Commercial-Hotel-Serving-Robot-v1-Simulation.git
 cd Commercial-Hotel-Serving-Robot-v1-Simulation
 bash scripts/install_ubuntu24_sim.sh
 source ~/.bashrc
-
-# 2. Run clean static security audit, URDF expansion & plugin checks
 bash scripts/verify_simulation.sh
 ```
 
-### 2. Simulation Launch Modes
+### 2. v2 Multi-Floor & v1 Single-Floor Launch Modes
 
 | Mode | Command | Intended Outcome |
 | :--- | :--- | :--- |
-| **Full Food Service Showcase** | `ros2 launch nammy_navigation hotel_food_service_showcase.launch.py` | End-to-end shift: kitchen load, dynamic cart detour, Tables 1–6, bussing & `1.8 cm` dock |
-| **Autonomous Frontier SLAM** | `ros2 launch nammy_gazebo hotel_explore.launch.py` | Discovers unknown Floor-2 areas cleanly (`44/44`), saves map & auto-docks |
-| **Interactive Nav2 + RViz UI** | `ros2 launch nammy_gazebo hotel_nav.launch.py localization:=amcl` | Operator dispatch via custom `Docking station` & `Camera` RViz2 panels |
-| **Manual Driving Showcase** | `ros2 launch nammy_gazebo hotel_world.launch.py` + `./scripts/manual_teleop.sh` | Clean Gazebo world alongside dead-man-protected manual teleoperation |
-| **1:1 URDF Blueprint Inspect** | `ros2 launch nammy_description view_robot.launch.py` | Lightweight standalone 1:1 CAD inspection with optional joint sliders |
+| **v2 Full 5-Floor Autonomous Shift** | `ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py` | Complete shift: `F2 → F4 → F3 → F5 → F1 → F2 DOCK` + elevator + live AR |
+| **v2 Multi-Map Interactive Nav2** | `ros2 launch nammy_gazebo hotel_nav_v2.launch.py` | 5-floor world + `v2_multimap_manager` + RViz2 AR HUD (`navigation_v2.rviz`) |
+| **v2 5-Floor World + Bridge Only** | `ros2 launch nammy_gazebo hotel_world_v2.launch.py` | Gazebo Harmonic 5-floor hotel + panoramic elevator + EKF + manual control |
+| **v1 Full Floor-2 Food Service** | `ros2 launch nammy_navigation hotel_food_service_showcase.launch.py` | Preserved v1 dining showcase, dynamic luggage cart detour & bussing |
+| **v1 Autonomous Frontier SLAM** | `ros2 launch nammy_gazebo hotel_explore.launch.py` | Autonomous `44/44` frontier mapping across Floor 2 (`807.0 m²`) |
+| **1:1 URDF Inspection** | `ros2 launch nammy_description view_robot.launch.py` | Standalone CAD envelope & frame tree inspection in RViz2 |
 
 ---
 
@@ -318,53 +257,43 @@ bash scripts/verify_simulation.sh
 
 ```text
 Commercial-Hotel-Serving-Robot-v1-Simulation/
-├── README.md                              # Executive master engineering reference & showcase hub
-├── LICENSE                                # Proprietary All-Rights-Reserved License
-├── NOTICE                                 # Formal authorship & platform ownership record
-├── SECURITY.md                            # Zero-hardware-configuration & hygiene enforcement policy
-├── requirements.txt                       # Simulation Python package requirements
+├── README.md                              # Master v2 engineering reference & showcase hub (v1 tagged)
+├── LICENSE / NOTICE / SECURITY.md         # Proprietary license, authorship & zero-hardware policy
+├── requirements.txt                       # Ubuntu 24.04 Python simulation dependencies
 ├── docs/
-│   ├── README.md                          # Documentation index & media legend
-│   ├── INSTALLATION.md                    # Fresh Ubuntu 24.04 -> ROS 2 Jazzy + Gazebo Harmonic manual
-│   ├── ARCHITECTURE.md                    # Modular ROS 2 stack, sensor plugins & SDF world details
-│   ├── MATHEMATICS_AND_PHYSICS.md         # Full derivations for motion, EKF, SLAM, Nav2 & docking
-│   ├── REAL_VS_SIMULATION.md              # Non-technical primer & 12-subsystem digital twin parity
-│   ├── HOTEL_SERVICE_WORKFLOWS.md         # Station map & 9-stage dining, detour & bussing shift
+│   ├── MULTIFLOOR_AND_ELEVATOR_V2.md      # Dedicated v2 5-floor, elevator, multi-map & AR manual
+│   ├── INSTALLATION.md / ARCHITECTURE.md  # Ubuntu 24.04 setup & full 12-package architecture
+│   ├── MATHEMATICS_AND_PHYSICS.md         # Complete derivations (Sections 1–10)
+│   ├── REAL_VS_SIMULATION.md              # Beginner guide & digital twin parity
+│   ├── HOTEL_SERVICE_WORKFLOWS.md         # v1 Floor-2 & v2 5-floor service shifts
 │   └── media/
-│       ├── nammy_simulation_demo.mp4      # Clean narrated 720p simulation video
-│       ├── simulation_demo_preview.webp   # Auto-playing animated shift preview
-│       └── sim_01..06_*.png               # Verified stage telemetry captures
+│       ├── v2/                            # Clean v2 720p MP4, WebP hero & 6 README PNGs
+│       └── *.{mp4,webp,png}               # Preserved v1 single-floor showcase media
 ├── maps/
-│   ├── README.md                          # OccupancyGrid PGM pixel-to-world math & station JSON
-│   ├── grand_celeste_hotel_f2.{pgm,yaml}  # Verified 807.0 m² Floor-2 SLAM occupancy grid
-│   └── hotel_destinations_gazebo.json     # Dock, Kitchen & Tables 1–6 registered poses
+│   ├── v2/                                # Synchronized F1–F5 PGM/YAML + 25-station JSON
+│   └── grand_celeste_hotel_f2.*           # Preserved v1 Floor-2 SLAM map & JSON
+├── tools/
+│   ├── README.md                          # Generator & BFS verification documentation
+│   ├── build_hotel_v2_world.py            # Generates 5-floor grand_luxury_hotel_v2.sdf
+│   └── generate_v2_floor_maps.py          # Slices 3D SDF into F1–F5 PGMs & checks reachability
 ├── scripts/
-│   ├── README.md                          # Installer, pre-loader, verifier, auditor & teleop docs
-│   ├── install_ubuntu24_sim.sh            # Automated Ubuntu 24.04 setup & workspace compiler
-│   ├── download_gazebo_assets.sh          # Offline Fuel 3D hotel environment asset cache script
-│   ├── verify_simulation.sh               # Offline colcon build, URDF, launch & plugin verifier
-│   ├── security_check.py                  # Static hardware-exclusion, secret & copyright auditor
-│   └── manual_teleop.sh                   # Keyboard /cmd_vel manual control wrapper
+│   ├── install_ubuntu24_sim.sh            # Automated Ubuntu 24.04 installer & colcon builder
+│   ├── download_gazebo_assets.sh          # Official Gazebo Fuel 3D model pre-cacher (24 models)
+│   ├── verify_simulation.sh               # Checks all 12 pkgs, URDF, v1+v2 launches & security
+│   ├── security_check.py                  # Static secret/path/hardware-exclusion/copyright audit
+│   └── manual_teleop.sh                   # Dead-man-protected manual teleoperation launcher
 └── src/
-    ├── nammy_audio/         (+ README.md) # Non-blocking .wav chimes & announcement engine
-    ├── nammy_bringup/       (+ README.md) # 30 Hz EKF sensor fusion & baseline parameters
-    ├── nammy_camera/        (+ README.md) # OpenCV HOG/HSV vision & pinhole distance HUD
-    ├── nammy_description/   (+ README.md) # 1:1 CAD URDF/Xacro, 22 STL meshes & RViz simulator
-    ├── nammy_exploration/   (+ README.md) # Yamauchi frontier clustering, scoring & auto-return
-    ├── nammy_gazebo/        (+ README.md) # 6-floor hotel SDF world, 9 food/cart models & launches
-    ├── nammy_led/           (+ README.md) # Pure-simulation optical hospitality state machine
-    ├── nammy_mapping/       (+ README.md) # Online async Ceres SLAM Toolbox config & saver
-    ├── nammy_navigation/    (+ README.md) # AMCL, DWB, 12 Hz aligner, 50 Hz tray sync & C++ UI
-    ├── nammy_sonar/         (+ README.md) # 4-cone ultrasonic PointCloud2 & < 0.15 m safety stop
-    ├── nammy_teleop/        (+ README.md) # 5-gear spill-safe teleop with 0.20 s dead-man switch
-    └── nammy_touch_button/  (+ README.md) # Tap / hold delivery acknowledgment state machine
+    ├── nammy_gazebo/                      # v1+v2 SDF worlds, panoramic elevator, bridges & models
+    ├── nammy_navigation/                  # v1+v2 Nav2, multi-map mgr, elevator ctrl, director & C++ UI
+    ├── nammy_camera/                      # HOG/HSV vision + 3D RViz2 AR frustum & pointclouds
+    └── nammy_{audio,bringup,description,exploration,led,mapping,sonar,teleop,touch_button}/
 ```
 
 ---
 
 <div align="center">
 
-**Commercial Hotel Serving Robot v1 — Autonomous Simulation Platform**  
+**Commercial Hotel Serving Robot v2 — 5-Floor Autonomous Simulation Platform**  
 Copyright © 2026 **Naman Harshwal**. All Rights Reserved.  
 *Software, Autonomy & Simulation Developer: **Naman Harshwal*** · *Hardware, Design Engineer & Owner of Roboroid: **Rajkumar Rao***
 

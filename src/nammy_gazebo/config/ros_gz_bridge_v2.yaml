@@ -1,0 +1,150 @@
+# Commercial Hotel Serving Robot v2 — Autonomous 5-Floor Gazebo & ROS 2 Simulation
+# Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+# Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+# Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+# License: Proprietary — All Rights Reserved (see LICENSE)
+
+# ==============================================================================
+# HOTEL SERVING ROBOT (NAMMY ROBOT v2) - MULTI-FLOOR ROS-GZ HARMONIC BRIDGE
+# Bridges robot sensors/actuators plus the 5-floor panoramic elevator joints.
+# ==============================================================================
+
+- ros_topic_name: "/cmd_vel"
+  gz_topic_name: "/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/odom"
+  gz_topic_name: "/odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: "GZ_TO_ROS"
+
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: "GZ_TO_ROS"
+  frame_id: "laser_frame"
+
+- ros_topic_name: "/imu/data"
+  gz_topic_name: "/imu/data"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: "GZ_TO_ROS"
+  frame_id: "imu_link"
+
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: "GZ_TO_ROS"
+  frame_id: "camera_optical_frame"
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: "GZ_TO_ROS"
+  frame_id: "camera_optical_frame"
+
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: "GZ_TO_ROS"
+
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: "GZ_TO_ROS"
+
+# ==============================================================================
+# PANORAMIC ELEVATOR ACTUATORS & JOINT FEEDBACK
+# ==============================================================================
+
+- ros_topic_name: "/elevator/joint_states"
+  gz_topic_name: "/elevator/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: "GZ_TO_ROS"
+
+- ros_topic_name: "/elevator/cabin/cmd_pos"
+  gz_topic_name: "/elevator/cabin/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/cab_door_l/cmd_pos"
+  gz_topic_name: "/elevator/cab_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/cab_door_r/cmd_pos"
+  gz_topic_name: "/elevator/cab_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f1_door_l/cmd_pos"
+  gz_topic_name: "/elevator/f1_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f1_door_r/cmd_pos"
+  gz_topic_name: "/elevator/f1_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f2_door_l/cmd_pos"
+  gz_topic_name: "/elevator/f2_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f2_door_r/cmd_pos"
+  gz_topic_name: "/elevator/f2_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f3_door_l/cmd_pos"
+  gz_topic_name: "/elevator/f3_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f3_door_r/cmd_pos"
+  gz_topic_name: "/elevator/f3_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f4_door_l/cmd_pos"
+  gz_topic_name: "/elevator/f4_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f4_door_r/cmd_pos"
+  gz_topic_name: "/elevator/f4_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f5_door_l/cmd_pos"
+  gz_topic_name: "/elevator/f5_door_l/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"
+
+- ros_topic_name: "/elevator/f5_door_r/cmd_pos"
+  gz_topic_name: "/elevator/f5_door_r/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: "ROS_TO_GZ"

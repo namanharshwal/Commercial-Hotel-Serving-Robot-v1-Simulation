@@ -206,7 +206,31 @@ ALL SIMULATION VERIFICATION CHECKS PASSED!
 
 ## 6. Running the Simulation Modes
 
-### Mode A — Complete Automated Multi-Task Food Service Showcase (Recommended)
+### Mode v2-A — Complete 5-Floor Multi-Map & Panoramic Elevator Shift (Recommended Latest)
+Launches Grand Celeste Hotel v2 (Floors 1–5 + panoramic glass elevator), live `/map_server/load_map` hot-swapping, Z-aware dual-tray tracking, 3D RViz2 AR camera projection (`navigation_v2.rviz`), and executes the full `F2 → F4 → F3 → F5 → F1 → F2 DOCK` autonomous shift:
+
+```bash
+ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py
+```
+
+Headless backend option (low-GPU / CI verification):
+```bash
+ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py gui:=false rviz:=false
+```
+
+### Mode v2-B — Interactive 5-Floor Navigation + Multi-Map Manager
+Starts the 5-floor world, `v2_multimap_manager`, `v2_elevator_controller`, Nav2, and RViz2 AR HUD without auto-running the full shift:
+
+```bash
+ros2 launch nammy_gazebo hotel_nav_v2.launch.py
+```
+
+### Mode v2-C — 5-Floor World + Panoramic Elevator Only
+```bash
+ros2 launch nammy_gazebo hotel_world_v2.launch.py
+```
+
+### Mode A — v1 Automated Single-Floor Food Service Showcase
 Launches Gazebo Harmonic, EKF, AMCL, Nav2, RViz2 (with live segmented vision & custom 360° Docking panels), Simulated Ultrasonic Proximity Array, Simulated 24V Battery, Audio/LED signaling, and runs the full multi-course kitchen → 6 dining tables → corridor cart detour → dish bussing → home charging cycle:
 
 ```bash

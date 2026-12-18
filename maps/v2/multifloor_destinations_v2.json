@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "hotel_name": "The Grand Celeste Hotel v2 (5-Floor Multipurpose)",
+    "world_name": "grand_luxury_hotel_v2_world",
+    "transform": "mx = 8.0 - wy; my = wx; myaw = wyaw + pi/2",
+    "elevator_joint_targets": {
+      "1": -3.525,
+      "2": 0.0,
+      "3": 3.48,
+      "4": 6.98,
+      "5": 10.48
+    },
+    "floor_z": {
+      "1": 0.12,
+      "2": 3.645,
+      "3": 7.125,
+      "4": 10.625,
+      "5": 14.125
+    },
+    "floor_maps": {
+      "1": "floor_1_lobby.yaml",
+      "2": "floor_2_dining.yaml",
+      "3": "floor_3_conference.yaml",
+      "4": "floor_4_suites.yaml",
+      "5": "floor_5_skylounge.yaml"
+    }
+  },
+  "elevator_portals": {
+    "1": {
+      "floor": 1,
+      "z": 0.12,
+      "wait": {
+        "label": "Elevator F1 Wait",
+        "floor": 1,
+        "z": 0.12,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 0.0,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": -1.5708
+      },
+      "inside": {
+        "label": "Elevator Cab (Floor 1)",
+        "floor": 1,
+        "z": 0.12,
+        "x": 21.5,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -13.5,
+        "wyaw": 1.5708
+      },
+      "exit": {
+        "label": "Elevator F1 Exit",
+        "floor": 1,
+        "z": 0.12,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": 1.5708
+      }
+    },
+    "2": {
+      "floor": 2,
+      "z": 3.645,
+      "wait": {
+        "label": "Elevator F2 Wait",
+        "floor": 2,
+        "z": 3.645,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 0.0,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": -1.5708
+      },
+      "inside": {
+        "label": "Elevator Cab (Floor 2)",
+        "floor": 2,
+        "z": 3.645,
+        "x": 21.5,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -13.5,
+        "wyaw": 1.5708
+      },
+      "exit": {
+        "label": "Elevator F2 Exit",
+        "floor": 2,
+        "z": 3.645,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": 1.5708
+      }
+    },
+    "3": {
+      "floor": 3,
+      "z": 7.125,
+      "wait": {
+        "label": "Elevator F3 Wait",
+        "floor": 3,
+        "z": 7.125,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 0.0,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": -1.5708
+      },
+      "inside": {
+        "label": "Elevator Cab (Floor 3)",
+        "floor": 3,
+        "z": 7.125,
+        "x": 21.5,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -13.5,
+        "wyaw": 1.5708
+      },
+      "exit": {
+        "label": "Elevator F3 Exit",
+        "floor": 3,
+        "z": 7.125,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": 1.5708
+      }
+    },
+    "4": {
+      "floor": 4,
+      "z": 10.625,
+      "wait": {
+        "label": "Elevator F4 Wait",
+        "floor": 4,
+        "z": 10.625,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 0.0,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": -1.5708
+      },
+      "inside": {
+        "label": "Elevator Cab (Floor 4)",
+        "floor": 4,
+        "z": 10.625,
+        "x": 21.5,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -13.5,
+        "wyaw": 1.5708
+      },
+      "exit": {
+        "label": "Elevator F4 Exit",
+        "floor": 4,
+        "z": 10.625,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": 1.5708
+      }
+    },
+    "5": {
+      "floor": 5,
+      "z": 14.125,
+      "wait": {
+        "label": "Elevator F5 Wait",
+        "floor": 5,
+        "z": 14.125,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 0.0,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": -1.5708
+      },
+      "inside": {
+        "label": "Elevator Cab (Floor 5)",
+        "floor": 5,
+        "z": 14.125,
+        "x": 21.5,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -13.5,
+        "wyaw": 1.5708
+      },
+      "exit": {
+        "label": "Elevator F5 Exit",
+        "floor": 5,
+        "z": 14.125,
+        "x": 18.3,
+        "y": 0.0,
+        "yaw": 3.1416,
+        "wx": 0.0,
+        "wy": -10.3,
+        "wyaw": 1.5708
+      }
+    }
+  },
+  "stations": {
+    "f1_reception": {
+      "label": "Lobby Concierge Desk",
+      "floor": 1,
+      "z": 0.12,
+      "x": 2.5,
+      "y": -6.6,
+      "yaw": 1.5708,
+      "wx": -6.6,
+      "wy": 5.5,
+      "wyaw": 0.0
+    },
+    "f1_lounge": {
+      "label": "Lobby VIP Lounge",
+      "floor": 1,
+      "z": 0.12,
+      "x": 12.2,
+      "y": -4.0,
+      "yaw": 0.0,
+      "wx": -4.0,
+      "wy": -4.2,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        -4.0,
+        -6.0,
+        0.77
+      ]
+    },
+    "f1_suite_101": {
+      "label": "VIP Suite 101",
+      "floor": 1,
+      "z": 0.12,
+      "x": 4.5,
+      "y": 11.4,
+      "yaw": 1.5708,
+      "wx": 11.4,
+      "wy": 3.5,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        13.0,
+        3.5,
+        0.895
+      ]
+    },
+    "f1_bistro": {
+      "label": "Ground Bistro Lounge",
+      "floor": 1,
+      "z": 0.12,
+      "x": 12.5,
+      "y": 7.0,
+      "yaw": 0.0,
+      "wx": 7.0,
+      "wy": -4.5,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        5.0,
+        -6.0,
+        0.895
+      ]
+    },
+    "dock": {
+      "label": "F2 Charging Dock",
+      "floor": 2,
+      "z": 3.645,
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "wx": 0.0,
+      "wy": 8.0,
+      "wyaw": -1.5708
+    },
+    "f2_kitchen": {
+      "label": "F2 Executive Kitchen Pass",
+      "floor": 2,
+      "z": 3.645,
+      "x": 0.85,
+      "y": -1.32,
+      "yaw": -1.5708,
+      "wx": -1.32,
+      "wy": 7.15,
+      "wyaw": 3.1416,
+      "table_drop_world": [
+        -2.35,
+        7.15,
+        4.49
+      ]
+    },
+    "f2_table_1": {
+      "label": "Dining Table 1",
+      "floor": 2,
+      "z": 3.645,
+      "x": 2.8,
+      "y": 1.85,
+      "yaw": 1.5708,
+      "wx": 1.85,
+      "wy": 5.2,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        3.2,
+        5.2,
+        4.64
+      ]
+    },
+    "f2_table_2": {
+      "label": "Dining Table 2",
+      "floor": 2,
+      "z": 3.645,
+      "x": 1.55,
+      "y": -3.2,
+      "yaw": 0.0,
+      "wx": -3.2,
+      "wy": 6.45,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        -3.2,
+        5.2,
+        4.64
+      ]
+    },
+    "f2_table_3": {
+      "label": "Dining Table 3",
+      "floor": 2,
+      "z": 3.645,
+      "x": 7.0,
+      "y": -5.15,
+      "yaw": -1.5708,
+      "wx": -5.15,
+      "wy": 1.0,
+      "wyaw": 3.1416,
+      "table_drop_world": [
+        -6.5,
+        1.0,
+        4.64
+      ]
+    },
+    "f2_table_4": {
+      "label": "VIP Center Table 4",
+      "floor": 2,
+      "z": 3.645,
+      "x": 4.55,
+      "y": 0.0,
+      "yaw": 0.0,
+      "wx": 0.0,
+      "wy": 3.45,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        0.0,
+        1.0,
+        4.64
+      ]
+    },
+    "f2_table_5": {
+      "label": "Dining Table 5",
+      "floor": 2,
+      "z": 3.645,
+      "x": 11.5,
+      "y": 1.7,
+      "yaw": 1.5708,
+      "wx": 1.7,
+      "wy": -3.5,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        3.2,
+        -3.5,
+        4.64
+      ]
+    },
+    "f2_table_6": {
+      "label": "Cafe Table 6",
+      "floor": 2,
+      "z": 3.645,
+      "x": 10.25,
+      "y": -3.2,
+      "yaw": 0.0,
+      "wx": -3.2,
+      "wy": -2.25,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        -3.2,
+        -3.5,
+        4.4
+      ]
+    },
+    "f2_bar": {
+      "label": "F2 Skybar Counter",
+      "floor": 2,
+      "z": 3.645,
+      "x": 6.75,
+      "y": 5.2,
+      "yaw": 1.5708,
+      "wx": 5.2,
+      "wy": 1.25,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        7.3,
+        1.25,
+        4.725
+      ]
+    },
+    "f3_conference_a": {
+      "label": "Conference Hall A",
+      "floor": 3,
+      "z": 7.125,
+      "x": -3.2,
+      "y": 3.0,
+      "yaw": 3.1416,
+      "wx": 3.0,
+      "wy": 11.2,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        3.0,
+        12.8,
+        8.14
+      ]
+    },
+    "f3_podium_coffee": {
+      "label": "Executive Podium",
+      "floor": 3,
+      "z": 7.125,
+      "x": -4.2,
+      "y": -4.5,
+      "yaw": 3.1416,
+      "wx": -4.5,
+      "wy": 12.2,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        -4.5,
+        14.2,
+        8.225
+      ]
+    },
+    "f3_study_west": {
+      "label": "Business Study Lounge",
+      "floor": 3,
+      "z": 7.125,
+      "x": 6.0,
+      "y": -5.3,
+      "yaw": -1.5708,
+      "wx": -5.3,
+      "wy": 2.0,
+      "wyaw": 3.1416,
+      "table_drop_world": [
+        -7.0,
+        2.0,
+        7.9
+      ]
+    },
+    "f3_banquet_east": {
+      "label": "Banquet Catering Pass",
+      "floor": 3,
+      "z": 7.125,
+      "x": 8.0,
+      "y": 12.2,
+      "yaw": 1.5708,
+      "wx": 12.2,
+      "wy": 0.0,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        14.4,
+        0.0,
+        7.99
+      ]
+    },
+    "f4_pantry": {
+      "label": "F4 Housekeeping Pantry",
+      "floor": 4,
+      "z": 10.625,
+      "x": -5.6,
+      "y": 0.0,
+      "yaw": 3.1416,
+      "wx": 0.0,
+      "wy": 13.6,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        0.0,
+        15.6,
+        11.49
+      ]
+    },
+    "f4_suite_401": {
+      "label": "Guest Suite 401",
+      "floor": 4,
+      "z": 10.625,
+      "x": 3.45,
+      "y": -5.35,
+      "yaw": 3.1416,
+      "wx": -5.35,
+      "wy": 4.55,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        -5.35,
+        6.0,
+        11.4
+      ]
+    },
+    "f4_suite_402": {
+      "label": "Royal Suite 402",
+      "floor": 4,
+      "z": 10.625,
+      "x": 3.45,
+      "y": 6.05,
+      "yaw": 3.1416,
+      "wx": 6.05,
+      "wy": 4.55,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        6.05,
+        6.0,
+        11.4
+      ]
+    },
+    "f4_suite_403": {
+      "label": "Guest Suite 403",
+      "floor": 4,
+      "z": 10.625,
+      "x": 11.95,
+      "y": -5.35,
+      "yaw": 0.0,
+      "wx": -5.35,
+      "wy": -3.95,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        -5.35,
+        -5.4,
+        11.4
+      ]
+    },
+    "f4_suite_404": {
+      "label": "Guest Suite 404",
+      "floor": 4,
+      "z": 10.625,
+      "x": 11.95,
+      "y": 6.05,
+      "yaw": 0.0,
+      "wx": 6.05,
+      "wy": -3.95,
+      "wyaw": -1.5708,
+      "table_drop_world": [
+        6.05,
+        -5.4,
+        11.4
+      ]
+    },
+    "f5_sky_bar": {
+      "label": "Penthouse Sky Bar",
+      "floor": 5,
+      "z": 14.125,
+      "x": -1.5,
+      "y": -0.8,
+      "yaw": 3.1416,
+      "wx": -0.8,
+      "wy": 9.5,
+      "wyaw": 1.5708,
+      "table_drop_world": [
+        1.3,
+        11.1,
+        15.225
+      ]
+    },
+    "f5_lounge_nw": {
+      "label": "Skyline VIP Lounge",
+      "floor": 5,
+      "z": 14.125,
+      "x": 2.5,
+      "y": -4.2,
+      "yaw": -1.5708,
+      "wx": -4.2,
+      "wy": 5.5,
+      "wyaw": 3.1416,
+      "table_drop_world": [
+        -6.2,
+        5.5,
+        14.775
+      ]
+    },
+    "f5_spa_reception": {
+      "label": "Wellness Spa Desk",
+      "floor": 5,
+      "z": 14.125,
+      "x": 8.0,
+      "y": 9.0,
+      "yaw": 1.5708,
+      "wx": 9.0,
+      "wy": 0.0,
+      "wyaw": 0.0,
+      "table_drop_world": [
+        11.5,
+        0.0,
+        15.225
+      ]
+    }
+  }
+}

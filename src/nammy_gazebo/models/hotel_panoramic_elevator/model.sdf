@@ -1,0 +1,1418 @@
+<?xml version="1.0"?>
+<!--
+  Commercial Hotel Serving Robot v2 — Autonomous 5-Floor Gazebo & ROS 2 Simulation
+  Copyright (c) 2026 Naman Harshwal. All Rights Reserved.
+  Lead Robotics, Software & Simulation Developer : Naman Harshwal <namanharshwal@gmail.com>
+  Hardware, Mechanical Design & Roboroid Owner   : Rajkumar Rao
+  License: Proprietary — All Rights Reserved (see LICENSE)
+-->
+<sdf version="1.9">
+  <model name="hotel_panoramic_elevator">
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <link name="shaft_frame_link">
+      <pose>0 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>2000.0</mass><inertia><ixx>51385.417</ixx><iyy>51385.417</iyy><izz>2430.000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="col_nw_vis">
+        <pose>-1.3 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="col_nw_col">
+        <pose>-1.3 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="col_ne_vis">
+        <pose>1.3 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="col_ne_col">
+        <pose>1.3 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="col_sw_vis">
+        <pose>-1.3 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="col_sw_col">
+        <pose>-1.3 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="col_se_vis">
+        <pose>1.3 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="col_se_col">
+        <pose>1.3 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="pocket_w_vis">
+        <pose>-1.7 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="pocket_w_col">
+        <pose>-1.7 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="pocket_e_vis">
+        <pose>1.7 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <material>
+          <ambient>0.26 0.21 0.14 1</ambient>
+          <diffuse>0.42 0.33 0.21 1</diffuse>
+          <specular>0.65 0.55 0.35 1</specular>
+        </material>
+      </visual>
+      <collision name="pocket_e_col">
+        <pose>1.7 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.14 0.14 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="jamb_l_vis">
+        <pose>-1.075 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.55 0.06 17.35</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="jamb_l_col">
+        <pose>-1.075 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.55 0.06 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="jamb_r_vis">
+        <pose>1.075 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.55 0.06 17.35</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="jamb_r_col">
+        <pose>1.075 1.32 8.675 0 0 0</pose>
+        <geometry><box><size>0.55 0.06 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="shaft_glass_w_vis">
+        <pose>-1.32 0 8.675 0 0 0</pose>
+        <geometry><box><size>0.04 2.54 17.35</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="shaft_glass_w_col">
+        <pose>-1.32 0 8.675 0 0 0</pose>
+        <geometry><box><size>0.04 2.54 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="shaft_glass_e_vis">
+        <pose>1.32 0 8.675 0 0 0</pose>
+        <geometry><box><size>0.04 2.54 17.35</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="shaft_glass_e_col">
+        <pose>1.32 0 8.675 0 0 0</pose>
+        <geometry><box><size>0.04 2.54 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="shaft_glass_s_vis">
+        <pose>0 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>2.54 0.04 17.35</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="shaft_glass_s_col">
+        <pose>0 -1.32 8.675 0 0 0</pose>
+        <geometry><box><size>2.54 0.04 17.35</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_header_vis">
+        <pose>0 1.32 2.993 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.3049999999999997</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f1_header_col">
+        <pose>0 1.32 2.993 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.3049999999999997</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_brass_trim_vis">
+        <pose>0 1.355 2.380 0 0 0</pose>
+        <geometry><box><size>1.72 0.02 0.07</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f1_ring_s_vis">
+        <pose>0 -1.34 0.200 0 0 0</pose>
+        <geometry><box><size>2.72 0.04 0.14</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f2_header_vis">
+        <pose>0 1.32 6.495 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2599999999999998</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f2_header_col">
+        <pose>0 1.32 6.495 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2599999999999998</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f2_brass_trim_vis">
+        <pose>0 1.355 5.905 0 0 0</pose>
+        <geometry><box><size>1.72 0.02 0.07</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f2_ring_s_vis">
+        <pose>0 -1.34 3.725 0 0 0</pose>
+        <geometry><box><size>2.72 0.04 0.14</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f3_header_vis">
+        <pose>0 1.32 9.985 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2799999999999994</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f3_header_col">
+        <pose>0 1.32 9.985 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2799999999999994</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f3_brass_trim_vis">
+        <pose>0 1.355 9.385 0 0 0</pose>
+        <geometry><box><size>1.72 0.02 0.07</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f3_ring_s_vis">
+        <pose>0 -1.34 7.205 0 0 0</pose>
+        <geometry><box><size>2.72 0.04 0.14</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f4_header_vis">
+        <pose>0 1.32 13.485 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2799999999999994</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f4_header_col">
+        <pose>0 1.32 13.485 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.2799999999999994</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f4_brass_trim_vis">
+        <pose>0 1.355 12.885 0 0 0</pose>
+        <geometry><box><size>1.72 0.02 0.07</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f4_ring_s_vis">
+        <pose>0 -1.34 10.705 0 0 0</pose>
+        <geometry><box><size>2.72 0.04 0.14</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f5_header_vis">
+        <pose>0 1.32 16.848 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.0050000000000026</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f5_header_col">
+        <pose>0 1.32 16.848 0 0 0</pose>
+        <geometry><box><size>1.64 0.08 1.0050000000000026</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f5_brass_trim_vis">
+        <pose>0 1.355 16.385 0 0 0</pose>
+        <geometry><box><size>1.72 0.02 0.07</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="f5_ring_s_vis">
+        <pose>0 -1.34 14.205 0 0 0</pose>
+        <geometry><box><size>2.72 0.04 0.14</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <!-- Flush static landing threshold sills bridging landing slabs (Y=+1.315) to +1.230 (2mm hairline seam from cab +1.228, 0.0mm flush step to all floor slabs) -->
+      <collision name="f1_landing_sill_col"><pose>0 1.279 0.080 0 0 0</pose><geometry><box><size>1.62 0.098 0.08</size></box></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="f1_landing_sill_vis"><pose>0 1.272 0.0795 0 0 0</pose><geometry><box><size>1.62 0.084 0.08</size></box></geometry><material><ambient>0.65 0.55 0.30 1</ambient><diffuse>0.82 0.70 0.38 1</diffuse></material></visual>
+      <collision name="f2_landing_sill_col"><pose>0 1.279 3.605 0 0 0</pose><geometry><box><size>1.62 0.098 0.08</size></box></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="f2_landing_sill_vis"><pose>0 1.272 3.6045 0 0 0</pose><geometry><box><size>1.62 0.084 0.08</size></box></geometry><material><ambient>0.65 0.55 0.30 1</ambient><diffuse>0.82 0.70 0.38 1</diffuse></material></visual>
+      <collision name="f3_landing_sill_col"><pose>0 1.279 7.085 0 0 0</pose><geometry><box><size>1.62 0.098 0.08</size></box></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="f3_landing_sill_vis"><pose>0 1.272 7.0845 0 0 0</pose><geometry><box><size>1.62 0.084 0.08</size></box></geometry><material><ambient>0.65 0.55 0.30 1</ambient><diffuse>0.82 0.70 0.38 1</diffuse></material></visual>
+      <collision name="f4_landing_sill_col"><pose>0 1.279 10.585 0 0 0</pose><geometry><box><size>1.62 0.098 0.08</size></box></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="f4_landing_sill_vis"><pose>0 1.272 10.5845 0 0 0</pose><geometry><box><size>1.62 0.084 0.08</size></box></geometry><material><ambient>0.65 0.55 0.30 1</ambient><diffuse>0.82 0.70 0.38 1</diffuse></material></visual>
+      <collision name="f5_landing_sill_col"><pose>0 1.279 14.085 0 0 0</pose><geometry><box><size>1.62 0.098 0.08</size></box></geometry><surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface></collision>
+      <visual name="f5_landing_sill_vis"><pose>0 1.272 14.0845 0 0 0</pose><geometry><box><size>1.62 0.084 0.08</size></box></geometry><material><ambient>0.65 0.55 0.30 1</ambient><diffuse>0.82 0.70 0.38 1</diffuse></material></visual>
+    </link>
+
+    <joint name="world_shaft_anchor" type="fixed">
+      <parent>world</parent>
+      <child>shaft_frame_link</child>
+    </joint>
+
+    <link name="cabin_link">
+      <pose>0 0 3.645 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>350.0</mass><inertia><ixx>329.073</ixx><iyy>329.073</iyy><izz>336.000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="cab_floor_vis">
+        <pose>0 -0.001 -0.030 0 0 0</pose>
+        <geometry><box><size>2.4 2.458 0.060</size></box></geometry>
+        <material>
+          <ambient>0.18 0.17 0.20 1</ambient>
+          <diffuse>0.25 0.23 0.27 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_floor_col">
+        <pose>0 -0.001 -0.030 0 0 0</pose>
+        <geometry><box><size>2.4 2.458 0.060</size></box></geometry>
+        <surface><friction><ode><mu>2.2</mu><mu2>2.2</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_ceiling_vis">
+        <pose>0 0 2.34 0 0 0</pose>
+        <geometry><box><size>2.42 2.42 0.08</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_ceiling_col">
+        <pose>0 0 2.34 0 0 0</pose>
+        <geometry><box><size>2.42 2.42 0.08</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_wall_w_low_vis">
+        <pose>-1.19 0 0.26 0 0 0</pose>
+        <geometry><box><size>0.05 2.4 0.52</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_w_low_col">
+        <pose>-1.19 0 0.26 0 0 0</pose>
+        <geometry><box><size>0.05 2.4 0.52</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_wall_e_low_vis">
+        <pose>1.19 0 0.26 0 0 0</pose>
+        <geometry><box><size>0.05 2.4 0.52</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_e_low_col">
+        <pose>1.19 0 0.26 0 0 0</pose>
+        <geometry><box><size>0.05 2.4 0.52</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_wall_s_low_vis">
+        <pose>0 -1.19 0.26 0 0 0</pose>
+        <geometry><box><size>2.38 0.05 0.52</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_s_low_col">
+        <pose>0 -1.19 0.26 0 0 0</pose>
+        <geometry><box><size>2.38 0.05 0.52</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_rail_w_vis">
+        <pose>-1.14 0 0.90 0 0 0</pose>
+        <geometry><box><size>0.03 2.1 0.03</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="cab_rail_e_vis">
+        <pose>1.14 0 0.90 0 0 0</pose>
+        <geometry><box><size>0.03 2.1 0.03</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="cab_rail_s_vis">
+        <pose>0 -1.14 0.90 0 0 0</pose>
+        <geometry><box><size>2.1 0.03 0.03</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+      <visual name="cab_wall_w_glass_vis">
+        <pose>-1.19 0 1.41 0 0 0</pose>
+        <geometry><box><size>0.03 2.36 1.78</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_w_glass_col">
+        <pose>-1.19 0 1.41 0 0 0</pose>
+        <geometry><box><size>0.03 2.36 1.78</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_wall_e_glass_vis">
+        <pose>1.19 0 1.41 0 0 0</pose>
+        <geometry><box><size>0.03 2.36 1.78</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_e_glass_col">
+        <pose>1.19 0 1.41 0 0 0</pose>
+        <geometry><box><size>0.03 2.36 1.78</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_wall_s_glass_vis">
+        <pose>0 -1.19 1.41 0 0 0</pose>
+        <geometry><box><size>2.36 0.03 1.78</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="cab_wall_s_glass_col">
+        <pose>0 -1.19 1.41 0 0 0</pose>
+        <geometry><box><size>2.36 0.03 1.78</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_front_l_vis">
+        <pose>-1.01 1.20 1.15 0 0 0</pose>
+        <geometry><box><size>0.42 0.05 2.3</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_front_l_col">
+        <pose>-1.01 1.20 1.15 0 0 0</pose>
+        <geometry><box><size>0.42 0.05 2.3</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_front_r_vis">
+        <pose>1.01 1.20 1.15 0 0 0</pose>
+        <geometry><box><size>0.42 0.05 2.3</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_front_r_col">
+        <pose>1.01 1.20 1.15 0 0 0</pose>
+        <geometry><box><size>0.42 0.05 2.3</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+    </link>
+
+    <joint name="cabin_lift_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>cabin_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.60</lower>
+          <upper>10.60</upper>
+          <effort>40000</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>250.0</damping>
+          <friction>2.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    
+    <link name="f1_door_l">
+      <pose>-0.410 1.270 1.220 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f1_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f1_door_l_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f1_door_l_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f1_door_r">
+      <pose>0.410 1.270 1.220 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f1_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f1_door_r_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f1_door_r_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f1_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f2_door_l">
+      <pose>-0.410 1.270 4.745 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f2_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f2_door_l_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f2_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f2_door_l_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f2_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f2_door_r">
+      <pose>0.410 1.270 4.745 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f2_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f2_door_r_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f2_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f2_door_r_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f2_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f3_door_l">
+      <pose>-0.410 1.270 8.225 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f3_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f3_door_l_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f3_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f3_door_l_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f3_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f3_door_r">
+      <pose>0.410 1.270 8.225 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f3_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f3_door_r_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f3_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f3_door_r_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f3_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f4_door_l">
+      <pose>-0.410 1.270 11.725 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f4_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f4_door_l_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f4_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f4_door_l_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f4_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f4_door_r">
+      <pose>0.410 1.270 11.725 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f4_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f4_door_r_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f4_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f4_door_r_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f4_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f5_door_l">
+      <pose>-0.410 1.270 15.225 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f5_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f5_door_l_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f5_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f5_door_l_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f5_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="f5_door_r">
+      <pose>0.410 1.270 15.225 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="f5_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="f5_door_r_skirt_col">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.036 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f5_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="f5_door_r_glass_col">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.8 0.024 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="f5_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.04 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="cab_door_l">
+      <pose relative_to="cabin_link">-0.410 1.150 1.100 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="cab_door_l_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.030 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_door_l_skirt_col">
+        <pose>0.24 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.32 0.030 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_door_l_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.80 0.020 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="cab_door_l_glass_col">
+        <pose>0.24 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.32 0.020 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_door_l_edge_vis">
+        <pose>0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.036 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    <link name="cab_door_r">
+      <pose relative_to="cabin_link">0.410 1.150 1.100 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial><mass>25.0</mass><inertia><ixx>9.723</ixx><iyy>11.121</iyy><izz>1.404</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      
+      <visual name="cab_door_r_skirt_vis">
+        <pose>0 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.82 0.030 0.58</size></box></geometry>
+        <material>
+          <ambient>0.12 0.13 0.16 1</ambient>
+          <diffuse>0.18 0.20 0.24 1</diffuse>
+          <specular>0.50 0.52 0.56 1</specular>
+        </material>
+      </visual>
+      <collision name="cab_door_r_skirt_col">
+        <pose>-0.24 0 -0.78 0 0 0</pose>
+        <geometry><box><size>0.32 0.030 0.58</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_door_r_glass_vis">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.80 0.020 1.56</size></box></geometry>
+        <material>
+          <ambient>0.55 0.76 0.88 0.28</ambient>
+          <diffuse>0.65 0.85 0.96 0.28</diffuse>
+          <specular>0.95 0.98 1.00 1.0</specular>
+        </material>
+      </visual>
+      <collision name="cab_door_r_glass_col">
+        <pose>-0.24 0 0.30 0 0 0</pose>
+        <geometry><box><size>0.32 0.020 1.56</size></box></geometry>
+        <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
+      </collision>
+      <visual name="cab_door_r_edge_vis">
+        <pose>-0.395 0 0 0 0 0</pose>
+        <geometry><box><size>0.03 0.036 2.16</size></box></geometry>
+        <material>
+          <ambient>0.72 0.56 0.22 1</ambient>
+          <diffuse>0.86 0.69 0.30 1</diffuse>
+          <specular>0.85 0.78 0.45 1</specular>
+        </material>
+      </visual>
+    </link>
+    
+    <joint name="f1_door_l_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f1_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f1_door_r_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f1_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f2_door_l_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f2_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f2_door_r_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f2_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f3_door_l_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f3_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f3_door_r_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f3_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f4_door_l_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f4_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f4_door_r_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f4_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f5_door_l_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f5_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="f5_door_r_joint" type="prismatic">
+      <parent>shaft_frame_link</parent>
+      <child>f5_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="cab_door_l_joint" type="prismatic">
+      <parent>cabin_link</parent>
+      <child>cab_door_l</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="cab_door_r_joint" type="prismatic">
+      <parent>cabin_link</parent>
+      <child>cab_door_r</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.02</lower>
+          <upper>0.86</upper>
+          <effort>600</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>25.0</damping>
+          <friction>1.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cabin_lift_joint</joint_name>
+      <topic>/elevator/cabin/cmd_pos</topic>
+      <p_gain>200000.0</p_gain>
+      <i_gain>150000.0</i_gain>
+      <d_gain>7000.0</d_gain>
+      <i_max>10000.0</i_max>
+      <i_min>-10000.0</i_min>
+      <cmd_max>40000.0</cmd_max>
+      <cmd_min>-40000.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f1_door_l_joint</joint_name>
+      <topic>/elevator/f1_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f1_door_r_joint</joint_name>
+      <topic>/elevator/f1_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f2_door_l_joint</joint_name>
+      <topic>/elevator/f2_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f2_door_r_joint</joint_name>
+      <topic>/elevator/f2_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f3_door_l_joint</joint_name>
+      <topic>/elevator/f3_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f3_door_r_joint</joint_name>
+      <topic>/elevator/f3_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f4_door_l_joint</joint_name>
+      <topic>/elevator/f4_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f4_door_r_joint</joint_name>
+      <topic>/elevator/f4_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f5_door_l_joint</joint_name>
+      <topic>/elevator/f5_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>f5_door_r_joint</joint_name>
+      <topic>/elevator/f5_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cab_door_l_joint</joint_name>
+      <topic>/elevator/cab_door_l/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cab_door_r_joint</joint_name>
+      <topic>/elevator/cab_door_r/cmd_pos</topic>
+      <p_gain>450.0</p_gain>
+      <i_gain>20.0</i_gain>
+      <d_gain>80.0</d_gain>
+      <cmd_max>500.0</cmd_max>
+      <cmd_min>-500.0</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/elevator/joint_states</topic>
+      <joint_name>cabin_lift_joint</joint_name>
+      <joint_name>f1_door_l_joint</joint_name>
+      <joint_name>f1_door_r_joint</joint_name>
+      <joint_name>f2_door_l_joint</joint_name>
+      <joint_name>f2_door_r_joint</joint_name>
+      <joint_name>f3_door_l_joint</joint_name>
+      <joint_name>f3_door_r_joint</joint_name>
+      <joint_name>f4_door_l_joint</joint_name>
+      <joint_name>f4_door_r_joint</joint_name>
+      <joint_name>f5_door_l_joint</joint_name>
+      <joint_name>f5_door_r_joint</joint_name>
+      <joint_name>cab_door_l_joint</joint_name>
+      <joint_name>cab_door_r_joint</joint_name>
+    </plugin>
+  </model>
+</sdf>
