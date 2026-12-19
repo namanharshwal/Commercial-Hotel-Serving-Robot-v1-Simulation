@@ -48,12 +48,16 @@ ros2 launch nammy_navigation hotel_food_service_showcase.launch.py --show-args >
 ros2 launch nammy_gazebo hotel_world_v2.launch.py --show-args > /dev/null
 ros2 launch nammy_gazebo hotel_nav_v2.launch.py --show-args > /dev/null
 ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py --show-args > /dev/null
+ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py --show-args > /dev/null
 GZ_SHARE="$(ros2 pkg prefix nammy_gazebo)/share/nammy_gazebo"
 for mf in floor_1_lobby.yaml floor_2_dining.yaml floor_3_conference.yaml floor_4_suites.yaml floor_5_skylounge.yaml multifloor_destinations_v2.json; do
     test -f "${GZ_SHARE}/maps/v2/${mf}"
 done
+for sf in floor_1_lobby_slam.yaml floor_2_dining_slam.yaml floor_3_conference_slam.yaml floor_4_suites_slam.yaml floor_5_skylounge_slam.yaml slam_mapping_report.json; do
+    test -f "${GZ_SHARE}/maps/v2_slam/${sf}"
+done
 test -f "${GZ_SHARE}/models/hotel_panoramic_elevator/model.sdf"
-echo "  All 7 v1/v2 launch files, 5 floor maps & panoramic elevator model verified."
+echo "  All 8 v1/v2 launch files, 5 reference + 5 SLAM maps & panoramic elevator model verified."
 
 echo "[5/5] Verifying compiled RViz2 C++ panel plugin library..."
 NAV_LIB="$(ros2 pkg prefix nammy_navigation)/lib/libnammy_navigation_rviz_plugins.so"

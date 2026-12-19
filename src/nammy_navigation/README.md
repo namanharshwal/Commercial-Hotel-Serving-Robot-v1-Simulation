@@ -99,13 +99,19 @@ $$J(v, \omega) = 32.0\,\text{PathDist} + 24.0\,\text{PathAlign} + 24.0\,\text{Go
 | `scripts/v2_multimap_manager.py` *(v2)* | Runtime `/map_server/load_map` hot-swap, costmap reset & AMCL re-seed (`/v2/multimap/*`) |
 | `scripts/v2_multifloor_service_director.py` *(v2)* | Full 5-floor shift director (`F2→F4→F3→F5→F1→F2`), doorway clearance guard & 50 Hz Z-aware tray sync |
 | `launch/hotel_multifloor_service_v2.launch.py` *(v2)* | Master v2 launcher orchestrating all 5 floors, elevator, multi-map swap, AR vision & service shift |
+| `rviz/mapping_v2.rviz` *(v2 SLAM)* | Robot-centered live SLAM RViz2 layout with `/exploration/frontiers` markers & 3D AR frustum |
+| `scripts/v2_multifloor_slam_mapper.py` *(v2 SLAM)* | Per-floor isolated `slam_toolbox` lifecycle, Yamauchi frontiers, stepped-hop portal return & `map_saver_cli` |
+| `launch/hotel_multifloor_mapping_v2.launch.py` *(v2 SLAM)* | Complete autonomous 5-floor mapping launch (`F2→F4→F3→F5→F1→F2 Home Dock`) |
 
 ---
 
 ## 5. Build, Launch & Verification Commands
 
 ```bash
-# v2: Run complete 5-floor autonomous service shift with panoramic elevator & live AR vision
+# v2 SLAM: Autonomously map all 5 hotel floors from zero & return to Floor 2 Home Dock
+ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true
+
+# v2 Service: Run complete 5-floor autonomous service shift with panoramic elevator & live AR vision
 ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py
 
 # v1: Run single-floor food delivery, cart detour, bussing & charging showcase

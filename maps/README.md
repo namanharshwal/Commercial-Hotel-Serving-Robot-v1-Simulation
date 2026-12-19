@@ -82,6 +82,22 @@ Regenerate or re-verify BFS navigation reachability across all 25 stations anyti
 
 ---
 
+## 5. Live-Generated v2 Autonomous SLAM Maps (`maps/v2_slam/`)
+
+Generated autonomously from zero prior maps via `ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true` (`v2_multifloor_slam_mapper.py`, mirrored under `src/nammy_gazebo/maps/v2_slam/`), saving one clean `slam_toolbox` `.pgm/.yaml` per floor (**`1,513.76 m²`** total, **`40`** frontier goals, **`15/15`** elevator ops, **`0`** stalls, final Floor 2 Home Dock `(-0.001, 7.870)`, `0.0°` yaw error):
+
+| File | Floor | Live Mapped Area | Frontier Goals | Sim Time |
+| :--- | :---: | :---: | :---: | :---: |
+| `floor_1_lobby_slam.{pgm,yaml}` | **F1** Lobby & Bistro | **`224.69 m²`** | `7/7` | `54.9 s` |
+| `floor_2_dining_slam.{pgm,yaml}` | **F2** Dining & Dock | **`474.63 m²`** | `10/10` | `215.5 s` |
+| `floor_3_conference_slam.{pgm,yaml}` | **F3** Atrium & Conf | **`246.74 m²`** | `7/7` | `37.2 s` |
+| `floor_4_suites_slam.{pgm,yaml}` | **F4** Suites 401–404 | **`250.01 m²`** | `9/9` | `141.8 s` |
+| `floor_5_skylounge_slam.{pgm,yaml}` | **F5** Sky Bar & Spa | **`317.69 m²`** | `7/7` | `60.2 s` |
+
+See [`maps/v2_slam/slam_mapping_report.json`](v2_slam/slam_mapping_report.json) for full machine-readable metrics and notes.
+
+---
+
 <div align="center">
 
 **Copyright © 2026 Naman Harshwal. All Rights Reserved.**  

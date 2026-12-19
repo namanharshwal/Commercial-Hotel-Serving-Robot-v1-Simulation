@@ -206,6 +206,13 @@ ALL SIMULATION VERIFICATION CHECKS PASSED!
 
 ## 6. Running the Simulation Modes
 
+### Mode v2-0 — Complete 5-Floor Autonomous SLAM Mapping From Zero
+Launches Gazebo Harmonic v2, fresh per-floor `slam_toolbox` instances, Nav2, live AR vision, and `mapping_v2.rviz`; autonomously explores **F2 → F4 → F3 → F5 → F1**, saves 5 `.pgm/.yaml` occupancy maps (`~/nammy_sim_maps/v2_slam/`), rides the panoramic glass elevator between stories, and docks back on Floor 2 Home Charging Pad:
+
+```bash
+ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true
+```
+
 ### Mode v2-A — Complete 5-Floor Multi-Map & Panoramic Elevator Shift (Recommended Latest)
 Launches Grand Celeste Hotel v2 (Floors 1–5 + panoramic glass elevator), live `/map_server/load_map` hot-swapping, Z-aware dual-tray tracking, 3D RViz2 AR camera projection (`navigation_v2.rviz`), and executes the full `F2 → F4 → F3 → F5 → F1 → F2 DOCK` autonomous shift:
 

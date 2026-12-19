@@ -42,6 +42,9 @@ Complete technical, mathematical, architectural, and beginner-friendly setup doc
 
 | File | Format / Specs | Description |
 | :--- | :---: | :--- |
+| [`v2_mapping/mapping_v2_preview.webp`](media/v2_mapping/mapping_v2_preview.webp) | Animated WebP (`960×540`) | Auto-playing **v2 5-floor autonomous SLAM mapping** highlight reel |
+| [`v2_mapping/nammy_v2_multifloor_mapping_demo.mp4`](media/v2_mapping/nammy_v2_multifloor_mapping_demo.mp4) | `1280×720`, `02:44`, H.264/AAC | Clean narrated **v2 all-floors SLAM mapping** showcase video (no ads or hardware configs) |
+| `v2_mapping/map_01_*.png` – `v2_mapping/map_06_*.png` | `1280×720` PNG Captures | Verified v2 mapping stills: 5 saved `.pgm` grids, F2/F4/F5 SLAM, elevator ride & F2 Home Dock |
 | [`v2/simulation_v2_preview.webp`](media/v2/simulation_v2_preview.webp) | Animated WebP (`960×540`) | Auto-playing **v2 5-floor** multi-map & elevator highlight reel embedded in root README |
 | [`v2/nammy_v2_simulation_demo.mp4`](media/v2/nammy_v2_simulation_demo.mp4) | `1280×720`, `02:51`, H.264/AAC | Clean narrated **v2 pure-simulation** showcase video (no ads or hardware configs) |
 | `v2/v2_sim_01_*.png` – `v2/v2_sim_06_*.png` | `1280×720` PNG Captures | Verified v2 stills: 5-floor maps, F2 dining, glass elevator ride, F3 conference, F5 penthouse & dock |

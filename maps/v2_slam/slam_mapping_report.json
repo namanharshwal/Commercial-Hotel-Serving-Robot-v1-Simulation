@@ -1,0 +1,93 @@
+{
+  "version": "v2.0",
+  "floor_sequence": [
+    2,
+    4,
+    3,
+    5,
+    1
+  ],
+  "floors_completed": [
+    2,
+    4,
+    3,
+    5,
+    1
+  ],
+  "total_mapped_area_sqm": 1513.76,
+  "total_frontier_goals": 40,
+  "elevator_operations_completed": 15,
+  "elevator_stalls": 0,
+  "final_dock": {
+    "floor": 2,
+    "world_pose_xy": [
+      -0.001,
+      7.87
+    ],
+    "target_pose_xy": [
+      0.0,
+      8.0
+    ],
+    "position_error_cm": 13.0,
+    "yaw_error_deg": 0.0,
+    "status": "DOCKED"
+  },
+  "notes": "Floor 2 map captured in Part 1 autonomous blank-SLAM run (before fixing stepped-hop return + /v2/elevator/command topic). Floors 4, 3, 5, 1, all 15 elevator ops, and final Floor 2 Home Charging Dock completed in Part 2 with zero errors or stalls.",
+  "floors": [
+    {
+      "floor": 1,
+      "name": "floor_1_lobby_slam",
+      "label": "Floor 1 - Grand Lobby & Bistro",
+      "mapped_area_sqm": 224.69,
+      "goals_completed": 7,
+      "elapsed_sim_s": 54.9,
+      "yaml": "floor_1_lobby_slam.yaml",
+      "pgm": "floor_1_lobby_slam.pgm",
+      "saved_ok": true
+    },
+    {
+      "floor": 2,
+      "name": "floor_2_dining_slam",
+      "label": "Floor 2 - Dining & Home Dock",
+      "mapped_area_sqm": 474.63,
+      "goals_completed": 10,
+      "elapsed_sim_s": 215.5,
+      "yaml": "floor_2_dining_slam.yaml",
+      "pgm": "floor_2_dining_slam.pgm",
+      "saved_ok": true
+    },
+    {
+      "floor": 3,
+      "name": "floor_3_conference_slam",
+      "label": "Floor 3 - Atrium & Conference",
+      "mapped_area_sqm": 246.74,
+      "goals_completed": 7,
+      "elapsed_sim_s": 37.2,
+      "yaml": "floor_3_conference_slam.yaml",
+      "pgm": "floor_3_conference_slam.pgm",
+      "saved_ok": true
+    },
+    {
+      "floor": 4,
+      "name": "floor_4_suites_slam",
+      "label": "Floor 4 - Guest Suites 401-404",
+      "mapped_area_sqm": 250.01,
+      "goals_completed": 9,
+      "elapsed_sim_s": 141.8,
+      "yaml": "floor_4_suites_slam.yaml",
+      "pgm": "floor_4_suites_slam.pgm",
+      "saved_ok": true
+    },
+    {
+      "floor": 5,
+      "name": "floor_5_skylounge_slam",
+      "label": "Floor 5 - Penthouse Sky Bar & Spa",
+      "mapped_area_sqm": 317.69,
+      "goals_completed": 7,
+      "elapsed_sim_s": 60.2,
+      "yaml": "floor_5_skylounge_slam.yaml",
+      "pgm": "floor_5_skylounge_slam.pgm",
+      "saved_ok": true
+    }
+  ]
+}

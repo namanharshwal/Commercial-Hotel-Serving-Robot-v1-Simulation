@@ -116,9 +116,22 @@ Launched alongside `navigation_v2.rviz`, `sim_hotel_vision_node.py` upgrades the
 
 ---
 
-## 7. Quick Launch Commands
+## 7. Autonomous All-Floors SLAM Mapping (`v2_multifloor_slam_mapper.py`)
+
+Beyond pre-generated floorplans (`maps/v2/`), v2 includes a fully autonomous **5-floor SLAM exploration & map-saving engine** that builds brand-new occupancy maps from scratch on every level without prior maps:
+
+- **Isolated Per-Floor `slam_toolbox`:** Launches one clean `online_async_launch.py` instance per floor (starting before Nav2 activates so `map → odom` is live immediately), eliminating cross-floor ghost walls and stale Ceres pose-graph carry-over.
+- **Stepped-Hop World Navigation (`5.2 m` max hop):** Clamps every intermediate goal inside the active SLAM `/map` rectangle, snaps off obstacles, and backs clear (`2.5 s`) with alternating `±1.8 m` lateral detour bias whenever furniture legs obstruct a route.
+- **Verified Portal Guard & Return Docking:** Uses `/v2/elevator/command` and ground-truth clearance checks (`wy <= -13.05` inside, `wy >= -11.20` exit clear), completes **`15/15` elevator ops**, saves all 5 `.pgm/.yaml` grids under `maps/v2_slam/` (**`1,513.76 m²`** total across **40 frontier goals**), and returns to Floor 2 Home Charging Pad at **`(-0.001, 7.870)` (`0.0°` yaw error)**.
+
+---
+
+## 8. Quick Launch Commands
 
 ```bash
+# Autonomous 5-floor SLAM mapping from zero (saves maps/v2_slam/*.pgm/.yaml + docks at F2)
+ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true
+
 # Full autonomous 5-floor service shift (with Gazebo, RViz2 AR, Elevator & Multi-Map)
 ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py
 

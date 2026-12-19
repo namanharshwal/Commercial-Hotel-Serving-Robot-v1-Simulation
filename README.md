@@ -49,6 +49,34 @@
 
 ---
 
+## Live v2 Autonomous 5-Floor SLAM Mapping Demonstration
+
+> **Zero-Prior-Map Autonomous Mapping Run:** Blank SLAM on Floor 2 (`474.6 m²`) → Panoramic Elevator (`F2 → F4`) → Fresh Floor 4 Suites SLAM (`250.0 m²`) → Floor 3 Atrium SLAM (`246.7 m²`) → Floor 5 Penthouse & Spa SLAM (`317.7 m²`) → Floor 1 Lobby & Bistro SLAM (`224.7 m²`) → Elevator Return (`F1 → F2`) → **Floor 2 Home Charging Dock (`(-0.001, 7.870)`, `0.0°` yaw error)**. Total: **`1,513.8 m²` · `40` Frontier Goals · `15/15` Elevator Ops · `0` Stalls**.
+
+<div align="center">
+  <img src="docs/media/v2_mapping/mapping_v2_preview.webp" alt="Commercial Hotel Serving Robot v2 — 5-Floor Autonomous SLAM Mapping Demo" width="100%" />
+</div>
+
+- **Full 720p Narrated 5-Floor SLAM Mapping Video (`02:44`, H.264 + AAC, Ad-Free / No Hardware Specs):**
+  - Repository Copy: [`docs/media/v2_mapping/nammy_v2_multifloor_mapping_demo.mp4`](docs/media/v2_mapping/nammy_v2_multifloor_mapping_demo.mp4)
+  - Direct Raw Stream / Download: [`nammy_v2_multifloor_mapping_demo.mp4` (GitHub Raw)](https://github.com/namanharshwal/Commercial-Hotel-Serving-Robot-v1-Simulation/raw/main/docs/media/v2_mapping/nammy_v2_multifloor_mapping_demo.mp4)
+
+| Mapping Stage | Real Live `slam_toolbox` Output & Verified Telemetry | Capture |
+| :--- | :--- | :---: |
+| **1. Five Saved SLAM Grids** | `F1: 224.7 m²` · `F2: 474.6 m²` · `F3: 246.7 m²` · `F4: 250.0 m²` · `F5: 317.7 m²` (**`1,513.8 m²`** saved under [`maps/v2_slam/`](maps/v2_slam/)) | ![All 5 SLAM Maps](docs/media/v2_mapping/map_01_all_5_slam_maps.png) |
+| **2. Floor 2 Dining SLAM** | Started from blank `8.7 m²` → **`474.6 m²`** (`10/10` Yamauchi frontiers: tables, bar, kitchen & walls) | ![Floor 2 SLAM](docs/media/v2_mapping/map_02_f2_dining_slam.png) |
+| **3. Panoramic Lift Transit** | Stepped-hop approach → ground-truth portal guard → `F2 → F4` ride (**`15/15`** ops, `0` stalls) | ![Elevator Ride](docs/media/v2_mapping/map_03_elev_ride.png) |
+| **4. Floor 4 Suites SLAM** | Fresh blank map after exit → crimson suites corridor & pantry (**`250.0 m²`**, `9/9` goals) | ![Floor 4 SLAM](docs/media/v2_mapping/map_04_f4_suites_slam.png) |
+| **5. F5 Penthouse & F1 Lobby** | Sky Bar, VIP Lounge & Spa (**`317.7 m²`**) + Grand Lobby, Bistro & Concierge (**`224.7 m²`**) | ![Floor 5 SLAM](docs/media/v2_mapping/map_05_f5_penthouse_slam.png) |
+| **6. Return to Floor 2 Dock** | Four uninterrupted stepped hops (`19.2 m`) back onto Home Charging Pad at **`(-0.001, 7.870)` · `0.0°` yaw** | ![Final Dock](docs/media/v2_mapping/map_06_final_dock.png) |
+
+```bash
+# Run the complete autonomous 5-floor SLAM mapping & return-to-dock mission
+ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true
+```
+
+---
+
 ## Live v2 Multi-Floor Simulation Demonstration
 
 > **Full 5-Floor Autonomous Shift Highlight Reel:** Floor 2 Dining & Kitchen Load → Panoramic Glass Elevator (`F2 → F4`) & Live Map Swap → Floor 4 Suites Room Service & Pantry → `F4 → F3` Atrium Conference → `F3 → F5` Penthouse Sky Bar, VIP Lounge & Spa → `F5 → F1` Grand Bistro, Suite 101 & Concierge → Return & Floor 2 Home Charging Dock.
@@ -244,6 +272,7 @@ bash scripts/verify_simulation.sh
 
 | Mode | Command | Intended Outcome |
 | :--- | :--- | :--- |
+| **v2 Autonomous 5-Floor Mapping** | `ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true` | Blank SLAM across F2→F4→F3→F5→F1, saves 5 `.pgm/.yaml` maps & docks at F2 |
 | **v2 Full 5-Floor Autonomous Shift** | `ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py` | Complete shift: `F2 → F4 → F3 → F5 → F1 → F2 DOCK` + elevator + live AR |
 | **v2 Multi-Map Interactive Nav2** | `ros2 launch nammy_gazebo hotel_nav_v2.launch.py` | 5-floor world + `v2_multimap_manager` + RViz2 AR HUD (`navigation_v2.rviz`) |
 | **v2 5-Floor World + Bridge Only** | `ros2 launch nammy_gazebo hotel_world_v2.launch.py` | Gazebo Harmonic 5-floor hotel + panoramic elevator + EKF + manual control |

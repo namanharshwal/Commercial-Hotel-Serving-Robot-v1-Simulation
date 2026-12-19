@@ -87,6 +87,7 @@ install(
     scripts/v2_elevator_controller.py
     scripts/v2_multimap_manager.py
     scripts/v2_multifloor_service_director.py
+    scripts/v2_multifloor_slam_mapper.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
