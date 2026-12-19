@@ -84,8 +84,11 @@ sudo apt-get install -y \
     python3-opencv \
     python3-yaml \
     python3-transforms3d \
+    python3-scipy \
+    python3-pyqt5 \
+    python3-pil \
     python3-pygame \
-    || true
+    ros-jazzy-vision-msgs
 
 echo "[5/7] Initializing rosdep and resolving package dependencies..."
 if [[ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]]; then
@@ -131,6 +134,10 @@ fi
 echo ""
 echo "========================================================================"
 echo " Setup Complete! Open a new terminal (or run: source ~/.bashrc)"
+echo " Verify installation offline:"
+echo "   bash ${SCRIPT_DIR}/verify_simulation.sh"
+echo " Quick launch v2 5-floor autonomous SLAM mapping from zero:"
+echo "   ros2 launch nammy_navigation hotel_multifloor_mapping_v2.launch.py auto_start:=true"
 echo " Quick launch v2 5-floor multi-map & panoramic elevator shift:"
 echo "   ros2 launch nammy_navigation hotel_multifloor_service_v2.launch.py"
 echo " Quick launch v1 single-floor food service demo:"

@@ -85,7 +85,7 @@ What `scripts/install_ubuntu24_sim.sh` automatically configures:
 2. Registers the official ROS 2 Jazzy Jalisco GPG key & APT repository.
 3. Installs ROS 2 Jazzy Desktop, Gazebo Harmonic (`ros-jazzy-ros-gz*`), Nav2, SLAM Toolbox, Robot Localization (EKF), Xacro, `cv_bridge`, Qt5 widgets, and Ubuntu Python packages (`numpy`, `opencv`, `transforms3d`, `yaml`, `pygame`).
 4. Initializes and updates `rosdep`.
-5. Pre-downloads all 24 official Gazebo Fuel environment/furniture models (`~/.gz/fuel`) via `scripts/download_gazebo_assets.sh`.
+5. Pre-downloads all 25 official Gazebo Fuel environment/furniture/actor models (`~/.gz/fuel`) via `scripts/download_gazebo_assets.sh`.
 6. Symlinks the repo into `~/ros2_ws/src/`, compiles all 12 ROS 2 packages with `colcon build --symlink-install`, and exports Intel i5 OpenGL/Qt optimization variables in `~/.bashrc`.
 
 ---
@@ -138,7 +138,8 @@ sudo apt install -y \
   python3-rosdep \
   qtbase5-dev libqt5widgets5t64 \
   mesa-utils libgl1-mesa-dri \
-  python3-numpy python3-opencv python3-yaml python3-transforms3d python3-pygame
+  python3-numpy python3-opencv python3-yaml python3-transforms3d python3-scipy python3-pyqt5 python3-pil python3-pygame \
+  ros-jazzy-vision-msgs
 ```
 
 ### Step 4.3: Initialize `rosdep`
@@ -292,7 +293,7 @@ ros2 launch nammy_description view_robot.launch.py
 | Symptom | Cause | Verified Fix |
 | :--- | :--- | :--- |
 | **Gazebo window black / crashes in VNC / software GL** | Qt/Mesa multi-threaded `llvmpipe` race or GL `< 4.5` | Ensure `export QSG_RENDER_LOOP=basic`, `export MESA_GL_VERSION_OVERRIDE=4.5`, and `export LP_NUM_THREADS=4` are active in `~/.bashrc`. |
-| **First Gazebo launch hangs at black screen** | Gazebo downloading 24 Fuel environment models synchronously | Wait cleanly once OR run `bash scripts/download_gazebo_assets.sh` in advance before starting Gazebo. |
+| **First Gazebo launch hangs at black screen** | Gazebo downloading 25 Fuel environment/actor models synchronously | Wait cleanly once OR run `bash scripts/download_gazebo_assets.sh` in advance before starting Gazebo. |
 | **Slow real-time factor (`< 15%`) on CPU-only laptop** | Background `sim_hotel_vision_node` + Gazebo camera rendering at full CPU load | Close unneeded browser/heavy apps; `sim_hotel_vision_node` already throttles inference to `~13 Hz` (`min_interval=0.075s`) cleanly for Intel i5 CPUs. |
 | **`hotel_docking_server` misses `hotel_destinations_gazebo.json`** | Running without `colcon build` sourcing `nammy_gazebo` | Re-run `colcon build --symlink-install` and `source ~/ros2_ws/install/setup.bash`. |
 | **Stale Gazebo processes left after Ctrl+C** | `gz sim` background server still bound | Clean cleanly with: `pkill -9 -f "gz sim|parameter_bridge|rviz2|nav2|slam_toolbox" || true` |

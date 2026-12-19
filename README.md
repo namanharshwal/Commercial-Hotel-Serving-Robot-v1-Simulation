@@ -153,7 +153,7 @@ flowchart LR
     BRIDGE -->|"/scan"| AMCL
     BRIDGE -->|"/camera/image_raw, /camera_info"| VISION
     VISION -->|"/vision/projected_* + HUD"| RVIZ["RViz2 navigation_v2.rviz"]
-    DIR <-->|"/v2/elevator/cmd & state"| ECTRL
+    DIR <-->|"/v2/elevator/command & state"| ECTRL
     ECTRL -->|"20 Hz Joint Targets"| BRIDGE
     DIR <-->|"/v2/multimap/switch & status"| MAPMGR
     MAPMGR -->|"/map_server/load_map + /initialpose"| AMCL
@@ -296,9 +296,11 @@ Commercial-Hotel-Serving-Robot-v1-Simulation/
 │   ├── REAL_VS_SIMULATION.md              # Beginner guide & digital twin parity
 │   ├── HOTEL_SERVICE_WORKFLOWS.md         # v1 Floor-2 & v2 5-floor service shifts
 │   └── media/
+│       ├── v2_mapping/                    # Clean v2.1 5-floor SLAM MP4, WebP hero & 6 PNGs
 │       ├── v2/                            # Clean v2 720p MP4, WebP hero & 6 README PNGs
 │       └── *.{mp4,webp,png}               # Preserved v1 single-floor showcase media
 ├── maps/
+│   ├── v2_slam/                           # Live-generated F1–F5 SLAM grids & JSON report
 │   ├── v2/                                # Synchronized F1–F5 PGM/YAML + 25-station JSON
 │   └── grand_celeste_hotel_f2.*           # Preserved v1 Floor-2 SLAM map & JSON
 ├── tools/
@@ -307,13 +309,13 @@ Commercial-Hotel-Serving-Robot-v1-Simulation/
 │   └── generate_v2_floor_maps.py          # Slices 3D SDF into F1–F5 PGMs & checks reachability
 ├── scripts/
 │   ├── install_ubuntu24_sim.sh            # Automated Ubuntu 24.04 installer & colcon builder
-│   ├── download_gazebo_assets.sh          # Official Gazebo Fuel 3D model pre-cacher (24 models)
+│   ├── download_gazebo_assets.sh          # Official Gazebo Fuel 3D model pre-cacher (25 models)
 │   ├── verify_simulation.sh               # Checks all 12 pkgs, URDF, v1+v2 launches & security
 │   ├── security_check.py                  # Static secret/path/hardware-exclusion/copyright audit
 │   └── manual_teleop.sh                   # Dead-man-protected manual teleoperation launcher
 └── src/
     ├── nammy_gazebo/                      # v1+v2 SDF worlds, panoramic elevator, bridges & models
-    ├── nammy_navigation/                  # v1+v2 Nav2, multi-map mgr, elevator ctrl, director & C++ UI
+    ├── nammy_navigation/                  # v1+v2 Nav2, multi-map, elevator, SLAM mapper & C++ UI
     ├── nammy_camera/                      # HOG/HSV vision + 3D RViz2 AR frustum & pointclouds
     └── nammy_{audio,bringup,description,exploration,led,mapping,sonar,teleop,touch_button}/
 ```

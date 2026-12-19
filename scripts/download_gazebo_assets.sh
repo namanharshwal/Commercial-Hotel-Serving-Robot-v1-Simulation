@@ -23,6 +23,7 @@ FUEL_URIS=(
     "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Room_Essentials_Salad_Plate_Turquoise"
     "https://fuel.gazebosim.org/1.0/GoogleResearch/models/STEAK_SET"
     "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Spoon_Rest_White"
+    "https://fuel.gazebosim.org/1.0/Mingfei/models/actor"
     "https://fuel.gazebosim.org/1.0/MovAi/models/Tugbot-charging-station"
     "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Apartment"
     "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Beer"

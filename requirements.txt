@@ -10,10 +10,13 @@
 # visualization_msgs, ament_index_python, gz.transport13, gz.msgs10) are
 # installed via apt (`scripts/install_ubuntu24_sim.sh`). Install additional
 # runtime libraries cleanly with system apt (`python3-numpy`, `python3-opencv`,
-# `python3-transforms3d`, `python3-yaml`, `python3-pygame`).
+# `python3-transforms3d`, `python3-scipy`, `python3-pyqt5`, `python3-pil`, `python3-yaml`, `python3-pygame`).
 
 numpy>=1.26.0
+scipy>=1.11.0
 transforms3d>=0.4.1
 PyYAML>=6.0.1
 opencv-python>=4.6.0
+Pillow>=10.0.0
+PyQt5>=5.15.0
 pygame>=2.5.0

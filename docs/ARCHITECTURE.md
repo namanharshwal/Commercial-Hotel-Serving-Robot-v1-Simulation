@@ -107,7 +107,7 @@ flowchart LR
 | `/hotel_service/status` | `std_msgs/msg/String` | Mission state (`DOCKED`, `NAVIGATING`, `FINE_ALIGNING`, `EMERGENCY_STOP`, `ARRIVED_AT_TABLE`) |
 | `/docking/command` | `std_msgs/msg/String` | Command dispatcher (`dock`, `undock`, `table_1`..`table_6`, `kitchen`, `patrol`) |
 | `/nammy/goal_pose` | `geometry_msgs/msg/PoseStamped` | Custom map-coordinate dispatch (e.g., Dish Bussing pickup pin) |
-| `/v2/elevator/cmd` *(v2)* | `std_msgs/msg/String` (JSON) | Elevator call, open/close doors & target floor command (`v2_elevator_controller.py`) |
+| `/v2/elevator/command` *(v2)* | `std_msgs/msg/String` (JSON) | Elevator call, open/close doors & target floor command (`v2_elevator_controller.py`) |
 | `/v2/elevator/state` *(v2)* | `std_msgs/msg/String` (JSON) | Live cabin floor, height, door positions & leveling settle telemetry |
 | `/v2/multimap/switch` *(v2)* | `std_msgs/msg/String` (JSON) | Triggers atomic `/map_server/load_map`, costmap reset & AMCL re-seed (`v2_multimap_manager.py`) |
 | `/v2/multimap/status` *(v2)* | `std_msgs/msg/String` (JSON) | Reports active floor map name & transition confirmation |

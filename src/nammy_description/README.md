@@ -21,7 +21,7 @@
 | **ROS 2 Package** | `nammy_description` |
 | **Build Type** | `ament_cmake` |
 | **Subsystem Layer** | Core Simulation — Rigid-Body URDF/Xacro & TF Geometry |
-| **Primary Assets** | `urdf/nammy_robot.urdf.xacro` · `22` Production `.STL` Meshes · `3` RViz Profiles |
+| **Primary Assets** | `urdf/nammy_robot.urdf.xacro` · `22` Production `.STL` Meshes (`red_torso_link.STL` & `base_link.STL` rear-embossed **`ETHICAL ROBOTICS` / `-NAMAN HARSHWAL`**) · `3` RViz Profiles |
 | **Primary Launch** | `ros2 launch nammy_description view_robot.launch.py` |
 
 ---
